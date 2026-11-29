@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111c">
+<title>Kestrel Driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+/* Layout: one-column driver screen. Status bar, the next stop as a big card, location sharing, then the day's list. */
+:root {
+  color-scheme: dark;
+  --night: #07111c; --tile: rgba(255,255,255,0.05); --tile-hi: rgba(255,255,255,0.09); --line: rgba(160,200,240,0.14);
+  --ink: #eaf2f8; --ink-2: #a2b5c7; --ink-3: #6f8599; --gold: #ffc247; --gold-2: #ff9f1c; --gold-ink: #251600;
+  --good: #5ad17a; --good-bg: rgba(90,209,122,0.14); --bad: #ff7b72; --bad-bg: rgba(255,123,114,0.14); --sky: #7cc4ff;
+  --f-display: "Unbounded", "Manrope", "Noto Sans TC", system-ui, sans-serif;
+  --f-body: "Manrope", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--night); }
+body { margin: 0; min-height: 100%; background: radial-gradient(120% 60% at 50% 0%, #11283d 0%, var(--night) 60%) fixed; color: var(--ink); font: 16px/1.5 var(--f-body); -webkit-font-smoothing: antialiased;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.brand { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.brand b { font: 800 18px/1.1 var(--f-display); display: block; }
+.brand span { font-size: 13px; color: var(--ink-2); }
+.pill { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--tile-hi); color: var(--ink-2); white-space: nowrap; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.pill.on { color: var(--good); background: var(--good-bg); } .pill.on i { background: var(--good); box-shadow: 0 0 8px var(--good); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); } .pill.bad i { background: var(--bad); }
+.card { background: var(--tile); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); font-weight: 800; }
+.next { border-color: rgba(255,194,71,0.45); background: radial-gradient(130% 120% at 100% 0%, rgba(255,194,71,0.18), transparent 55%), var(--tile); }
+.next h1 { margin: 0; font: 800 24px/1.15 var(--f-display); letter-spacing: -0.02em; text-wrap: balance; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--ink-2); font-size: 14px; }
+.meta b { color: var(--ink); font-family: var(--f-mono); font-weight: 600; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn { border: 1px solid var(--line); background: var(--tile-hi); border-radius: 14px; padding: 14px 12px; font-weight: 800; font-size: 16px; display: inline-flex; gap: 8px; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); min-height: 54px; }
+.btn.gold { border: 0; background: linear-gradient(180deg, var(--gold), var(--gold-2)); color: var(--gold-ink); box-shadow: 0 8px 22px rgba(255,159,28,0.3); }
+.btn.good { border: 0; background: var(--good); color: #062b10; }
+.btn.wide { grid-column: 1 / -1; }
+.btn.small { min-height: 0; padding: 8px 12px; font-size: 14px; border-radius: 10px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--tile); border: 1px solid var(--line); border-radius: 16px; padding: 12px; text-align: center; }
+.stat b { display: block; font: 800 22px/1.1 var(--f-display); color: var(--gold); }
+.stat span { font-size: 11px; color: var(--ink-3); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.share { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.share p { margin: 0; font-size: 13px; color: var(--ink-2); }
+.toggle { width: 58px; height: 34px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.15); position: relative; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.toggle[aria-checked="true"] { background: var(--good); }
+.toggle[aria-checked="true"]::after { transform: translateX(24px); }
+ol.stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+ol.stops li { display: grid; grid-template-columns: 52px minmax(0,1fr) auto; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; align-items: center; }
+ol.stops li .t { font-family: var(--f-mono); color: var(--ink-2); }
+ol.stops li.done { opacity: 0.5; }
+ol.stops li.cur { color: var(--gold); }
+ol.stops .tag { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--tile-hi); color: var(--ink-2); white-space: nowrap; }
+ol.stops .tag.ok { background: var(--good-bg); color: var(--good); }
+ol.stops .tag.no { background: var(--bad-bg); color: var(--bad); }
+.msg { font-size: 14px; border-radius: 14px; padding: 12px; background: var(--tile-hi); color: var(--ink-2); }
+.msg.err { background: var(--bad-bg); color: var(--bad); }
+.toast { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(9,19,31,0.92); border: 1px solid rgba(255,194,71,0.5); color: var(--ink); padding: 10px 16px; border-radius: 14px; font-weight: 800; box-shadow: 0 14px 40px rgba(0,0,0,0.5); z-index: 5; }
+.small { font-size: 13px; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient></defs>
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#g)"/><path d="M9 27 L16.5 16 L23 22 L31 11" fill="none" stroke="#251600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Kestrel Driver</b><span id="who">Loading…</span></div>
+    </div>
+    <span class="pill" id="net"><i></i><span>Connecting</span></span>
+  </div>
+
+  <div class="msg err" id="err" hidden></div>
+
+  <section class="card next" id="nextcard" aria-live="polite">
+    <div class="eyebrow" id="next-eyebrow">Waiting for today's plan</div>
+    <h1 id="next-name">Dispatch hasn't sent your run sheet yet</h1>
+    <div class="meta" id="next-meta"></div>
+    <div class="btns" id="next-btns" hidden>
+      <a class="btn" id="nav" target="_blank" rel="noopener">Navigate</a>
+      <button type="button" class="btn" id="arrived">Arrived</button>
+      <button type="button" class="btn good" id="done">Done ✓</button>
+      <button type="button" class="btn" id="fail">Couldn't complete</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="s-done">0/0</b><span>Stops</span></div>
+    <div class="stat"><b id="s-streak">0</b><span>On-time streak</span></div>
+    <div class="stat"><b id="s-pts">0</b><span>Points</span></div>
+  </div>
+
+  <section class="card">
+    <div class="share">
+      <div><b>Share my location</b><p id="share-txt">Dispatch sees where you are while this is on. Keep this screen open: phones pause location when the screen locks.</p></div>
+      <button type="button" class="toggle" id="share" role="switch" aria-checked="false" aria-label="Share my location"></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">Today</div>
+    <ol class="stops" id="list"></ol>
+  </section>
+  <p class="small">Location and stop updates are encrypted on this phone before they leave it. Only people with your fleet's private links can read them.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="vendor/mqtt.min.js"></script>
+<script src="live.js"></script>
+<script>
+(function () {
+  'use strict';
+  const L = window.KestrelLive;
+  const $ = (s) => document.querySelector(s);
+  const T = (m) => { if (!isFinite(m)) return '--:--'; const t = Math.round(m); return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+  const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
+  const P = L.parseHash(location.hash);
+  const store = 'kestrel:driver:' + (P.r || '') + ':' + (P.v || '');
+  let run = null, stat = { planVersion: null, done: {}, updated: 0 }, link = null, watch = null, lastSent = null, wake = null;
+  try { const s = JSON.parse(localStorage.getItem(store) || 'null'); if (s && s.done) stat = s; } catch (e) { /* ignore */ }
+
+  function err(t) { const e = $('#err'); e.hidden = !t; e.textContent = t || ''; }
+  function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 2200); }
+  function net(state) {
+    const e = $('#net'); e.className = 'pill' + (state === 'online' ? ' on' : state === 'offline' ? ' bad' : '');
+    e.querySelector('span').textContent = state === 'online' ? 'Online' : state === 'offline' ? 'Offline' : 'Connecting';
+  }
+  function saveLocal() { try { localStorage.setItem(store, JSON.stringify(stat)); } catch (e) { /* ignore */ } }
+  async function pushStat() {
+    stat.updated = Date.now(); saveLocal();
+    try { await link.publish('stat', P.v, stat, true); } catch (e) { toast('Saved on this phone, will send when back online'); }
+  }
+
+  function score() {
+    let pts = 0, streak = 0, best = 0;
+    if (!run) return { pts, streak };
+    for (const s of run.stops) {
+      const d = stat.done[s.id];
+      if (!d) continue;
+      const at = new Date(d.t), m = at.getHours() * 60 + at.getMinutes();
+      const onTime = d.ok && m <= s.twe;
+      if (onTime) { streak++; pts += 10 + Math.min(5, streak); } else { streak = 0; pts += d.ok ? 4 : 0; }
+      best = Math.max(best, streak);
+    }
+    return { pts, streak };
+  }
+
+  function render() {
+    $('#who').textContent = run ? run.vehicle.name + ' · ' + run.stops.length + ' stops' : 'Vehicle ' + (P.v || '?');
+    const list = $('#list'); list.textContent = '';
+    if (!run) return;
+    const next = run.stops.find((s) => !stat.done[s.id]);
+    run.stops.forEach((s, i) => {
+      const d = stat.done[s.id];
+      const li = document.createElement('li');
+      li.className = d ? 'done' : s === next ? 'cur' : '';
+      const t = document.createElement('span'); t.className = 't'; t.textContent = T(s.eta);
+      const n = document.createElement('span'); n.textContent = (i + 1) + '. ' + s.name + ' · ' + (s.type === 'P' ? 'pick up ' : 'drop ') + s.kg + ' kg';
+      const tag = document.createElement('span'); tag.className = 'tag' + (d ? (d.ok ? ' ok' : ' no') : '');
+      tag.textContent = d ? (d.ok ? 'Done ' + new Date(d.t).toTimeString().slice(0, 5) : 'Problem') : T(s.tws) + '–' + T(s.twe);
+      li.append(t, n, tag); list.append(li);
+    });
+    const done = Object.keys(stat.done).filter((k) => run.stops.some((s) => s.id === k)).length;
+    $('#s-done').textContent = done + '/' + run.stops.length;
+    const sc = score(); $('#s-streak').textContent = sc.streak; $('#s-pts').textContent = sc.pts;
+    if (!next) {
+      $('#next-eyebrow').textContent = 'All done';
+      $('#next-name').textContent = 'Head back to ' + (run.depot.name || 'the depot');
+      $('#next-meta').textContent = done + ' stops finished. Nice driving.';
+      $('#next-btns').hidden = false;
+      $('#nav').href = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + run.depot.lat + ',' + run.depot.lng;
+      ['#arrived', '#done', '#fail'].forEach((x) => { $(x).hidden = true; });
+      return;
+    }
+    ['#arrived', '#done', '#fail'].forEach((x) => { $(x).hidden = false; });
+    $('#next-eyebrow').textContent = 'Next stop · ' + (run.stops.indexOf(next) + 1) + ' of ' + run.stops.length;
+    $('#next-name').textContent = next.name;
+    const meta = $('#next-meta'); meta.textContent = '';
+    const add = (label, val) => { const s = document.createElement('span'); s.append(label + ' '); const b = document.createElement('b'); b.textContent = val; s.append(b); meta.append(s); };
+    add(next.type === 'P' ? 'Pick up' : 'Drop', next.kg + ' kg');
+    add('Window', T(next.tws) + '–' + T(next.twe));
+    add('Planned', T(next.eta));
+    add('Order', next.id);
+    const late = nowMin() > next.twe;
+    if (late) { const s = document.createElement('span'); s.style.color = 'var(--bad)'; s.textContent = 'Past the window: call the customer'; meta.append(s); }
+    $('#next-btns').hidden = false;
+    $('#nav').href = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + next.lat + ',' + next.lng;
+    $('#arrived').textContent = stat.done[next.id + ':arr'] ? 'Arrived ✓' : 'Arrived';
+  }
+
+  async function mark(ok) {
+    const next = run && run.stops.find((s) => !stat.done[s.id]); if (!next) return;
+    stat.done[next.id] = { t: Date.now(), ok, arrived: (stat.done[next.id + ':arr'] || {}).t || null };
+    delete stat.done[next.id + ':arr'];
+    if (ok && nowMin() <= next.twe) toast('On time · +' + (10 + Math.min(5, score().streak)) + ' points');
+    else toast(ok ? 'Done' : 'Noted. Dispatch can see it');
+    render(); await pushStat();
+  }
+
+  async function startShare() {
+    if (!navigator.geolocation) { err('This browser cannot share location.'); return; }
+    try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (e) { /* optional */ }
+    watch = navigator.geolocation.watchPosition(async (p) => {
+      const c = p.coords, t = Date.now();
+      const moved = !lastSent || Math.hypot((c.latitude - lastSent.lat) * 111000, (c.longitude - lastSent.lng) * 102000) > 25;
+      if (lastSent && !moved && t - lastSent.t < 15000) return;
+      const pos = { lat: +c.latitude.toFixed(6), lng: +c.longitude.toFixed(6), acc: Math.round(c.accuracy || 0), spd: c.speed == null ? null : +c.speed.toFixed(1), hdg: c.heading == null ? null : Math.round(c.heading), t };
+      try { await link.publish('pos', P.v, pos, true); lastSent = pos; $('#share-txt').textContent = 'Sharing · last sent ' + new Date(t).toTimeString().slice(0, 8) + ' · ±' + pos.acc + ' m'; }
+      catch (e) { $('#share-txt').textContent = 'Location found, waiting for connection…'; }
+    }, (e) => {
+      stopShare();
+      err(e.code === 1 ? 'Location permission was refused. Allow it for this site in your browser settings, then turn sharing on again.' : 'Could not read your location: ' + e.message);
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+    $('#share').setAttribute('aria-checked', 'true');
+    $('#share-txt').textContent = 'Finding you…';
+  }
+  function stopShare() {
+    if (watch != null) navigator.geolocation.clearWatch(watch);
+    watch = null; try { wake && wake.release(); } catch (e) { /* ignore */ } wake = null;
+    $('#share').setAttribute('aria-checked', 'false');
+    $('#share-txt').textContent = 'Off. Dispatch sees your last sent position.';
+  }
+
+  $('#done').addEventListener('click', () => mark(true));
+  $('#fail').addEventListener('click', () => mark(false));
+  $('#arrived').addEventListener('click', async () => {
+    const next = run && run.stops.find((s) => !stat.done[s.id]); if (!next) return;
+    stat.done[next.id + ':arr'] = { t: Date.now() }; render(); await pushStat();
+  });
+  $('#share').addEventListener('click', () => { if (watch == null) startShare(); else stopShare(); });
+  document.addEventListener('visibilitychange', async () => { if (!document.hidden && watch != null && navigator.wakeLock) { try { wake = await navigator.wakeLock.request('screen'); } catch (e) { /* ignore */ } } });
+  setInterval(render, 60000);
+
+  (async function boot() {
+    if (!P.r || !P.k || !P.v) { err('This link is incomplete. Ask dispatch to send your driver link again.'); net('offline'); return; }
+    if (!L.supported()) { err('This page needs a secure website and a recent browser (Chrome, Safari, Edge).'); net('offline'); return; }
+    render();
+    try {
+      link = await L.connect({ room: P.r, key: P.k, brokers: window.KESTREL_BROKERS, onStatus: (s) => net(s === 'online' ? 'online' : s === 'reconnecting' ? 'connecting' : s), onMessage: (kind, vid, data) => {
+        if (vid !== String(P.v).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 40)) return;
+        if (kind === 'run') {
+          const fresh = !run || run.version !== data.version;
+          run = data;
+          if (fresh && stat.planVersion && stat.planVersion !== data.version) { stat = { planVersion: data.version, done: {}, updated: 0 }; saveLocal(); }
+          stat.planVersion = data.version; render();
+          if (fresh) toast('Run sheet updated');
+        } else if (kind === 'stat' && data && data.updated > (stat.updated || 0) && data.planVersion === stat.planVersion) { stat = data; saveLocal(); render(); }
+      } });
+      link.subscribe('run', P.v); link.subscribe('stat', P.v);
+    } catch (e) { err(e.message); net('offline'); }
+  })();
+})();
+</script>
+</body>
+</html>
