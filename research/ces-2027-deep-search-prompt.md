@@ -40,7 +40,7 @@ accelerators that invest. Consulting partners, "partnerships" job titles and med
 7. **Portfolio trail.** Take the Eureka Park exhibitor list, look up each startup's lead investors, and flag funds with
    three or more companies on the floor. Then look for a named partner who says they're going. Without that statement,
    the fund goes in `leads`, never in `investors`.
-8. **Last year's list.** Check the people in the 2026 edition one by one for a 2027 statement. Being there in 2026
+8. **Last year's list.** Entries marked `returning: true` were on my 2026 list. For other well-known 2026 speakers and judges, look for a 2027 statement. Being there in 2026
    proves nothing about 2027.
 
 ## Evidence rules
