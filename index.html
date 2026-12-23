@@ -309,7 +309,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
     <h2>Every name here has a source</h2>
     <p class="say">We couldn't find a public list of the investors going to CES. So we built one, to help founders find the right person and walk into the right room.</p>
     <ol>
-      <li><span>1</span><div><h3>We search</h3><p>We go through the speaker profiles CES publishes, <b id="dirSize">over 1,000</b> so far, and the pages of investor events around the show. AI tools help us look.</p></div></li>
+      <li><span>1</span><div><h3>We search</h3><p>We go through the speaker profiles CES publishes, <b id="dirSize">over 1,000</b> so far, and the pages of investor events around the show.</p></div></li>
       <li><span>2</span><div><h3>We check</h3><p>A name goes in only when a CES or event page confirms it for 2027. Every profile links to that page.</p></div></li>
       <li><span>3</span><div><h3>You meet</h3><p>Search by name, firm or focus. Or describe your startup, get up to five matches and draft your first email.</p></div></li>
     </ol>
@@ -431,7 +431,7 @@ function showList(q, type) {
 }
 
 const isMail = e => /^mailto:/.test(e.signup);
-const signup = e => `<a class="btn solid" href="${/^mailto:Investors@cta\.tech/.test(e.signup) ? esc(e.signup) : safeUrl(e.signup)}" ${isMail(e) ? '' : 'target="_blank" rel="noopener"'} aria-label="${isMail(e) ? 'Ask CES for an invite' : 'Sign up'}: ${esc(e.title)}">${isMail(e) ? 'Ask CES for an invite' : 'Sign up'}</a>`;
+const signup = e => e.soldOut ? `<a class="btn" href="${safeUrl(e.source)}" target="_blank" rel="noopener" aria-label="Sold out, see event page: ${esc(e.title)}">Sold out</a>` : `<a class="btn solid" href="${/^mailto:Investors@cta\.tech/.test(e.signup) ? esc(e.signup) : safeUrl(e.signup)}" ${isMail(e) ? '' : 'target="_blank" rel="noopener"'} aria-label="${isMail(e) ? 'Ask CES for an invite' : 'Sign up'}: ${esc(e.title)}">${isMail(e) ? 'Ask CES for an invite' : 'Sign up'}</a>`;
 
 function drawEvents() {
   const inv = events.map((e, k) => ({e, k})).filter(x => x.e.investorEvent);
@@ -491,7 +491,7 @@ function openEvent(k) {
   currentId = null;
   showDialog(e.title, `${DAYS[e.date]}, ${e.date}, ${e.time}`, '', `
     <div>${e.image ? `<img class="hero-art" src="${esc(e.image)}" alt="" width="320" height="320">` : ''}<h3>Where</h3><p>${esc(e.location)}</p>${e.desc ? `<p>${esc(e.desc)}</p>` : ''}${e.host ? `<p class="small">Host: ${esc(e.host)}. ${esc(e.access)}.</p>` : ''}
-      <div class="bar">${e.signup ? signup(e) : ''}<a class="btn" href="${safeUrl(e.source)}" target="_blank" rel="noopener">${e.evidence === 'program' ? 'Check on ces.tech' : 'Event page'}</a></div></div>
+      <div class="bar">${e.signup && !e.soldOut ? signup(e) : ''}<a class="btn" href="${safeUrl(e.source)}" target="_blank" rel="noopener">${e.evidence === 'program' ? 'Check on ces.tech' : 'Event page'}</a></div></div>
     <div><h3>Listed people</h3>${p.length ? `<div class="plist">${p.map(i => `<button data-person="${Number(i.id)}">${face(i)}<span><b>${esc(name(i))}</b>${esc(i.company)}</span></button>`).join('')}</div>` : '<p>The host has not published investor names.</p>'}</div>`);
 }
 
@@ -588,6 +588,15 @@ $('csv').onclick = exportCSV;
 $('matchBtn').onclick = runMatchmaker;
 for (const id of ['search', 'day', 'type', 'evidence']) $(id).addEventListener('input', filterInvestors);
 
+// The list loads after the browser has jumped to a #link and pushes that section down, so jump again until the visitor moves.
+let moved = false;
+for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(ev, () => { moved = true; }, {once: true, passive: true});
+function landOnHash() {
+  const go = () => { const el = !moved && location.hash.length > 1 && $(location.hash.slice(1)); if (el) el.scrollIntoView({behavior: 'instant'}); };
+  go(); document.fonts.ready.then(go);
+  if (document.readyState !== 'complete') addEventListener('load', go, {once: true});
+}
+
 (async () => {
   try {
     const res = await fetch(API + '/data/ces-2027.json', {cache: 'no-cache'});
@@ -602,6 +611,7 @@ for (const id of ['search', 'day', 'type', 'evidence']) $(id).addEventListener('
     if (DAYS[today] && events.some(e => e.date === today)) planDay = today;
     $('deadline').hidden = new Date() >= new Date('2026-12-24T00:00:00-08:00');
     drawHero(); drawChips(); drawProof(); drawParade(); setInterval(drawHero, 60000); drawEvents(); drawPlanner(); resetFilters();
+    landOnHash();
   } catch (e) { $('investorGrid').innerHTML = '<p class="empty">Could not load the investor list. Reload the page to try again.</p>'; }
 })();
 }
