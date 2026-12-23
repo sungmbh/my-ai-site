@@ -40,7 +40,18 @@ def event(e):
     a = f(m[1]); b = f(z[1]) if z else None; c = lambda x: x.strftime('%I:%M %p').lstrip('0')
     live = (a.date(), f'{c(a)} - {c(b)}' if b else c(a))
     return [] if live == (DAY(e['date']), e['time']) else [f"{e['title']}: ours {e['date']} {e['time']} / host {live[0]} {live[1]}"]
+def track(e):
+    # The paid-track notice is only on the session's own page, linked from the speaker page
+    key = norm(e['title'])[:20]
+    links = set(re.findall(r'/schedule/[A-Za-z0-9-]+', get(e['source'])[1]))
+    for u in links:
+        t = text(get('https://www.ces.tech' + u + '/')[1])
+        if key in norm(t):
+            m = re.search(r'Conference Track (.{2,70}?) Purchase Track', t); live = m and m[1].strip()
+            return [] if live == e.get('track') else [f"{e['title']}: our track {e.get('track')} / ces.tech {live}"]
+    return [f"{e['title']}: session page not found, check the track by hand"]
 with cf.ThreadPoolExecutor(10) as x:
+    for r in x.map(track, [e for e in DB['events'] if '/speakers/' in e['source']]): bad += r
     for r in list(x.map(person, DB['investors'])) + list(x.map(event, [e for e in DB['events'] if e.get('investorEvent')])): bad += r
 for e in DB['events']:
     if not dt.date(2027, 1, 4) <= DAY(e['date']) <= dt.date(2027, 1, 9): say(e['title'], 'outside CES week')
