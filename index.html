@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CES 2027 investors: who's there, when and where | Yushan Ventures</title>
-<meta name="description" content="Investors named on the CES 2027 program or a side-event listing, with day, time, room and source link. Las Vegas, January 6-9, 2027.">
+<meta name="description" content="Investors speaking at CES 2027, where to find them, and 16 investor events with sign-up links. Las Vegas, January 5-9, 2027.">
 <link rel="canonical" href="https://yushanventures.com/ces-2027/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yushan Ventures">
@@ -12,6 +12,7 @@
 <meta property="og:description" content="Investors named on the CES 2027 program or a side-event listing, with day, time, room and source link.">
 <meta property="og:url" content="https://yushanventures.com/ces-2027/">
 <meta property="og:image" content="https://yushanventures.com/assets/og-image.png">
+<meta name="theme-color" content="#0b3318">
 <link rel="icon" href="assets/yushan-logo.png">
 <style>
 @font-face{font-family:'Public Sans';font-weight:400;font-display:swap;src:url(assets/font-public-sans_400_latin.woff2) format('woff2')}
@@ -19,15 +20,18 @@
 @font-face{font-family:'Source Serif 4';font-weight:400 700;font-display:swap;src:url(assets/font-source-serif-4_normal_latin.woff2) format('woff2')}
 :root{color-scheme:light;--deep:#0b3318;--green:#1a5528;--mid:#2e7031;--jade:#7fb069;--lime:#c9f2a8;--tint:#eef4ea;--paper:#f7f8f4;--ink:#141f17;--muted:#4b5b4f;--rule:#dbe4d6;--serif:'Source Serif 4',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font:16px/1.55 var(--sans);background:var(--paper);color:var(--ink);overflow-x:clip}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,3vw,36px)}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:16px/1.55 var(--sans);background:var(--paper);color:var(--ink);overflow-x:hidden;overflow-x:clip}
+body.locked{overflow:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(clamp(16px,3vw,36px),env(safe-area-inset-left));padding-right:max(clamp(16px,3vw,36px),env(safe-area-inset-right))}
 a{color:var(--green)}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:clamp(28px,3.2vw,40px)}
 h3{font-size:20px;font-weight:600;line-height:1.25}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+a,button,select{touch-action:manipulation;-webkit-tap-highlight-color:rgba(127,176,105,.25)}
+img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--jade);outline-offset:2px}
 [hidden]{display:none!important}
 
@@ -35,35 +39,57 @@ button{cursor:pointer}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:9px}
 .nav img{height:46px;width:auto;display:block}
 .nav nav{display:flex;gap:4px;overflow-x:auto}
-.nav nav a{flex:none;padding:10px 12px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:4px}
+.nav nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:4px}
 .nav nav a:hover{background:var(--tint)}
 
-.hero{background:radial-gradient(120% 90% at 80% 10%,#1a5528 0%,#0f3f1d 45%,#071f0e 100%);color:#fff;padding-block:clamp(36px,5vw,64px) clamp(28px,4vw,48px)}
-.intro{display:grid;grid-template-columns:1.25fr .75fr;gap:24px 56px;align-items:end}
-.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.04}
-.hero p{color:rgba(255,255,255,.82);font-size:17px;max-width:46ch}
-.board{margin-top:36px;overflow-x:auto}
-.board-in{min-width:680px}
-.hours,.day{display:grid;grid-template-columns:104px 1fr}
-.hours div{position:relative;height:22px;font-size:13px;color:rgba(255,255,255,.7)}
-.hours span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.hours span:first-child{transform:none}
-.day{border-top:1px solid rgba(255,255,255,.18)}
-.day>button{background:none;border:0;color:#fff;text-align:left;padding:10px 8px 10px 0;line-height:1.3}
-.day>button b{display:block;font-family:var(--serif);font-size:19px;font-weight:600}
-.day>button span{font-size:13px;color:var(--lime);text-decoration:underline;text-underline-offset:3px}
-.lanes{position:relative;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 1px,transparent 1px calc(100%/12))}
-.slot{position:absolute;height:26px;border-radius:4px;border:1.5px solid var(--lime);background:var(--lime);color:var(--deep);font-size:13px;font-weight:600;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.slot.listing{background:rgba(7,31,14,.7);color:var(--lime);border-style:dashed}
-.slot:hover,.slot:focus-visible{background:#fff;color:var(--deep);border-color:#fff}
-.key{margin-top:14px!important;font-size:14px!important;max-width:none!important}
+.hero{background:radial-gradient(120% 90% at 80% 10%,#1a5528 0%,#0f3f1d 45%,#071f0e 100%);color:#fff;padding-block:clamp(32px,5vw,68px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px 64px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.05}
+.hero p{color:rgba(255,255,255,.85);font-size:17px;max-width:48ch;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .btn{border-color:rgba(255,255,255,.6);color:#fff;min-height:48px}
+.hero .btn.solid{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.wall button{position:relative;padding:0;border:0;background:var(--green);border-radius:6px;overflow:hidden;aspect-ratio:1}
+.wall img{width:100%;height:100%;object-fit:cover}
+
+.face{flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--green);color:#fff;font-weight:600;width:64px;height:64px;font-size:20px}
+.face img{width:100%;height:100%;object-fit:cover}
+.firm{display:flex;align-items:center;gap:8px;margin-top:3px}
+.logo{flex:none;width:38px;height:38px;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:2px}
+.logo.txt{display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--green);background:var(--tint)}
+
+.tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.tabs button{min-height:48px;padding:6px 16px;border:1px solid #9fb09f;border-radius:4px;background:#fff;font-weight:600;line-height:1.2}
+.tabs button small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.tabs button[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+
+.deadline{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:22px;padding:16px 18px;background:#fff6df;border:1px solid #d9b45b;border-radius:6px}
+.deadline p{max-width:66ch}
+.evs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px;margin-top:26px}
+.ev-card{display:flex;flex-direction:column}
+.ev-card .art{padding:0;border:0;background:var(--tint);border-radius:6px;overflow:hidden;aspect-ratio:1;outline:1px solid var(--rule);outline-offset:-1px}
+.ev-card .art:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.ev-card .art img{width:100%;height:100%;object-fit:cover}
+.ev-card .txt{display:flex;flex-direction:column;gap:4px;padding:12px 0;flex:1}
+.ev-card h3{font-size:19px}
+.ev-card .btn{width:100%}
+.stack{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px}
+.faces{display:flex;flex:none}
+.stack .face{width:34px;height:34px;font-size:12px;border:2px solid #fff}
+.stack .face+.face{margin-left:-8px}
+
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px;align-items:start}
+.parts h3{padding-bottom:8px;border-bottom:2px solid var(--green)}
+.slot{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:14px 0}
+.slot b{display:block;font-size:16px;line-height:1.35;margin:2px 0}
+.slot .stack{align-items:flex-start;margin-top:8px}
+.slot .stack>span:last-child{padding-top:6px;line-height:1.35}
+.more{margin-top:18px;width:100%}
 
 section{padding-block:clamp(36px,5vw,64px)}
 .lead{color:var(--muted);max-width:66ch;margin-top:10px}
-.rooms{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:2px solid var(--green)}
-.rooms button{background:none;border:0;text-align:left;padding:18px 24px 18px 0;display:flex;flex-direction:column;gap:6px}
-.rooms button+button{border-left:1px solid var(--rule);padding-left:24px}
-.rooms button:hover h3{text-decoration:underline;text-underline-offset:3px}
 .when{font-weight:600;color:var(--mid);font-size:15px}
 .small{font-size:14px;color:var(--muted)}
 
@@ -80,10 +106,10 @@ textarea{min-height:112px;resize:vertical;line-height:1.5}
 .btn.solid:hover{background:var(--mid)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .list{margin-top:16px;border-top:2px solid var(--green)}
-.card{display:grid;grid-template-columns:1.1fr 1fr 1.5fr auto;gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.card{display:grid;grid-template-columns:64px 1.15fr 1fr 1.4fr auto;gap:8px 22px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
 .card h3 button{all:unset;cursor:pointer}
-.card h3 button:hover{text-decoration:underline;text-underline-offset:3px}
 .card h3 button:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.card .face{border:0;padding:0}
 .sess+.sess{margin-top:10px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--tint);color:var(--green);white-space:nowrap}
 .tag.listing{background:none;border:1px dashed #8a6414;color:#6d4e0c}
@@ -96,28 +122,31 @@ textarea{min-height:112px;resize:vertical;line-height:1.5}
 .match .btn{background:var(--lime);color:var(--deep);border-color:var(--lime);margin-top:12px}
 .match .btn:hover{background:#fff}
 .results{margin-top:8px}
-.results article{border-top:1px solid rgba(255,255,255,.22);padding:16px 0}
+.results article{display:grid;grid-template-columns:56px 1fr;gap:0 16px;border-top:1px solid rgba(255,255,255,.22);padding:16px 0}
+.results .face{width:56px;height:56px}
 .results button{all:unset;cursor:pointer;font-family:var(--serif);font-size:20px;font-weight:600;text-decoration:underline;text-decoration-color:var(--jade);text-underline-offset:4px}
 .results button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .results .when{color:var(--lime)}
 
-.sched h3.d{margin-top:34px;padding-bottom:8px;border-bottom:2px solid var(--green);font-size:24px}
-.event{display:grid;grid-template-columns:150px 1.3fr 1fr;gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--rule);scroll-margin-top:90px}
-.event h4{font-size:17px;line-height:1.35}
-.event.hit{background:var(--tint);box-shadow:0 0 0 12px var(--tint)}
-.names{display:flex;flex-wrap:wrap;gap:4px 14px;align-content:start}
-.names button{background:none;border:0;padding:4px 0;min-height:32px;color:var(--green);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px}
-
-dialog{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:6px;color:var(--ink);background:#fff}
+dialog{width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overscroll-behavior:contain;margin:auto;padding:0;border:0;border-radius:6px;color:var(--ink);background:#fff}
+dialog[open]:not(:modal){position:fixed;inset:12px;z-index:50}
 dialog::backdrop{background:rgba(7,31,14,.65)}
 .dh{position:sticky;top:0;background:var(--deep);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;gap:16px}
 .dh h2{font-size:26px}
+.dh .id{display:flex;gap:14px;align-items:center}
+.dh .face{width:76px;height:76px}
+.dh .face:empty{display:none}
+.dh{z-index:1;align-items:flex-start}
 .dh button{flex:none;width:44px;height:44px;background:none;border:1px solid rgba(255,255,255,.4);border-radius:4px;color:#fff;font-size:22px;line-height:1}
 .db{padding:8px 24px 24px}
 .db>div{padding:16px 0;border-bottom:1px solid var(--rule)}
 .db>div:last-child{border:0}
 .db h3{margin-bottom:6px}
 .db p+p{margin-top:8px}
+.db .hero-art{width:min(100%,320px);border-radius:6px;margin-bottom:12px}
+.plist button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;background:none;border:0;text-align:left}
+.plist .face{width:44px;height:44px;font-size:15px}
+.plist b{display:block;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .draft{margin-top:14px;padding:16px;background:var(--tint);border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .err{color:#9b1c1c;font-weight:600}
 .match .err{color:#ffc9c0}
@@ -127,51 +156,94 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-bet
 footer a{color:var(--lime)}
 footer p{max-width:60ch}
 
-@media(max-width:860px){
- .intro,.match .cols{grid-template-columns:1fr}
- .filters{grid-template-columns:1fr 1fr}
- .card{grid-template-columns:1fr auto}
- .card>.who{grid-column:1}.card>.ev{grid-column:2;grid-row:1}.card>.foc,.card>.ses{grid-column:1/-1}
- .rooms{grid-template-columns:1fr}
- .rooms button,.rooms button+button{padding:16px 0;border-left:0;border-bottom:1px solid var(--rule)}
- .event{grid-template-columns:1fr}
+@media(hover:hover){
+ .slot:hover b,.card h3 button:hover,.ev-card h3 button:hover{text-decoration:underline;text-underline-offset:3px}
+ .wall button:hover img{transform:scale(1.05)}
+ .tabs button:not([aria-pressed=true]):hover{background:var(--tint)}
 }
-@media(max-width:560px){.bar p[role]{width:100%}.nav img{height:38px}.nav nav a{padding:10px 8px;font-size:14px}.db,.dh{padding-inline:16px}}
+@media(max-width:1000px){.evs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){
+ .hero .wrap,.match .cols{grid-template-columns:1fr}
+ .wall{grid-template-columns:repeat(6,1fr);gap:8px}
+ .filters{grid-template-columns:1fr 1fr}
+ .parts{grid-template-columns:1fr;gap:26px}
+ .card{grid-template-columns:64px 1fr;gap:10px 16px}
+ .card>.foc,.card>.ses{grid-column:1/-1}
+ .card>.ev{grid-column:1/-1}
+ .foc:empty{display:none}
+ .list:not(.all) .card:nth-child(n+11){display:none}
+}
+@media(max-width:720px){
+ .evs{grid-template-columns:1fr;gap:0;margin-top:14px}
+ .ev-card{display:grid;grid-template-columns:104px 1fr;gap:0 14px;padding:16px 0;border-bottom:1px solid var(--rule)}
+ .ev-card .art{align-self:start}
+ .ev-card .txt{padding:0}
+ .ev-card .btn{grid-column:1/-1;margin-top:12px}
+ .ev-card .desc{display:none}
+ .evs:not(.all) .ev-card:nth-child(n+7){display:none}
+ .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
+ .tabs button{padding:6px 4px;text-align:center}
+ .deadline .btn,.cta .btn{flex:1 1 auto}
+}
+@media(min-width:721px){#moreEvents{display:none}}
+@media(min-width:861px){#morePeople{display:none}}
+@media(max-width:560px){
+ .bar p[role]{width:100%}.bar .btn{flex:1}
+ .nav .wrap{gap:8px}.nav img{height:36px}.nav nav a{min-height:44px;padding:11px 7px;font-size:14px}
+ .db,.dh{padding-left:16px;padding-right:16px}
+ dialog{width:100%;max-width:100%;max-height:92vh;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0}
+ .db{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+}
+@media(max-width:359px){.nav nav a{padding-inline:5px;font-size:13px}}
+@media(max-width:340px){.filters{grid-template-columns:1fr}.ev-card{grid-template-columns:84px 1fr}.nav img{height:28px}.nav nav a{padding-inline:3px;font-size:12.5px}.nav .wrap{gap:4px;padding-inline:12px}}
+footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a href="https://yushanventures.com/"><img src="assets/yushan-logo.png" alt="Yushan Ventures" width="68" height="46"></a>
-  <nav aria-label="Page"><a href="#investors">Investors</a><a href="#match">Matchmaker</a><a href="#events">Schedule</a></nav>
+  <nav aria-label="Page"><a href="#events">Events</a><a href="#days">By day</a><a href="#investors">Investors</a><a href="#match">Match</a></nav>
 </div></header>
 
 <main>
 <div class="hero"><div class="wrap">
-  <div class="intro">
+  <div>
     <h1>Which investors are at CES 2027, and what room they're in</h1>
-    <p><span id="badgeCount">All</span> people named on the CES program or a side-event listing, each with a source. Las Vegas, January 6-9, with some events on the 5th. Many more investors attend without speaking.</p>
+    <p><span id="badgeCount">All</span> people named on the CES program or by an event host, plus <span id="eventCount">the</span> investor events you can sign up for. Las Vegas, January&nbsp;5&nbsp;to&nbsp;9.</p>
+    <div class="cta"><a class="btn solid" href="#events">See investor events</a><a class="btn" href="#investors">Find an investor</a></div>
   </div>
-  <div class="board" tabindex="0" role="region" aria-label="Sessions by day and hour"><div class="board-in" id="board"></div></div>
-  <p class="key">Each block is a session or event; the number is how many listed people are in it. Solid: on the CES program. Dashed: event listing, confirm first. Times are Las Vegas time.</p>
+  <div class="wall" id="wall"></div>
 </div></div>
 
-<section><div class="wrap">
-  <h2>Where the most listed investors share a stage</h2>
-  <div class="rooms" id="rooms"></div>
+<section class="white" id="events"><div class="wrap">
+  <h2>Investor events you can sign up for</h2>
+  <p class="lead">Each button opens the host's own sign-up page, or an email to CES for its invite-only events. Hosts choose who gets in, so apply early.</p>
+  <div class="deadline" id="deadline" hidden><p><b>CES Investor Program: applications close December 23.</b> For investors who want funding details on CES exhibitors before the show.</p><a class="btn solid" href="https://www.ces.tech/attendee-guides/investor-program/#InvestorApplication" target="_blank" rel="noopener">Apply on ces.tech</a></div>
+  <div class="tabs" id="eventTabs" role="group" aria-label="Filter events by day"></div>
+  <div class="evs" id="eventsGrid"></div>
+  <button class="btn more" id="moreEvents">Show all events</button>
+</div></section>
+
+<section id="days"><div class="wrap">
+  <h2>Who's on, day by day</h2>
+  <p class="lead">Pick a day, then tap a session for the room, the people and the source. Times are Las Vegas time and can change.</p>
+  <div class="tabs" id="dayTabs" role="group" aria-label="Choose a day"></div>
+  <div class="parts" id="planner"></div>
 </div></section>
 
 <section class="white" id="investors"><div class="wrap">
   <h2>Find investors</h2>
   <div class="filters">
-    <label>Name, firm or focus<input type="search" id="search" placeholder="Robotics, climate, Amino..."></label>
+    <label>Name, firm or focus<input type="search" id="search" autocomplete="off" enterkeyhint="search" placeholder="Robotics, climate, Amino..."></label>
     <label>Day<select id="day"><option value="">All days</option><option value="Jan 5">Tue, Jan 5</option><option value="Jan 6">Wed, Jan 6</option><option value="Jan 7">Thu, Jan 7</option><option value="Jan 8">Fri, Jan 8</option></select></label>
     <label>Type<select id="type"><option value="">All types</option></select></label>
-    <label>Evidence<select id="evidence"><option value="">All</option><option value="program">On CES program</option><option value="listing">Event listing, confirm first</option></select></label>
+    <label>Evidence<select id="evidence"><option value="">All</option><option value="program">On CES program</option><option value="listing">Named by event host</option></select></label>
   </div>
   <div class="bar"><p role="status"><span id="resultCount">0</span> of <span id="totalCount">0</span> people</p>
     <button class="btn" id="reset">Clear filters</button><button class="btn" id="csv">Export CSV</button></div>
   <div class="list" id="investorGrid"></div>
+  <button class="btn more" id="morePeople">Show all</button>
 </div></section>
 
 <section class="match" id="match"><div class="wrap cols">
@@ -183,20 +255,15 @@ footer p{max-width:60ch}
     <div class="results" id="aiResults" aria-live="polite"></div></div>
 </div></section>
 
-<section class="sched" id="events"><div class="wrap">
-  <h2>Full schedule</h2>
-  <p class="lead">Rooms and times change. Open the source link before you walk over.</p>
-  <div id="eventsGrid"></div>
-</div></section>
 </main>
 
 <footer><div class="wrap">
-  <p>Published by <a href="https://yushanventures.com/">Yushan Ventures</a>. Independent list, not affiliated with CES or CTA. Last checked <span id="updated">December 2026</span>.</p>
+  <p>Published by <a href="https://yushanventures.com/">Yushan Ventures</a>. Independent list, not affiliated with CES or CTA. Photos come from the CES speaker directory and event hosts; logos and event artwork belong to their owners. Last checked <span id="updated">December 2026</span>.</p>
   <p>Someone missing? <a href="mailto:vh@yushanventures.com?subject=CES%202027%20investor&amp;body=Name%3A%0AFirm%3A%0ASource%20link%3A">Send us a name</a></p>
 </div></footer>
 
 <dialog id="detailModal" aria-labelledby="modalName">
-  <div class="dh"><div><h2 id="modalName"></h2><div id="modalCompany"></div></div><button id="closeBtn" aria-label="Close">&times;</button></div>
+  <div class="dh"><div class="id"><span class="face" id="modalFace"></span><div><h2 id="modalName"></h2><div id="modalCompany"></div></div></div><button id="closeBtn" aria-label="Close">&times;</button></div>
   <div class="db" id="modalBody"></div>
 </dialog>
 
@@ -207,10 +274,10 @@ const API = /(^|\.)yushanventures\.com$/.test(location.hostname) ? 'https://ces-
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
-const EVIDENCE = {program: 'On CES program', listing: 'Event listing'};
+const EVIDENCE = {program: 'On CES program', listing: 'Named by event host'};
 const DAYS = {'Jan 5': 'Tuesday', 'Jan 6': 'Wednesday', 'Jan 7': 'Thursday', 'Jan 8': 'Friday', 'Jan 9': 'Saturday'};
-const START = 9, HOURS = 12;
-let investors = [], events = [], shown = [], currentId = null;
+const PARTS = [['Morning', 0, 12], ['Afternoon', 12, 17], ['Evening', 17, 25]];
+let investors = [], events = [], shown = [], currentId = null, eventDay = '', planDay = 'Jan 6';
 
 const name = i => `${i.firstName} ${i.lastName}`;
 const byId = id => investors.find(i => i.id === Number(id));
@@ -218,33 +285,50 @@ const tag = e => `<span class="tag ${e === 'program' ? '' : 'listing'}">${EVIDEN
 const sessionText = i => i.sessions.map(x => `${x.title} (${[x.date, x.time, x.location].filter(Boolean).join(', ')})`).join('; ');
 const hour = t => { const m = /(\d+):(\d+)\s*([AP])M/.exec(t || ''); return m ? m[1] % 12 + (m[3] === 'P' ? 12 : 0) + m[2] / 60 : null; };
 const span = t => { const [a, b] = (t || '').split(' - ').map(hour); return a == null ? null : [a, b ?? a + .67]; };
-const people = n => n === 1 ? '1 person' : `${n} people`;
+const start = e => span(e.time)?.[0] ?? 99;
+const initials = s => s.replace(/[^\p{L}\d ]/gu, '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const pic = i => i.photo ? `<img src="${esc(i.photo)}" alt="" width="64" height="64" loading="lazy" decoding="async" data-alt="${esc(initials(name(i)))}">` : esc(initials(name(i)));
+const face = i => `<span class="face" aria-hidden="true">${pic(i)}</span>`;
+const logo = i => i.logo ? `<img class="logo" src="${esc(i.logo)}" alt="" width="28" height="28" loading="lazy" decoding="async">` : i.company === 'Independent' ? '' : `<span class="logo txt" aria-hidden="true">${esc(initials(i.company))}</span>`;
+const firm = i => `<div class="firm">${logo(i)}<span>${esc(i.company)}</span></div>`;
+const listed = e => e.attendees.map(byId).filter(Boolean);
+const faces = p => `<span class="faces">${p.slice(0, 4).map(face).join('')}</span>`;
+const dayTabs = (all, on, n) => (all ? [''] : []).concat(Object.keys(DAYS).filter(d => n(d))).map(d => `<button data-pick="${d}" aria-pressed="${d === on}">${d ? DAYS[d].slice(0, 3) + ' ' + d.slice(4) : 'All'}<small>${n(d)}</small></button>`).join('');
 
-function drawBoard() {
-  const labels = Array.from({length: 6}, (_, k) => START + k * 2);
-  let html = `<div class="hours"><i></i><div>${labels.map(h => `<span style="left:${(h - START) / HOURS * 100}%">${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}</span>`).join('')}</div></div>`;
-  for (const d of Object.keys(DAYS)) {
-    const list = events.map((e, k) => ({e, k, t: span(e.time)})).filter(x => x.e.date === d && x.t).sort((a, b) => a.t[0] - b.t[0]);
-    if (!list.length) continue;
-    const ends = [];
-    const slots = list.map(({e, k, t: [a, b]}) => {
-      let lane = ends.findIndex(x => x <= a + .001);
-      if (lane < 0) lane = ends.length;
-      ends[lane] = Math.max(b, a + .5);
-      const n = e.attendees.length, wide = b - a > 1.4;
-      const label = wide ? e.title + (n ? ` (${n})` : '') : n || '';
-      return `<button class="slot ${e.evidence === 'program' ? '' : 'listing'}" data-event="${k}" style="left:${(a - START) / HOURS * 100}%;width:calc(${(Math.min(b, START + HOURS) - a) / HOURS * 100}% - 3px);top:${8 + lane * 31}px" title="${esc(`${e.time}: ${e.title}`)}" aria-label="${esc(`${e.title}, ${d}, ${e.time}, ${people(n)} listed`)}">${esc(label)}</button>`;
-    }).join('');
-    const count = investors.filter(i => i.sessions.some(s => s.date === d)).length;
-    html += `<div class="day"><button data-day="${d}"><b>${DAYS[d].slice(0, 3)} ${d.slice(4)}</b><span>${people(count)}</span></button><div class="lanes" style="height:${ends.length * 31 + 12}px">${slots}</div></div>`;
-  }
-  $('board').innerHTML = html;
+function drawWall() {
+  const best = events.filter(e => e.evidence === 'program').sort((a, b) => b.attendees.length - a.attendees.length).flatMap(listed);
+  $('wall').innerHTML = [...new Set(best)].filter(i => i.photo && i.type !== 'Ecosystem').slice(0, 12)
+    .map(i => `<button data-person="${Number(i.id)}" aria-label="${esc(`${name(i)}, ${i.company}`)}" title="${esc(`${name(i)}, ${i.company}`)}"><img src="${esc(i.photo)}" alt="" width="160" height="160" decoding="async"></button>`).join('');
 }
 
-function drawRooms() {
-  const inv = e => e.attendees.map(byId).filter(i => i && i.type !== 'Ecosystem');
-  $('rooms').innerHTML = events.map((e, k) => ({e, k, p: inv(e)})).filter(x => x.e.evidence === 'program').sort((a, b) => b.p.length - a.p.length).slice(0, 3)
-    .map(({e, k, p}) => `<button data-event="${k}"><span class="when">${DAYS[e.date]}, ${esc(e.date)}, ${esc(e.time)}</span><h3>${esc(e.title)}</h3><span>${esc(p.map(i => `${name(i)} (${i.company})`).join(', '))}</span><span class="small">${esc(e.location)}</span></button>`).join('');
+const isMail = e => /^mailto:/.test(e.signup);
+const signup = e => `<a class="btn solid" href="${/^mailto:Investors@cta\.tech/.test(e.signup) ? esc(e.signup) : safeUrl(e.signup)}" ${isMail(e) ? '' : 'target="_blank" rel="noopener"'} aria-label="${isMail(e) ? 'Ask CES for an invite' : 'Sign up'}: ${esc(e.title)}">${isMail(e) ? 'Ask CES for an invite' : 'Sign up'}</a>`;
+
+function drawEvents() {
+  const inv = events.map((e, k) => ({e, k})).filter(x => x.e.investorEvent);
+  $('eventCount').textContent = inv.length;
+  $('eventTabs').innerHTML = dayTabs(true, eventDay, d => inv.filter(x => !d || x.e.date === d).length);
+  const list = inv.filter(x => !eventDay || x.e.date === eventDay).sort((a, b) => a.e.date.localeCompare(b.e.date) || start(a.e) - start(b.e));
+  $('eventsGrid').innerHTML = list.map(({e, k}) => { const p = listed(e); return `<article class="ev-card">
+    <button class="art" data-event="${k}" tabindex="-1" aria-hidden="true"><img src="${esc(e.image)}" alt="" width="280" height="280" loading="lazy" decoding="async"></button>
+    <div class="txt"><div class="when">${DAYS[e.date].slice(0, 3)}, ${esc(e.date)}, ${esc(e.time)}</div>
+      <h3><button data-event="${k}" style="all:unset;cursor:pointer">${esc(e.title)}</button></h3>
+      <div class="small">${esc(e.location)}</div><p class="small desc">${esc(e.desc)}</p>
+      ${p.length ? `<div class="stack">${faces(p)}<span>${p.length} listed</span></div>` : ''}
+      <div class="small"><b>${esc(e.access)}</b></div></div>
+    ${signup(e)}</article>`; }).join('');
+  $('moreEvents').hidden = list.length <= 6 || $('eventsGrid').classList.contains('all');
+  $('moreEvents').textContent = `Show all ${list.length} events`;
+}
+
+function drawPlanner() {
+  const on = events.map((e, k) => ({e, k}));
+  $('dayTabs').innerHTML = dayTabs(false, planDay, d => { const n = new Set(on.filter(x => x.e.date === d).flatMap(x => x.e.attendees)).size; return n && n + (n === 1 ? ' person' : ' people'); });
+  $('planner').innerHTML = PARTS.map(([label, a, b]) => {
+    const list = on.filter(x => x.e.date === planDay && start(x.e) >= a && start(x.e) < b).sort((x, y) => start(x.e) - start(y.e));
+    return list.length ? `<div><h3>${label}</h3>${list.map(({e, k}) => { const p = listed(e); return `<button class="slot" data-event="${k}"><span class="when">${esc(e.time)}</span><b>${esc(e.title)}</b><span class="small">${esc(e.location)}</span>
+      ${p.length ? `<span class="stack">${faces(p)}<span>${esc(p.map(name).join(', '))}</span></span>` : '<span class="stack small">Investor event, no names published</span>'}</button>`; }).join('')}</div>` : '';
+  }).join('');
 }
 
 function filterInvestors() {
@@ -252,50 +336,50 @@ function filterInvestors() {
   shown = investors.filter(i => (!q || [name(i), i.company, i.title, i.focus].join(' ').toLowerCase().includes(q))
     && (!type || i.type === type) && (!ev || i.evidence === ev) && (!day || i.sessions.some(s => s.date === day)));
   $('resultCount').textContent = shown.length;
+  $('investorGrid').classList.remove('all');
+  $('morePeople').hidden = shown.length <= 10;
+  $('morePeople').textContent = `Show all ${shown.length} people`;
   $('investorGrid').innerHTML = shown.map(i => `<article class="card">
-    <div class="who"><h3><button data-person="${Number(i.id)}">${esc(name(i))}</button></h3><div>${esc(i.company)}</div><div class="small">${esc(i.type === 'Ecosystem' ? 'Ecosystem, not an investor' : i.type)}</div></div>
+    <button class="face" data-person="${Number(i.id)}" tabindex="-1" aria-hidden="true">${pic(i)}</button>
+    <div class="who"><h3><button data-person="${Number(i.id)}">${esc(name(i))}</button></h3>${firm(i)}<div class="small">${esc(i.type === 'Ecosystem' ? 'Ecosystem, not an investor' : i.type)}</div></div>
     <div class="foc">${esc(i.focus)}</div>
-    <div class="ses">${i.sessions.map(s => `<div class="sess"><div class="when">${esc([DAYS[s.date]?.slice(0, 3) + ' ' + s.date, s.time].filter(Boolean).join(', '))}</div>${esc(s.title)}<div class="small">${esc(s.location)}</div></div>`).join('')}</div>
+    <div class="ses">${i.sessions.map(s => `<div class="sess"><div class="when">${esc([DAYS[s.date]?.slice(0, 3) + ', ' + s.date, s.time].filter(Boolean).join(', '))}</div>${esc(s.title)}<div class="small">${esc(s.location)}</div></div>`).join('')}</div>
     <div class="ev">${tag(i.evidence)}</div></article>`).join('') || '<p class="empty">No one matches those filters. Clear one and try again.</p>';
 }
 
 function resetFilters() { for (const id of ['search', 'day', 'type', 'evidence']) $(id).value = ''; filterInvestors(); }
 
-function drawEvents() {
-  $('eventsGrid').innerHTML = Object.keys(DAYS).map(d => {
-    const list = events.map((e, k) => ({e, k})).filter(x => x.e.date === d).sort((a, b) => (span(a.e.time)?.[0] ?? 99) - (span(b.e.time)?.[0] ?? 99));
-    return list.length ? `<h3 class="d">${DAYS[d]}, ${d}</h3>` + list.map(({e, k}) => `<article class="event" id="event-${k}" tabindex="-1">
-      <div class="when">${esc(e.time)}</div>
-      <div><h4>${esc(e.title)}</h4><div class="small">${esc(e.location)}</div>${e.desc ? `<p class="small">${esc(e.desc)}</p>` : ''}
-        <div class="small"><a href="${safeUrl(e.source)}" target="_blank" rel="noopener">${e.evidence === 'program' ? 'CES page' : 'Event listing, confirm first'}</a></div></div>
-      <div class="names">${e.attendees.map(byId).filter(Boolean).map(i => `<button data-person="${Number(i.id)}">${esc(name(i))}</button>`).join('') || '<span class="small">No names published</span>'}</div>
-    </article>`).join('') : '';
-  }).join('');
+function showDialog(title, sub, facesHtml, body) {
+  $('modalName').textContent = title; $('modalCompany').textContent = sub; $('modalFace').innerHTML = facesHtml; $('modalBody').innerHTML = body;
+  const d = $('detailModal');
+  if (!d.open) d.showModal ? d.showModal() : d.setAttribute('open', '');
+  document.body.classList.add('locked'); d.scrollTop = 0;
 }
 
-function goToEvent(k) {
-  document.querySelector('.event.hit')?.classList.remove('hit');
-  const el = $('event-' + k);
-  el.classList.add('hit'); el.scrollIntoView({block: 'center'}); el.focus({preventScroll: true});
+function openEvent(k) {
+  const e = events[k], p = listed(e);
+  if (!e) return;
+  currentId = null;
+  showDialog(e.title, `${DAYS[e.date]}, ${e.date}, ${e.time}`, '', `
+    <div>${e.image ? `<img class="hero-art" src="${esc(e.image)}" alt="" width="320" height="320">` : ''}<h3>Where</h3><p>${esc(e.location)}</p>${e.desc ? `<p>${esc(e.desc)}</p>` : ''}${e.host ? `<p class="small">Host: ${esc(e.host)}. ${esc(e.access)}.</p>` : ''}
+      <div class="bar">${e.signup ? signup(e) : ''}<a class="btn" href="${safeUrl(e.source)}" target="_blank" rel="noopener">${e.evidence === 'program' ? 'Check on ces.tech' : 'Event page'}</a></div></div>
+    <div><h3>Listed people</h3>${p.length ? `<div class="plist">${p.map(i => `<button data-person="${Number(i.id)}">${face(i)}<span><b>${esc(name(i))}</b>${esc(i.company)}</span></button>`).join('')}</div>` : '<p>The host has not published investor names.</p>'}</div>`);
 }
 
 function openPerson(id) {
   const i = byId(id);
   if (!i) return;
   currentId = i.id;
-  $('modalName').textContent = name(i);
-  $('modalCompany').textContent = i.title || i.company;
   const li = 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(`${name(i)} ${i.company}`);
-  $('modalBody').innerHTML = `
+  showDialog(name(i), i.title || i.company, pic(i), `
+    <div>${firm(i)}</div>
     <div><h3>Where to find them</h3>${i.sessions.map(s => `<p><span class="when">${esc([DAYS[s.date] + ', ' + s.date, s.time].filter(Boolean).join(', '))}</span><br>${esc(s.title)}<br><span class="small">${esc(s.location)}</span></p>`).join('')}</div>
     <div><h3>About</h3><p>${esc(i.type === 'Ecosystem' ? 'Ecosystem, not an investor' : i.type)}${i.focus ? '. Focus: ' + esc(i.focus) : ''}</p><p>${esc(i.notes)}</p><p><a href="${esc(li)}" target="_blank" rel="noopener">Search on LinkedIn</a></p></div>
-    <div><h3>Evidence</h3><p>${i.evidence === 'program' ? 'Listed as a speaker in the official CES directory.' : 'Named on a side-event listing. Confirm with the organizer.'} Checked ${esc(i.checked)}. <a href="${safeUrl(i.source)}" target="_blank" rel="noopener">Open source</a></p></div>
+    <div><h3>Evidence</h3><p>${i.evidence === 'program' ? 'Listed as a speaker in the official CES directory.' : 'Named on the event host\'s page. Lineups change, so check with the host.'} Checked ${esc(i.checked)}. <a href="${safeUrl(i.source)}" target="_blank" rel="noopener">Open source</a></p></div>
     <div><h3>Draft an email</h3><label class="field" for="emailPitch">Your startup in a sentence or two</label><textarea id="emailPitch"></textarea>
       <div class="bar"><button class="btn solid" id="emailBtn">Write draft</button><button class="btn" id="copyBtn" hidden>Copy</button></div>
       <p class="small">Written by Gemini from this profile. Your text goes to Google's API. Read it before you send it.</p>
-      <div id="emailContent" class="draft" aria-live="polite" hidden></div></div>`;
-  if (!$('detailModal').open) $('detailModal').showModal();
-  $('detailModal').scrollTop = 0;
+      <div id="emailContent" class="draft" aria-live="polite" hidden></div></div>`);
 }
 
 async function callGemini(text) {
@@ -314,7 +398,7 @@ async function runMatchmaker() {
     const list = investors.filter(i => i.type !== 'Ecosystem').map(i => ({id: i.id, name: name(i), firm: i.company, focus: i.focus, ces: sessionText(i)}));
     const out = await callGemini(`Match this startup description: "${desc}" with the top 5 investors from this list: ${JSON.stringify(list)}. Use only facts in the list. Return ONLY a JSON array with [{id, reason}].`);
     const hits = JSON.parse(out.slice(out.indexOf('['), out.lastIndexOf(']') + 1)).map(m => ({i: byId(m.id), reason: m.reason})).filter(m => m.i);
-    box.innerHTML = hits.map(({i, reason}) => `<article><button data-person="${Number(i.id)}">${esc(name(i))}</button> <span>${esc(i.company)}</span><p>${esc(reason)}</p><p class="when">${esc(i.sessions.map(s => [s.date, s.time, s.location].filter(Boolean).join(', ')).join('; '))}</p></article>`).join('') || '<p>No clear match. Try adding your sector and stage.</p>';
+    box.innerHTML = hits.map(({i, reason}) => `<article>${face(i)}<div><button data-person="${Number(i.id)}">${esc(name(i))}</button> <span>${esc(i.company)}</span><p>${esc(reason)}</p><p class="when">${esc(i.sessions.map(s => [s.date, s.time, s.location].filter(Boolean).join(', ')).join('; '))}</p></div></article>`).join('') || '<p>No clear match. Try adding your sector and stage.</p>';
   } catch (e) { box.innerHTML = `<p class="err">The matchmaker didn't answer (${esc(e.message)}). Try again in a minute.</p>`; }
   btn.disabled = false;
 }
@@ -324,7 +408,7 @@ async function writeEmail() {
   box.hidden = false;
   if (!pitch) { box.textContent = 'Add a sentence about your startup first.'; return; }
   btn.disabled = true; $('copyBtn').hidden = true; box.textContent = 'Writing...';
-  const role = i.evidence === 'program' ? 'They are a listed speaker at this CES 2027 session, so do not ask whether they are attending' : 'A side-event listing names them for this CES 2027 event, which is unconfirmed, so ask whether they will be there';
+  const role = i.evidence === 'program' ? 'They are a listed speaker at this CES 2027 session, so do not ask whether they are attending' : 'The host of this CES 2027 side event names them in its lineup, so do not ask whether they are attending';
   let text;
   try { text = await callGemini(`Write a cold email to ${name(i)} (${i.company}). They focus on: ${i.focus}. ${role}: ${sessionText(i)}. Do not claim any other facts about them. My pitch: ${pitch}. Keep it under 100 words. Mention CES immediately.`); }
   catch (e) { text = `The email writer didn't answer (${e.message}). Try again in a minute.`; }
@@ -344,15 +428,25 @@ function exportCSV() {
 
 document.addEventListener('click', e => {
   const t = e.target.closest('button');
-  if (e.target === $('detailModal')) $('detailModal').close();
+  if (e.target === $('detailModal')) closeDialog();
   if (!t) return;
   if (t.dataset.person) openPerson(t.dataset.person);
-  else if (t.dataset.event) goToEvent(t.dataset.event);
-  else if (t.dataset.day) { resetFilters(); $('day').value = t.dataset.day; filterInvestors(); $('investors').scrollIntoView(); }
+  else if (t.dataset.event) openEvent(t.dataset.event);
+  else if ('pick' in t.dataset) {
+    const d = t.dataset.pick, box = t.parentElement.id;
+    if (box === 'eventTabs') { eventDay = d; $('eventsGrid').classList.toggle('all', !!d); drawEvents(); } else { planDay = d; drawPlanner(); }
+    $(box).querySelector(`[data-pick="${d}"]`).focus({preventScroll: true});
+  }
+  else if (t.id === 'morePeople') { $('investorGrid').classList.add('all'); t.hidden = true; }
+  else if (t.id === 'moreEvents') { $('eventsGrid').classList.add('all'); t.hidden = true; }
   else if (t.id === 'emailBtn') writeEmail();
   else if (t.id === 'copyBtn') navigator.clipboard.writeText($('emailContent').textContent).then(() => t.textContent = 'Copied', () => t.textContent = 'Select and copy the text');
 });
-$('closeBtn').onclick = () => $('detailModal').close();
+const closeDialog = () => { const d = $('detailModal'); d.close ? d.close() : d.removeAttribute('open'); document.body.classList.remove('locked'); };
+$('closeBtn').onclick = closeDialog;
+$('detailModal').addEventListener('close', () => document.body.classList.remove('locked'));
+// A picture that fails to load falls back to initials
+document.addEventListener('error', e => { if (e.target.dataset?.alt) e.target.replaceWith(e.target.dataset.alt); }, true);
 $('reset').onclick = resetFilters;
 $('csv').onclick = exportCSV;
 $('matchBtn').onclick = runMatchmaker;
@@ -367,7 +461,10 @@ for (const id of ['search', 'day', 'type', 'evidence']) $(id).addEventListener('
     $('badgeCount').textContent = $('totalCount').textContent = investors.length;
     $('updated').textContent = new Date(data.updated + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
     $('type').insertAdjacentHTML('beforeend', [...new Set(investors.map(i => i.type))].sort().map(t => `<option value="${esc(t)}">${esc(t === 'Ecosystem' ? 'Ecosystem (not investors)' : t)}</option>`).join(''));
-    drawBoard(); drawRooms(); drawEvents(); resetFilters();
+    const today = new Date().toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'});
+    if (DAYS[today] && events.some(e => e.date === today)) planDay = today;
+    $('deadline').hidden = new Date() >= new Date('2026-12-24T00:00:00-08:00');
+    drawWall(); drawEvents(); drawPlanner(); resetFilters();
   } catch (e) { $('investorGrid').innerHTML = '<p class="empty">Could not load the investor list. Reload the page to try again.</p>'; }
 })();
 }

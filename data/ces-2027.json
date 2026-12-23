@@ -24,7 +24,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/modar-alaoui/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/1.webp",
+   "logo": "assets/firms/alm.webp"
   },
   {
    "id": 2,
@@ -46,7 +48,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/larry-li/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/2.webp",
+   "logo": "assets/firms/aminocapital.webp"
   },
   {
    "id": 3,
@@ -74,7 +78,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/sue-xu/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/3.webp",
+   "logo": "assets/firms/aminocapital.webp"
   },
   {
    "id": 4,
@@ -96,7 +102,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/amit-chaturvedy/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/4.webp",
+   "logo": "assets/firms/seventures.webp"
   },
   {
    "id": 5,
@@ -118,7 +126,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/james-mayer/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/5.webp",
+   "logo": "assets/firms/cabhi.webp"
   },
   {
    "id": 6,
@@ -140,7 +150,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/mel-barsky/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/6.webp",
+   "logo": "assets/firms/cabhi.webp"
   },
   {
    "id": 7,
@@ -162,7 +174,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/ro-gupta/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/7.webp",
+   "logo": "assets/firms/woven.webp"
   },
   {
    "id": 8,
@@ -184,7 +198,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/gero-corman/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/8.webp",
+   "logo": "assets/firms/porsche-se.webp"
   },
   {
    "id": 9,
@@ -206,7 +222,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/ellie-schriner/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/9.webp",
+   "logo": "assets/firms/honda.webp"
   },
   {
    "id": 10,
@@ -228,7 +246,8 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/simon-dean/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/10.webp"
   },
   {
    "id": 11,
@@ -250,7 +269,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/clara-de-ros/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/11.webp",
+   "logo": "assets/firms/plugandplaytechcenter.webp"
   },
   {
    "id": 12,
@@ -272,7 +293,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/steve-greenfield/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/12.webp",
+   "logo": "assets/firms/automotiveventures.webp"
   },
   {
    "id": 13,
@@ -294,7 +317,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/mo-islam/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/13.webp",
+   "logo": "assets/firms/obvious.webp"
   },
   {
    "id": 14,
@@ -316,7 +341,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/lee-larson/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/14.webp",
+   "logo": "assets/firms/piva.webp"
   },
   {
    "id": 15,
@@ -338,7 +365,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/oliver-mitchell/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/15.webp",
+   "logo": "assets/firms/ffvc.webp"
   },
   {
    "id": 16,
@@ -360,7 +389,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/ben-schlatka/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/16.webp",
+   "logo": "assets/firms/materialimpact.webp"
   },
   {
    "id": 17,
@@ -382,7 +413,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/sonny-vu/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/17.webp",
+   "logo": "assets/firms/liminal.webp"
   },
   {
    "id": 18,
@@ -410,7 +443,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/hank-thomas/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/18.webp",
+   "logo": "assets/firms/scvgroup.webp"
   },
   {
    "id": 19,
@@ -432,7 +467,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/james-parker/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/19.webp",
+   "logo": "assets/firms/leonidcp.webp"
   },
   {
    "id": 20,
@@ -454,7 +491,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/deborah-jackson/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/20.webp",
+   "logo": "assets/firms/plumalley.webp"
   },
   {
    "id": 21,
@@ -476,7 +515,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/lucy-chow/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/21.webp",
+   "logo": "assets/firms/pactvc.webp"
   },
   {
    "id": 22,
@@ -498,7 +539,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/trish-costello/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/22.webp",
+   "logo": "assets/firms/portfolia.webp"
   },
   {
    "id": 23,
@@ -520,7 +563,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/william-frist-md/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/23.webp",
+   "logo": "assets/firms/fcventures.webp"
   },
   {
    "id": 24,
@@ -542,7 +587,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/katelin-holloway/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/24.webp",
+   "logo": "assets/firms/sevensevensix.webp"
   },
   {
    "id": 25,
@@ -564,7 +611,8 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/mike-blank/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/25.webp"
   },
   {
    "id": 26,
@@ -586,7 +634,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/adam-friedman/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/26.webp",
+   "logo": "assets/firms/caa.webp"
   },
   {
    "id": 27,
@@ -608,7 +658,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/urs-cete/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/27.webp",
+   "logo": "assets/firms/1745ventures.webp"
   },
   {
    "id": 28,
@@ -630,7 +682,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/seth-hallen/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/28.webp",
+   "logo": "assets/firms/hallstoneventures.webp"
   },
   {
    "id": 29,
@@ -652,7 +706,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/megan-lightcap/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/29.webp",
+   "logo": "assets/firms/slow.webp"
   },
   {
    "id": 30,
@@ -674,7 +730,8 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/rachel-weiss/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/30.webp"
   },
   {
    "id": 31,
@@ -696,7 +753,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/sonita-lontoh/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/31.webp",
+   "logo": "assets/firms/swayvc.webp"
   },
   {
    "id": 32,
@@ -718,7 +777,8 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/greg-kahn/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/32.webp"
   },
   {
    "id": 33,
@@ -740,7 +800,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/mary-mckenna/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/33.webp",
+   "logo": "assets/firms/awakenangelshq.webp"
   },
   {
    "id": 34,
@@ -762,7 +824,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/peng-sang-cau/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/34.webp",
+   "logo": "assets/firms/siemens.webp"
   },
   {
    "id": 35,
@@ -784,7 +848,8 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/sunayna-tuteja/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/35.webp"
   },
   {
    "id": 36,
@@ -806,7 +871,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/heather-karatz/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/36.webp",
+   "logo": "assets/firms/thirdspace.webp"
   },
   {
    "id": 37,
@@ -828,7 +895,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/strauss-zelnick/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/37.webp",
+   "logo": "assets/firms/zmclp.webp"
   },
   {
    "id": 38,
@@ -850,7 +919,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/sydney-sykes/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/38.webp",
+   "logo": "assets/firms/nvidia.webp"
   },
   {
    "id": 39,
@@ -878,7 +949,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/anthony-pugliese/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/39.webp",
+   "logo": "assets/firms/energy.webp"
   },
   {
    "id": 40,
@@ -900,117 +973,9 @@
     }
    ],
    "source": "https://www.ces.tech/speakers/jared-yeager/",
-   "checked": "2026-12-23"
-  },
-  {
-   "id": 41,
-   "firstName": "Aaron",
-   "lastName": "Rose",
-   "company": "Silicon Valley Forum",
-   "title": "Board Chair",
-   "type": "Ecosystem",
-   "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
-   "evidence": "listing",
-   "returning": true,
-   "sessions": [
-    {
-     "date": "Jan 5",
-     "time": "11:30 AM - 7:00 PM",
-     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
-     "title": "Silicon Valley Funding Summit 2027"
-    }
-   ],
-   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
-   "checked": "2026-12-23"
-  },
-  {
-   "id": 42,
-   "firstName": "Niraj",
-   "lastName": "Saran",
-   "company": "Maya Valley Ventures",
-   "title": "Partner",
-   "type": "Venture Capital",
-   "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
-   "evidence": "listing",
-   "returning": true,
-   "sessions": [
-    {
-     "date": "Jan 5",
-     "time": "11:30 AM - 7:00 PM",
-     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
-     "title": "Silicon Valley Funding Summit 2027"
-    }
-   ],
-   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
-   "checked": "2026-12-23"
-  },
-  {
-   "id": 43,
-   "firstName": "Avery",
-   "lastName": "Lu",
-   "company": "Aventurine Capital Group",
-   "title": "Partner",
-   "type": "Venture Capital",
-   "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
-   "evidence": "listing",
-   "returning": true,
-   "sessions": [
-    {
-     "date": "Jan 5",
-     "time": "11:30 AM - 7:00 PM",
-     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
-     "title": "Silicon Valley Funding Summit 2027"
-    }
-   ],
-   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
-   "checked": "2026-12-23"
-  },
-  {
-   "id": 44,
-   "firstName": "Han",
-   "lastName": "Ko",
-   "company": "USAKO Group",
-   "title": "Managing Director",
-   "type": "Venture Capital",
-   "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
-   "evidence": "listing",
-   "returning": true,
-   "sessions": [
-    {
-     "date": "Jan 5",
-     "time": "11:30 AM - 7:00 PM",
-     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
-     "title": "Silicon Valley Funding Summit 2027"
-    }
-   ],
-   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
-   "checked": "2026-12-23"
-  },
-  {
-   "id": 45,
-   "firstName": "Adam",
-   "lastName": "Grill",
-   "company": "Odyssey Group",
-   "title": "CEO and Group President",
-   "type": "Family Office",
-   "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
-   "evidence": "listing",
-   "returning": true,
-   "sessions": [
-    {
-     "date": "Jan 5",
-     "time": "11:30 AM - 7:00 PM",
-     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
-     "title": "Silicon Valley Funding Summit 2027"
-    }
-   ],
-   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/40.webp",
+   "logo": "assets/firms/frame1games.webp"
   },
   {
    "id": 46,
@@ -1020,14 +985,14 @@
    "title": "Founding Managing Partner",
    "type": "Venture Capital",
    "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "notes": "On the \"VC in AI Outlook\" panel at 6:00 PM and judging pitches at 6:35 PM, per the organizer's agenda.",
    "evidence": "listing",
    "returning": false,
    "sessions": [
     {
      "date": "Jan 6",
-     "time": "5:00 PM - 7:00 PM",
-     "location": "Turnberry Towers, Las Vegas",
+     "time": "5:00 PM - 7:15 PM",
+     "location": "Turnberry Towers East, Community Room, 322 Karen Ave",
      "title": "Silicon Dragon CES 2027"
     }
    ],
@@ -1042,14 +1007,14 @@
    "title": "Managing Partner",
    "type": "Venture Capital",
    "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "notes": "On the \"VC in AI Outlook\" panel at 6:00 PM and judging pitches at 6:35 PM, per the organizer's agenda.",
    "evidence": "listing",
    "returning": false,
    "sessions": [
     {
      "date": "Jan 6",
-     "time": "5:00 PM - 7:00 PM",
-     "location": "Turnberry Towers, Las Vegas",
+     "time": "5:00 PM - 7:15 PM",
+     "location": "Turnberry Towers East, Community Room, 322 Karen Ave",
      "title": "Silicon Dragon CES 2027"
     }
    ],
@@ -1064,7 +1029,7 @@
    "title": "General Partner",
    "type": "Venture Capital",
    "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "notes": "Listed under Speakers & Judges on the organizer's page.",
    "evidence": "listing",
    "returning": false,
    "sessions": [
@@ -1076,17 +1041,19 @@
     }
    ],
    "source": "https://www.startupworldcup.io/las-vegas-2027",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "photo": "assets/people/48.webp",
+   "logo": "assets/firms/j2vp.webp"
   },
   {
    "id": 49,
    "firstName": "Scott",
    "lastName": "Kelly",
    "company": "Black Dog Venture Partners",
-   "title": "Host",
-   "type": "Venture Capital",
+   "title": "Founder and CEO",
+   "type": "Ecosystem",
    "focus": "",
-   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "notes": "Hosts the reception. Black Dog describes itself as a business accelerator that connects founders with investors.",
    "evidence": "listing",
    "returning": false,
    "sessions": [
@@ -1097,8 +1064,80 @@
      "title": "Investors and Innovators at CES"
     }
    ],
-   "source": "https://finance.yahoo.com/small-business/articles/black-dog-venture-partners-host-171500600.html",
-   "checked": "2026-12-23"
+   "source": "https://luma.com/CESLasVegas",
+   "checked": "2026-12-23",
+   "photo": "assets/people/49.webp"
+  },
+  {
+   "id": 50,
+   "firstName": "Natasha",
+   "lastName": "Sharma",
+   "company": "True Ventures",
+   "title": "Principal",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Listed under Speakers & Judges on the organizer's page.",
+   "evidence": "listing",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "5:00 PM - 8:30 PM",
+     "location": "Planet Hollywood, Celebrity Ballroom 1-3",
+     "title": "Startup World Cup Las Vegas Regional"
+    }
+   ],
+   "source": "https://www.startupworldcup.io/las-vegas-2027",
+   "checked": "2026-12-23",
+   "photo": "assets/people/50.webp",
+   "logo": "assets/firms/trueventures.webp"
+  },
+  {
+   "id": 51,
+   "firstName": "Deborah",
+   "lastName": "Magid",
+   "company": "NextStar Venture Partners",
+   "title": "Co-Founder and Managing Director",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Listed under Speakers & Judges on the organizer's page.",
+   "evidence": "listing",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "5:00 PM - 8:30 PM",
+     "location": "Planet Hollywood, Celebrity Ballroom 1-3",
+     "title": "Startup World Cup Las Vegas Regional"
+    }
+   ],
+   "source": "https://www.startupworldcup.io/las-vegas-2027",
+   "checked": "2026-12-23",
+   "photo": "assets/people/51.webp",
+   "logo": "assets/firms/nextstarventurepartners.webp"
+  },
+  {
+   "id": 52,
+   "firstName": "Ben",
+   "lastName": "Narasin",
+   "company": "Tenacity Venture Partners",
+   "title": "",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "On the \"VC in AI Outlook\" panel at 6:00 PM and judging pitches at 6:35 PM, per the organizer's agenda.",
+   "evidence": "listing",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "5:00 PM - 7:15 PM",
+     "location": "Turnberry Towers East, Community Room, 322 Karen Ave",
+     "title": "Silicon Dragon CES 2027"
+    }
+   ],
+   "source": "https://www.eventbrite.com/e/silicon-dragon-ces-2027-tickets-2004082065406",
+   "checked": "2026-12-23",
+   "logo": "assets/firms/tenacity.webp"
   }
  ],
  "events": [
@@ -1118,18 +1157,17 @@
    "title": "Silicon Valley Funding Summit 2027",
    "date": "Jan 5",
    "time": "11:30 AM - 7:00 PM",
-   "location": "Listings conflict: Tuscany Suites or International Innovation Center",
+   "location": "International Innovation Center, 300 S 4th St, Suite 180",
    "type": "Competition",
    "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
-   "desc": "Pitch event the day before CES. Confirm the venue and hours with the organizer: listings disagree on both.",
+   "desc": "Startup pitches with an investor lunch at noon. The organizer only publishes a sample of investors who usually attend, so no names are listed here.",
    "evidence": "listing",
-   "attendees": [
-    41,
-    42,
-    43,
-    44,
-    45
-   ]
+   "attendees": [],
+   "host": "Enrichers",
+   "access": "Tickets on Eventbrite",
+   "signup": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
+   "image": "assets/events/svfs.webp",
+   "investorEvent": true
   },
   {
    "title": "Monetization Matrix: Dynamics of Immersion",
@@ -1164,7 +1202,12 @@
    "source": "https://luma.com/prmq3916",
    "desc": "Korean startups meet VCs, angels and corporate investors. Includes a reverse pitch by investors. Host approval needed. No investor names published.",
    "evidence": "listing",
-   "attendees": []
+   "attendees": [],
+   "host": "CES 2027 Korea Pavilion",
+   "access": "Host approves each guest",
+   "signup": "https://luma.com/prmq3916",
+   "image": "assets/events/kstartup.webp",
+   "investorEvent": true
   },
   {
    "title": "Permission to Act: Agentic AI and Accountability in the Vehicle",
@@ -1317,16 +1360,22 @@
   {
    "title": "Silicon Dragon CES 2027",
    "date": "Jan 6",
-   "time": "5:00 PM - 7:00 PM",
-   "location": "Turnberry Towers, Las Vegas",
+   "time": "5:00 PM - 7:15 PM",
+   "location": "Turnberry Towers East, Community Room, 322 Karen Ave",
    "type": "Networking",
    "source": "https://www.eventbrite.com/e/silicon-dragon-ces-2027-tickets-2004082065406",
-   "desc": "Includes a \"VC in AI Outlook\" session at 6 PM per Eventbrite. The organizer's own page shows a different agenda, so confirm the speakers.",
+   "desc": "VC in AI Outlook panel at 6:00 PM, then startup pitches judged by the same three investors at 6:35 PM.",
    "evidence": "listing",
    "attendees": [
     46,
-    47
-   ]
+    47,
+    52
+   ],
+   "host": "Silicon Dragon Ventures",
+   "access": "Tickets on Eventbrite",
+   "signup": "https://www.eventbrite.com/e/silicon-dragon-ces-2027-tickets-2004082065406",
+   "image": "assets/events/dragon.webp",
+   "investorEvent": true
   },
   {
    "title": "Women's Health 2030: Unlocking a $527 Billion Opportunity, presented by Deloitte",
@@ -1459,7 +1508,12 @@
    "evidence": "program",
    "source": "https://www.ces.tech/schedule/ces-2027-investor-networking-reception",
    "desc": "Official CES reception for investors, VCs and industry leaders. Invite only: Investors@cta.tech.",
-   "attendees": []
+   "attendees": [],
+   "host": "CTA, official CES event",
+   "access": "Invite only, ask by email",
+   "signup": "mailto:Investors@cta.tech?subject=CES%202027%20Investor%20Networking%20Reception",
+   "image": "assets/events/ces.webp",
+   "investorEvent": true
   },
   {
    "title": "Startup World Cup Las Vegas Regional",
@@ -1468,11 +1522,18 @@
    "location": "Planet Hollywood, Celebrity Ballroom 1-3",
    "type": "Competition",
    "source": "https://www.startupworldcup.io/las-vegas-2027",
-   "desc": "Regional pitch final run by Pegasus Tech Ventures, with networking afterwards.",
+   "desc": "Fifteen startups pitch from 5:30 PM for a place in the $1M Grand Finale. Networking at 8:00 PM.",
    "evidence": "listing",
    "attendees": [
-    48
-   ]
+    48,
+    50,
+    51
+   ],
+   "host": "Pegasus Tech Ventures",
+   "access": "Tickets on Eventbrite",
+   "signup": "https://www.eventbrite.com/e/startup-world-cup-las-vegas-regional-2027-tickets-2002566288677",
+   "image": "assets/events/swc.webp",
+   "investorEvent": true
   },
   {
    "title": "Investors and Innovators at CES",
@@ -1480,12 +1541,17 @@
    "time": "6:00 PM - 9:00 PM",
    "location": "Address sent after approval",
    "type": "Networking",
-   "source": "https://finance.yahoo.com/small-business/articles/black-dog-venture-partners-host-171500600.html",
+   "source": "https://luma.com/CESLasVegas",
    "desc": "Reception by Black Dog Venture Partners for founders, VCs, angels, family offices and private equity. Host approval needed.",
    "evidence": "listing",
    "attendees": [
     49
-   ]
+   ],
+   "host": "Black Dog Venture Partners",
+   "access": "Host approves each guest",
+   "signup": "https://luma.com/CESLasVegas",
+   "image": "assets/events/blackdog.webp",
+   "investorEvent": true
   },
   {
    "title": "The Brain Health Revolution Has Finally Arrived",
@@ -1582,10 +1648,159 @@
    "time": "7:00 PM - 10:00 PM",
    "location": "Las Vegas, venue on registration",
    "type": "Networking",
-   "source": "https://luma.com/prem22sept",
-   "desc": "Listed as 35 startups and 35 investors, screened by the host. Paid. The investor lineup was not published when checked.",
+   "source": "https://luma.com/vcmixer3ces",
+   "desc": "35 startups and 35 investors, screened by the host. Investor names are not published.",
    "evidence": "listing",
-   "attendees": []
+   "attendees": [],
+   "host": "Synexis",
+   "access": "Free for active investors, founders pay",
+   "signup": "https://luma.com/vcmixer3ces",
+   "image": "assets/events/mixer.webp",
+   "investorEvent": true
+  },
+  {
+   "title": "Raisi Founder & Investor Breakfast",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 6",
+   "time": "9:00 AM - 11:30 AM",
+   "location": "Venue to be announced",
+   "host": "Raisi",
+   "access": "Host approves each guest",
+   "signup": "https://luma.com/raisi-ciw2",
+   "source": "https://luma.com/raisi-ciw2",
+   "image": "assets/events/raisi.webp",
+   "desc": "Coffee, a live podcast and an investor panel on turning a demo into a fundable business. The host says the exact time is still to be confirmed.",
+   "investorEvent": true
+  },
+  {
+   "title": "Synexis Premium Investor Dinner",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 6",
+   "time": "6:00 PM - 10:00 PM",
+   "location": "Address sent after approval",
+   "host": "Synexis",
+   "access": "Decision-makers only, host approves",
+   "signup": "https://luma.com/prem22sept",
+   "source": "https://luma.com/prem22sept",
+   "image": "assets/events/dinner.webp",
+   "desc": "Seated dinner for 20+ investors and 6 to 8 startups in AI, commerce and entertainment, by the host's count.",
+   "investorEvent": true
+  },
+  {
+   "title": "CES 2027 Investor and Startup Breakfast",
+   "type": "Networking",
+   "evidence": "program",
+   "attendees": [],
+   "date": "Jan 7",
+   "time": "7:30 AM - 9:00 AM",
+   "location": "Sent to invitees",
+   "host": "CTA, official CES event",
+   "access": "Invite only, ask by email",
+   "signup": "mailto:Investors@cta.tech?subject=CES%202027%20Investor%20and%20Startup%20Breakfast",
+   "source": "https://www.ces.tech/attendee-guides/startup-guide/",
+   "image": "assets/events/ces.webp",
+   "desc": "Investors and founders meet before the show floor opens.",
+   "investorEvent": true
+  },
+  {
+   "title": "Curated LP x GP x FO Luncheon",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 7",
+   "time": "12:00 PM - 2:00 PM",
+   "location": "Address sent after approval",
+   "host": "Synexis",
+   "access": "Fund managers and LPs, host approves",
+   "signup": "https://luma.com/lpgp3ces",
+   "source": "https://luma.com/lpgp3ces",
+   "image": "assets/events/lp.webp",
+   "desc": "For fund managers who are raising and the LPs and family offices who back them. Not for startups.",
+   "investorEvent": true
+  },
+  {
+   "title": "Brands & Capital",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 7",
+   "time": "5:30 PM - 8:30 PM",
+   "location": "Address sent after approval",
+   "host": "Sunstone Venture and Innovation Center",
+   "access": "Host approves each guest",
+   "signup": "https://luma.com/5vor6jxc",
+   "source": "https://luma.com/5vor6jxc",
+   "image": "assets/events/brands.webp",
+   "desc": "Private reception for founders, executives, investors and strategic partners.",
+   "investorEvent": true
+  },
+  {
+   "title": "Global Innovation Forum 2027",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 7",
+   "time": "5:30 PM - 9:00 PM",
+   "location": "Caesars Palace, Emperors Ballroom",
+   "host": "Global Innovation Forum",
+   "access": "VCs and media only",
+   "signup": "https://www.eventbrite.com/e/global-innovation-forum-2027-ces-2027-media-vc-only-tickets-2004342276705",
+   "source": "https://www.eventbrite.com/e/global-innovation-forum-2027-ces-2027-media-vc-only-tickets-2004342276705",
+   "image": "assets/events/gif.webp",
+   "desc": "Startup forum with 9+ global pavilions and 50+ investors, by the host's count.",
+   "investorEvent": true
+  },
+  {
+   "title": "K-Startup Demo Day & 1:1 Investor Meetings",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 8",
+   "time": "2:00 PM - 4:00 PM",
+   "location": "Venetian Expo, Booth 50765",
+   "host": "Beomjun Kim, K-Startup",
+   "access": "Open registration",
+   "signup": "https://luma.com/pf8ijr9t",
+   "source": "https://luma.com/pf8ijr9t",
+   "image": "assets/events/kdemo.webp",
+   "desc": "Four Korean AI startups show their products and take one-to-one investor meetings.",
+   "investorEvent": true
+  },
+  {
+   "title": "CES 2027 Afterparty & Demo Day",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 8",
+   "time": "3:00 PM - 5:30 PM",
+   "location": "Address sent after approval",
+   "host": "FounderGro Events",
+   "access": "Host approves each guest",
+   "signup": "https://luma.com/ces27",
+   "source": "https://luma.com/ces27",
+   "image": "assets/events/demoday.webp",
+   "desc": "AI startup demos and a panel on funding in 2027. Investors have their own ticket type; names are still to be announced.",
+   "investorEvent": true
+  },
+  {
+   "title": "Investor-Founder Connect",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 8",
+   "time": "5:30 PM - 7:00 PM",
+   "location": "Address sent after approval",
+   "host": "American South Asian Network (asan)",
+   "access": "Host approves each guest",
+   "signup": "https://luma.com/asan-ifc-ces-0127",
+   "source": "https://luma.com/asan-ifc-ces-0127",
+   "image": "assets/events/asan.webp",
+   "desc": "Networking for founders, angels, VCs, family offices and corporate investors.",
+   "investorEvent": true
   }
  ]
 }
