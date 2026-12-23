@@ -20,7 +20,7 @@
 @font-face{font-family:'Source Serif 4';font-weight:400 700;font-display:swap;src:url(assets/font-source-serif-4_normal_latin.woff2) format('woff2')}
 :root{color-scheme:light;--deep:#0b3318;--green:#1a5528;--mid:#2e7031;--jade:#7fb069;--lime:#c9f2a8;--tint:#eef4ea;--paper:#f7f8f4;--ink:#141f17;--muted:#4b5b4f;--rule:#dbe4d6;--serif:'Source Serif 4',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font:16px/1.55 var(--sans);background:var(--paper);color:var(--ink);overflow-x:hidden;overflow-x:clip}
 body.locked{overflow:hidden}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(clamp(16px,3vw,36px),env(safe-area-inset-left));padding-right:max(clamp(16px,3vw,36px),env(safe-area-inset-right))}
@@ -260,7 +260,8 @@ footer p{max-width:60ch}
 @media(max-width:560px){.count>b{font-size:76px}.next{padding:12px 14px}.next{display:none}.hero p{font-size:16px}.finder{margin-top:18px}.chips button{padding:0 11px;font-size:14px}.sky{height:92px}#pause{top:-52px}}
 @media(max-width:340px){.lockup svg{height:28px}.filters{grid-template-columns:1fr}.ev-card{grid-template-columns:84px 1fr}.nav img{height:28px}.nav nav a{padding-inline:3px;font-size:12.5px}.nav .wrap{gap:4px;padding-inline:12px}}
 footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lane,.sky .lit{animation:none}.parade{overflow-x:auto}#pause{display:none}}
+@media(prefers-reduced-motion:no-preference){html.glide{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.lane,.sky .lit{animation:none}.parade{overflow-x:auto}#pause{display:none}}
 </style>
 </head>
 <body>
@@ -594,6 +595,8 @@ for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventList
 function landOnHash() {
   const go = () => { const el = !moved && location.hash.length > 1 && $(location.hash.slice(1)); if (el) el.scrollIntoView({behavior: 'instant'}); };
   go(); document.fonts.ready.then(go);
+  // Smooth scrolling starts only now: a glide still running from the first jump would overshoot.
+  requestAnimationFrame(() => document.documentElement.classList.add('glide'));
   if (document.readyState !== 'complete') addEventListener('load', go, {once: true});
 }
 
