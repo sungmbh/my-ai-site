@@ -1387,7 +1387,8 @@
    "evidence": "program",
    "source": "https://www.ces.tech/speakers/anthony-pugliese/",
    "attendees": [
-    9, 39
+    9,
+    39
    ]
   },
   {
@@ -1985,6 +1986,22 @@
    "desc": "Drinks with Australian founders for journalists, creators and investors, with no panels or pitches.",
    "investorEvent": true,
    "image": "assets/events/firstpour.webp"
+  },
+  {
+   "title": "Taiwan Intelligent Mobility Pavilion: Opening and Happy Hour",
+   "date": "Jan 6",
+   "time": "2:00 PM - 4:30 PM",
+   "location": "LVCC, West Hall, Booth 4577",
+   "type": "Networking",
+   "source": "https://www.sparknify.com/event-details/taiwan-intelligent-mobility-opening-ceremony-at-2027-ces",
+   "desc": "Opening ceremony at 2:00 PM with eight Taiwanese car and robot technology companies, then a happy hour at 3:30 PM. The happy hour is also on January 7 and 8 at 3:30 PM.",
+   "evidence": "listing",
+   "attendees": [],
+   "host": "TADA, with TCA and TEEMA as partners",
+   "access": "Free with a CES badge",
+   "signup": "https://www.sparknify.com/event-details/taiwan-intelligent-mobility-opening-ceremony-at-2027-ces",
+   "image": "assets/events/taiwan.webp",
+   "community": true
   }
  ]
 }
