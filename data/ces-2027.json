@@ -2,7 +2,7 @@
  "edition": "CES 2027",
  "dates": "Jan 6-9, 2027",
  "updated": "2026-12-23",
- "directorySize": 1064,
+ "directorySize": 1093,
  "investors": [
   {
    "id": 1,
@@ -1120,8 +1120,8 @@
    "id": 52,
    "firstName": "Ben",
    "lastName": "Narasin",
-   "company": "Tenacity Venture Partners",
-   "title": "",
+   "company": "Tenacity Venture Capital",
+   "title": "Founder",
    "type": "Venture Capital",
    "focus": "",
    "notes": "On the \"VC in AI Outlook\" panel at 6:00 PM and judging pitches at 6:35 PM, per the organizer's agenda.",
@@ -1138,6 +1138,101 @@
    "source": "https://www.eventbrite.com/e/silicon-dragon-ces-2027-tickets-2004082065406",
    "checked": "2026-12-23",
    "logo": "assets/firms/tenacity.webp"
+  },
+  {
+   "id": 53,
+   "firstName": "Logan",
+   "lastName": "Plaster",
+   "company": "StartUp Health",
+   "title": "Managing Director",
+   "type": "Venture Capital",
+   "focus": "Health tech",
+   "notes": "Has coached and invested in hundreds of health tech founders, per his CES bio.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian, Level 4, Marcello 4404",
+     "title": "Can Tech Solve Rural America’s Health Crisis?"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/logan-plaster/",
+   "checked": "2026-12-23",
+   "photo": "assets/people/53.webp",
+   "logo": "assets/firms/startuphealth.webp"
+  },
+  {
+   "id": 54,
+   "firstName": "Gilbert",
+   "lastName": "Reveillon",
+   "company": "Web 3 Tokenization",
+   "title": "CEO",
+   "type": "Angel Investor",
+   "focus": "Quantum, Web3 tokenization, Fintech",
+   "notes": "Business angel and CES Innovation Awards cybersecurity judge, per his CES bio.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "4:00 PM - 4:40 PM",
+     "location": "LVCC, North Hall, Level 2, N261",
+     "title": "Quantum Is Contested: Capital, Supply Chains & National Security"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/gilbert-reveillon/",
+   "checked": "2026-12-23",
+   "photo": "assets/people/54.webp"
+  },
+  {
+   "id": 55,
+   "firstName": "Peter",
+   "lastName": "Simpson",
+   "company": "Dexcom Ventures",
+   "title": "Chief Technology Officer, Dexcom, Inc.",
+   "type": "Corporate VC",
+   "focus": "Health tech, Glucose sensing, Wearables",
+   "notes": "Leads Dexcom Ventures alongside product development, per his CES bio.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "2:00 PM - 2:40 PM",
+     "location": "Venetian, Level 4, Marcello 4404",
+     "title": "Personalized Health: One Size Fits None"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/peter-simpson/",
+   "checked": "2026-12-23",
+   "photo": "assets/people/55.webp",
+   "logo": "assets/firms/dexcom.webp"
+  },
+  {
+   "id": 56,
+   "firstName": "Jozy",
+   "lastName": "Altidore",
+   "company": "Sogility",
+   "title": "Co-Founder & Chief Strategy Officer",
+   "type": "Angel Investor",
+   "focus": "Sports, Sports tech",
+   "notes": "His sports investments include the Buffalo Bills, TGL, SailGP and OKC United, per his CES bio.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "3:40 PM - 4:15 PM",
+     "location": "ARIA, Level 1, Joshua 9",
+     "title": "Navigating the Industry AI Mic Drop"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/jozy-altidore/",
+   "checked": "2026-12-23",
+   "photo": "assets/people/56.webp",
+   "logo": "assets/firms/sogility.webp"
   }
  ],
  "events": [
@@ -1801,6 +1896,70 @@
    "image": "assets/events/asan.webp",
    "desc": "Networking for founders, angels, VCs, family offices and corporate investors.",
    "investorEvent": true
+  },
+  {
+   "title": "Can Tech Solve Rural America’s Health Crisis?",
+   "date": "Jan 8",
+   "time": "11:00 AM - 11:40 AM",
+   "location": "Venetian, Level 4, Marcello 4404",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/logan-plaster/",
+   "attendees": [
+    53
+   ]
+  },
+  {
+   "title": "Quantum Is Contested: Capital, Supply Chains & National Security",
+   "date": "Jan 7",
+   "time": "4:00 PM - 4:40 PM",
+   "location": "LVCC, North Hall, Level 2, N261",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/gilbert-reveillon/",
+   "attendees": [
+    54
+   ]
+  },
+  {
+   "title": "Personalized Health: One Size Fits None",
+   "date": "Jan 8",
+   "time": "2:00 PM - 2:40 PM",
+   "location": "Venetian, Level 4, Marcello 4404",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/peter-simpson/",
+   "attendees": [
+    55
+   ]
+  },
+  {
+   "title": "Navigating the Industry AI Mic Drop",
+   "date": "Jan 7",
+   "time": "3:40 PM - 4:15 PM",
+   "location": "ARIA, Level 1, Joshua 9",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/jozy-altidore/",
+   "attendees": [
+    56
+   ]
+  },
+  {
+   "title": "The First Pour: Media & Investor Reception",
+   "type": "Networking",
+   "evidence": "listing",
+   "attendees": [],
+   "date": "Jan 4",
+   "time": "8:00 PM - 10:00 PM",
+   "location": "On the Strip, address sent after approval",
+   "host": "Cohort Group",
+   "access": "Host approves each guest",
+   "signup": "https://luma.com/y47e6f2w",
+   "source": "https://luma.com/y47e6f2w",
+   "desc": "Drinks with Australian founders for journalists, creators and investors, with no panels or pitches.",
+   "investorEvent": true,
+   "image": "assets/events/firstpour.webp"
   }
  ]
 }
