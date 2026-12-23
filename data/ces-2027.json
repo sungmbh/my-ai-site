@@ -1,0 +1,1591 @@
+{
+ "edition": "CES 2027",
+ "dates": "Jan 6-9, 2027",
+ "updated": "2026-12-23",
+ "directorySize": 1064,
+ "investors": [
+  {
+   "id": 1,
+   "firstName": "Modar",
+   "lastName": "Alaoui",
+   "company": "ALM Ventures",
+   "title": "General Partner, ALM Ventures",
+   "type": "Venture Capital",
+   "focus": "Humanoid robotics, Physical AI",
+   "notes": "Founder of ALM Ventures and chair of Humanoids Summit.",
+   "evidence": "program",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "2:00 PM - 2:40 PM",
+     "location": "LVCC, West Hall, Level 2, W219",
+     "title": "Humanoids Enter the Workforce"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/modar-alaoui/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 2,
+   "firstName": "Larry",
+   "lastName": "Li",
+   "company": "Amino Capital",
+   "title": "Managing Partner, Amino Capital",
+   "type": "Venture Capital",
+   "focus": "AI, Early-stage to growth",
+   "notes": "Founder of Amino Capital. Names Chime, Replit and Rippling as backed companies.",
+   "evidence": "program",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "Startup Therapy: What Investors Expect at Every Stage"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/larry-li/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 3,
+   "firstName": "Sue",
+   "lastName": "Xu",
+   "company": "Amino Capital",
+   "title": "Managing Partner, AMINO Capital",
+   "type": "Venture Capital",
+   "focus": "AI, Robotics, Food tech",
+   "notes": "Managing Partner at Amino Capital and angel investor; Stanford postdoc and mentor.",
+   "evidence": "program",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "4:00 PM - 4:40 PM",
+     "location": "LVCC, West Hall, Level 2, W219",
+     "title": "Meet the Robot App Economy"
+    },
+    {
+     "date": "Jan 7",
+     "time": "3:00 PM - 3:40 PM",
+     "location": "Venetian, Level 4, Lando 4304",
+     "title": "Restaurant 2040: The Future of Food Service"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/sue-xu/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 4,
+   "firstName": "Amit",
+   "lastName": "Chaturvedy",
+   "company": "SE Ventures (Schneider Electric)",
+   "title": "Global Head & Managing Partner, Schneider Electric",
+   "type": "Corporate VC",
+   "focus": "Industrial tech, Manufacturing",
+   "notes": "Runs SE Ventures, backed by Schneider Electric. Bio gives a €1B global venture platform.",
+   "evidence": "program",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "4:00 PM - 4:40 PM",
+     "location": "LVCC, North Hall, Level 2, N257",
+     "title": "The Next Wave of Industrial Investments Shaping Manufacturing"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/amit-chaturvedy/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 5,
+   "firstName": "James",
+   "lastName": "Mayer",
+   "company": "CABHI Ventures",
+   "title": "COO & Partner, CABHI & CABHI Ventures",
+   "type": "Venture Capital",
+   "focus": "Aging, Brain health, Healthcare",
+   "notes": "COO of CABHI and Partner at CABHI Ventures; drives investment strategy.",
+   "evidence": "program",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "9:00 AM - 9:40 AM",
+     "location": "Venetian, Level 4, Marcello 4404",
+     "title": "The Brain Health Revolution Has Finally Arrived"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/james-mayer/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 6,
+   "firstName": "Mel",
+   "lastName": "Barsky",
+   "company": "CABHI Ventures",
+   "title": "Partner, CABHI Ventures",
+   "type": "Venture Capital",
+   "focus": "Aging, Brain health, Accessibility",
+   "notes": "Partner at CABHI Ventures and Director at CABHI.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "9:20 AM - 10:00 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "Investing in Inclusive Innovation"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/mel-barsky/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 7,
+   "firstName": "Ro",
+   "lastName": "Gupta",
+   "company": "Woven Capital (Toyota)",
+   "title": "CEO | Managing Director, Woven Capital | Toyota",
+   "type": "Corporate VC",
+   "focus": "Industrial deep tech, Mobility, Energy",
+   "notes": "CEO of Woven Capital. Bio gives a $1.6B fund for growth-stage companies.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "Startup Therapy: What Investors Expect at Every Stage"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/ro-gupta/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 8,
+   "firstName": "Gero",
+   "lastName": "Corman",
+   "company": "Porsche SE",
+   "title": "Investment Management, Porsche SE",
+   "type": "Corporate VC",
+   "focus": "Frontier tech, Automotive",
+   "notes": "Venture investments in frontier technologies; board-level roles in portfolio companies.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "LVCC, West Hall, Level 2, W218",
+     "title": "Reimagining the Road: The Evolution of the Connected Car"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/gero-corman/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 9,
+   "firstName": "Ellie",
+   "lastName": "Schriner",
+   "company": "Honda Xcelerator Ventures",
+   "title": "Venture Lead, Honda Xcelerator Ventures",
+   "type": "Corporate VC",
+   "focus": "Energy, Manufacturing, Sustainability",
+   "notes": "Scouts new technologies and makes strategic investments.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "4:00 PM - 4:40 PM",
+     "location": "LVCC, North Hall, Level 2, N257",
+     "title": "The Next Wave of Industrial Investments Shaping Manufacturing"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/ellie-schriner/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 10,
+   "firstName": "Simon",
+   "lastName": "Dean",
+   "company": "Oshkosh Corporation",
+   "title": "Chief Innovation and Corporate Development Officer, Oshkosh Corporation",
+   "type": "Corporate VC",
+   "focus": "Physical AI, Mobile robotics, Defense",
+   "notes": "Co-leads corporate VC at Oshkosh; also at Pratt Miller.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "3:00 PM - 3:40 PM",
+     "location": "LVCC, West Hall, Level 2, W219",
+     "title": "Autonomous Mobile Robots: Efficiency Gains and Workforce Integration"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/simon-dean/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 11,
+   "firstName": "Clara",
+   "lastName": "de Ros",
+   "company": "Plug and Play",
+   "title": "Principal, Plug and Play",
+   "type": "Venture Capital",
+   "focus": "Mobility, Physical AI, Space, Defense",
+   "notes": "Leads investments and corporate partnerships in mobility and physical AI. Names Starpath and Schemata.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "9:00 AM - 9:40 AM",
+     "location": "LVCC, West Hall, Level 2, W218",
+     "title": "Permission to Act: Agentic AI and Accountability in the Vehicle"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/clara-de-ros/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 12,
+   "firstName": "Steve",
+   "lastName": "Greenfield",
+   "company": "Automotive Ventures",
+   "title": "General Partner, Automotive Ventures",
+   "type": "Venture Capital",
+   "focus": "Automotive tech, Mobility",
+   "notes": "Early-stage automotive technology and mobility fund.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "3:00 PM - 3:40 PM",
+     "location": "LVCC, West Hall, Level 2, W218",
+     "title": "From Garage to Global: Scaling Mobility Innovation"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/steve-greenfield/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 13,
+   "firstName": "Mo",
+   "lastName": "Islam",
+   "company": "Obvious Ventures",
+   "title": "Partner, Obvious Ventures",
+   "type": "Venture Capital",
+   "focus": "Deep tech, Frontier AI",
+   "notes": "Leads deep tech and frontier AI investments. Board roles include Humble Robotics and Moonlake AI.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "4:00 PM - 4:40 PM",
+     "location": "LVCC, North Hall, Level 2, N257",
+     "title": "The Next Wave of Industrial Investments Shaping Manufacturing"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/mo-islam/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 14,
+   "firstName": "Lee",
+   "lastName": "Larson",
+   "company": "Piva Capital",
+   "title": "Principal, Piva Capital",
+   "type": "Venture Capital",
+   "focus": "Robotics, Physical AI, Batteries, Energy",
+   "notes": "San Francisco firm investing in energy and industry.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "3:00 PM - 3:40 PM",
+     "location": "LVCC, North Hall, Level 2, N261",
+     "title": "Built, Not Just Funded: The New Playbook for CleanTech"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/lee-larson/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 15,
+   "firstName": "Oliver",
+   "lastName": "Mitchell",
+   "company": "Arkenstone VC + ffVC",
+   "title": "Partner, Arkenstone VC + ffVC",
+   "type": "Venture Capital",
+   "focus": "Robotics",
+   "notes": "Leads The Viam Startup Incubator. Boards and advisory roles across robotics.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "4:00 PM - 4:40 PM",
+     "location": "LVCC, West Hall, Level 2, W219",
+     "title": "Meet the Robot App Economy"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/oliver-mitchell/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 16,
+   "firstName": "Ben",
+   "lastName": "Schlatka",
+   "company": "Material Impact",
+   "title": "Partner, Material Impact",
+   "type": "Venture Capital",
+   "focus": "Deep tech, Materials science",
+   "notes": "Works on firm-driven venture creation and lab-to-market commercialization.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "1:00 PM - 1:40 PM",
+     "location": "Venetian, Level 4, Marcello 4404",
+     "title": "How Technology Is Collapsing the Lab-to-Market Timeline"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/ben-schlatka/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 17,
+   "firstName": "Sonny",
+   "lastName": "Vu",
+   "company": "Liminal",
+   "title": "Chief Builder, Liminal",
+   "type": "Venture Capital",
+   "focus": "Robotics, Semiconductors, New materials, Biotech",
+   "notes": "Founders studio, Temasek-founded. Investor, advisor or director in 50+ early-stage companies.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "Startup Therapy: What Investors Expect at Every Stage"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/sonny-vu/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 18,
+   "firstName": "Hank",
+   "lastName": "Thomas",
+   "company": "Strategic Cyber Ventures",
+   "title": "Founder and Managing Partner, Strategic Cyber Ventures",
+   "type": "Venture Capital",
+   "focus": "Cybersecurity, National security",
+   "notes": "Pre-Seed through Series A. Based in Washington, D.C.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "10:00 AM - 10:40 AM",
+     "location": "LVCC, North Hall, Level 2, N257",
+     "title": "Reframing Your Cyber Priorities"
+    },
+    {
+     "date": "Jan 8",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "What Gets Funded in 2027?"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/hank-thomas/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 19,
+   "firstName": "James",
+   "lastName": "Parker",
+   "company": "Leonid Capital Partners",
+   "title": "Founding Partner, Leonid Capital Partners",
+   "type": "Venture Capital",
+   "focus": "National security, Government tech",
+   "notes": "Leads strategic investments in national security and government technology.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "1:10 PM - 1:40 PM",
+     "location": "Fontainebleau, Level 4, Azure Ballroom, Breakthrough Stage",
+     "title": "Investing in the Next Generation of Dual-Use Technology"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/james-parker/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 20,
+   "firstName": "Deborah",
+   "lastName": "Jackson",
+   "company": "Plum Alley",
+   "title": "CEO, Founder, Investor, Founding GP, Plum Alley",
+   "type": "Venture Capital",
+   "focus": "Frontier tech, Medical",
+   "notes": "Founding GP of two funds. Bio gives $95M+ across 100 investments.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "What Gets Funded in 2027?"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/deborah-jackson/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 21,
+   "firstName": "Lucy",
+   "lastName": "Chow",
+   "company": "Pact VC",
+   "title": "Limited Partner, Pact VC",
+   "type": "Venture Capital",
+   "focus": "Gaming, Digital tech",
+   "notes": "Limited Partner at Pact VC; investor and ecosystem builder in the UAE.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "Startup Therapy: What Investors Expect at Every Stage"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/lucy-chow/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 22,
+   "firstName": "Trish",
+   "lastName": "Costello",
+   "company": "Portfolia",
+   "title": "GP & CEO, Portfolia",
+   "type": "Venture Capital",
+   "focus": "Women's health",
+   "notes": "60+ company women's health portfolio. Founding CEO of Kauffman Fellows.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "9:00 AM - 9:40 AM",
+     "location": "Venetian, Level 4, Marcello 4404",
+     "title": "Women's Health 2030: Unlocking a $527 Billion Opportunity, presented by Deloitte"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/trish-costello/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 23,
+   "firstName": "William",
+   "lastName": "Frist",
+   "company": "Frist Cressey Ventures",
+   "title": "Founding Partner, Frist Cressey Ventures",
+   "type": "Venture Capital",
+   "focus": "Healthcare",
+   "notes": "Surgeon and former U.S. Senate Majority Leader; builds healthcare companies.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "9:40 AM - 10:00 AM",
+     "location": "LVCC, West Hall, Level 2, W232",
+     "title": "Planetary Health: Technology’s Role in a Changing World"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/william-frist-md/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 24,
+   "firstName": "Katelin",
+   "lastName": "Holloway",
+   "company": "Seven Seven Six",
+   "title": "Founding Partner, Seven Seven Six",
+   "type": "Venture Capital",
+   "focus": "Health, Sustainability, Creativity",
+   "notes": "Founding Partner at 776, Alexis Ohanian's early-stage firm.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "1:00 PM - 1:40 PM",
+     "location": "ARIA, Level 1, Joshua 8",
+     "title": "Inside TGL: Building the Sports Venue of Tomorrow"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/katelin-holloway/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 25,
+   "firstName": "Mike",
+   "lastName": "Blank",
+   "company": "Connect Ventures",
+   "title": "Managing Partner, Connect Ventures",
+   "type": "Venture Capital",
+   "focus": "Consumer AI, Media, Sports, Gaming",
+   "notes": "Early-stage firm in partnership with CAA.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "1:00 PM - 1:40 PM",
+     "location": "ARIA, Level 1, Joshua 8",
+     "title": "Inside TGL: Building the Sports Venue of Tomorrow"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/mike-blank/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 26,
+   "firstName": "Adam",
+   "lastName": "Friedman",
+   "company": "CAA + Connect Ventures",
+   "title": "Executive, Head of Consumer Investing, Venture Partner, Creative Artists Agency + Connect Ventures",
+   "type": "Venture Capital",
+   "focus": "Consumer, Entertainment, Sports",
+   "notes": "Head of Consumer Investing at CAA; Venture Partner at Connect Ventures.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "1:00 PM - 1:40 PM",
+     "location": "ARIA, Level 1, Joshua 8",
+     "title": "Inside TGL: Building the Sports Venue of Tomorrow"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/adam-friedman/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 27,
+   "firstName": "Urs",
+   "lastName": "Cete",
+   "company": "1745 Ventures",
+   "title": "Founding Partner, 1745 Ventures",
+   "type": "Venture Capital",
+   "focus": "Media, Advertising, Enterprise AI",
+   "notes": "New York early-stage firm spun out of Bertelsmann Digital Media Investments in 2025.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 5",
+     "time": "3:00 PM - 3:40 PM",
+     "location": "ARIA, Level 1, Joshua 9",
+     "title": "Microdramas & Vertical Networks"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/urs-cete/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 28,
+   "firstName": "Seth",
+   "lastName": "Hallen",
+   "company": "Hallstone Ventures",
+   "title": "Founder | Managing Partner, Hallstone Ventures",
+   "type": "Venture Capital",
+   "focus": "AI infrastructure, Media, Advertising",
+   "notes": "Backs startups building AI infrastructure for media and entertainment.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 5",
+     "time": "1:00 PM - 1:40 PM",
+     "location": "ARIA, Level 1, Joshua 8",
+     "title": "Monetization Matrix: Dynamics of Immersion"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/seth-hallen/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 29,
+   "firstName": "Megan",
+   "lastName": "Lightcap",
+   "company": "Slow Ventures",
+   "title": "Partner, Creator Fund, Slow Ventures",
+   "type": "Venture Capital",
+   "focus": "Creators, Consumer",
+   "notes": "Leads the Creator Fund.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "2:00 PM - 2:30 PM",
+     "location": "LVCC, Central Hall, Level 1, Creator Stage",
+     "title": "The Acquisition Era of the Creator Economy: Demand Is the Asset"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/megan-lightcap/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 30,
+   "firstName": "Rachel",
+   "lastName": "Weiss",
+   "company": "Super Kitty Ventures",
+   "title": "Founder and CEO, Super Kitty Ventures",
+   "type": "Venture Capital",
+   "focus": "Beauty tech, Culture, Commerce",
+   "notes": "Built the U.S. arm of L'Oréal's corporate fund, BOLD.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "10:00 AM - 10:40 AM",
+     "location": "Venetian, Level 4, Lando 4304",
+     "title": "The End of One-Size-Fits-All Beauty"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/rachel-weiss/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 31,
+   "firstName": "Sonita",
+   "lastName": "Lontoh",
+   "company": "Alpha AI; Sway Ventures (advisor)",
+   "title": "Board member; Partner; Advisor, Sunrun, TrueBlue; Alpha AI; Sway Ventures, Kearney",
+   "type": "Venture Capital",
+   "focus": "Energy, AI",
+   "notes": "Partner at Alpha AI and advisor to Sway VC; board member at Sunrun.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "LVCC, North Hall, Level 2, N261",
+     "title": "AI and the Smarter Grid"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/sonita-lontoh/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 32,
+   "firstName": "Greg",
+   "lastName": "Kahn",
+   "company": "GK Digital Ventures",
+   "title": "CEO, GK Digital Ventures",
+   "type": "Venture Capital",
+   "focus": "AI, Media, Sports",
+   "notes": "Advisory and investment firm for emerging technologies.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 5",
+     "time": "10:00 AM - 10:40 AM",
+     "location": "ARIA, Level 1, Joshua 9",
+     "title": "Brand + Network + Agency + Tech = Next Level Strategic Partnerships"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/greg-kahn/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 33,
+   "firstName": "Mary",
+   "lastName": "McKenna",
+   "company": "AwakenAngels",
+   "title": "Chair and Co-Founder, AwakenAngels Syndicate, Ireland",
+   "type": "Angel Investor",
+   "focus": "Digital technology, Learning",
+   "notes": "Irish angel investor and co-founder of AwakenAngels.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "Beyond VCs: Alternative Paths to Growth"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/mary-mckenna/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 34,
+   "firstName": "Peng-Sang",
+   "lastName": "Cau",
+   "company": "Siemens for Startups",
+   "title": "Director of Siemens for Startups, Siemens",
+   "type": "Angel Investor",
+   "focus": "Hardtech, Automation",
+   "notes": "Director of Siemens for Startups, Americas; also an angel investor.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "10:15 AM - 10:45 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "How to Build Hardware Products Faster: A Founder's Inside View"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/peng-sang-cau/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 35,
+   "firstName": "Sunayna",
+   "lastName": "Tuteja",
+   "company": "Independent",
+   "title": "Former Chief Innovation Officer, Federal Reserve; Nonresident Senior Fellow, GeoEconomics Center, Atlantic Council",
+   "type": "Angel Investor",
+   "focus": "AI, Tokenization, Quantum",
+   "notes": "First Chief Innovation Officer of the Federal Reserve; invests as an angel.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "9:00 AM - 9:40 AM",
+     "location": "ARIA, Level 2, Mariposa 5",
+     "title": "Who Does AI Trust? The New Rules of Brand Authority"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/sunayna-tuteja/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 36,
+   "firstName": "Heather",
+   "lastName": "Karatz",
+   "company": "Third Space Partners",
+   "title": "Founding Partner, Third Space Partners",
+   "type": "Angel Investor",
+   "focus": "Sports, Media, Entertainment",
+   "notes": "Executive and investor in sports and entertainment.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "10:00 AM - 10:40 AM",
+     "location": "ARIA, Level 1, Joshua 9",
+     "title": "Women's Sports: Growth Through Innovation"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/heather-karatz/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 37,
+   "firstName": "Strauss",
+   "lastName": "Zelnick",
+   "company": "ZMC / Take-Two Interactive",
+   "title": "CEO, Take Two Interactive Software Inc",
+   "type": "Private Equity",
+   "focus": "Media, Gaming",
+   "notes": "Founder/partner of private equity firm ZMC; CEO of Take-Two.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "10:00 AM - 10:40 AM",
+     "location": "ARIA, Level 2, Mariposa 5",
+     "title": "C Space Keynote: Take-Two Interactive"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/strauss-zelnick/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 38,
+   "firstName": "Sydney",
+   "lastName": "Sykes",
+   "company": "NVIDIA",
+   "title": "Global Head of VC Partnerships, NVIDIA Corporation",
+   "type": "Ecosystem",
+   "focus": "VC relations, Startups",
+   "notes": "Runs NVIDIA's VC partnerships. Connects startups and funds; not listed as an investor.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 8",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "What Gets Funded in 2027?"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/sydney-sykes/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 39,
+   "firstName": "Anthony",
+   "lastName": "Pugliese",
+   "company": "U.S. Department of Energy",
+   "title": "Chief Commercialization Officer, U.S. Department of Energy",
+   "type": "Ecosystem",
+   "focus": "Energy, Public funding",
+   "notes": "Chief Commercialization Officer. Government funding, not venture capital.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "1:00 PM - 1:40 PM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "What Investors Really Want: Funding Your Next Stage of Growth"
+    },
+    {
+     "date": "Jan 8",
+     "time": "11:00 AM - 11:40 AM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "What Gets Funded in 2027?"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/anthony-pugliese/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 40,
+   "firstName": "Jared",
+   "lastName": "Yeager",
+   "company": "FRAME1GAMES (CAA)",
+   "title": "Executive Director, FRAME1GAMES",
+   "type": "Ecosystem",
+   "focus": "Indie games",
+   "notes": "Leads CAA's indie game accelerator and investment program.",
+   "evidence": "program",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "2:00 PM - 2:40 PM",
+     "location": "ARIA, Level 1, Joshua 8",
+     "title": "Indie Games FTW: Building the Next Breakout Hit"
+    }
+   ],
+   "source": "https://www.ces.tech/speakers/jared-yeager/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 41,
+   "firstName": "Aaron",
+   "lastName": "Rose",
+   "company": "Silicon Valley Forum",
+   "title": "Board Chair",
+   "type": "Ecosystem",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 5",
+     "time": "11:30 AM - 7:00 PM",
+     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
+     "title": "Silicon Valley Funding Summit 2027"
+    }
+   ],
+   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 42,
+   "firstName": "Niraj",
+   "lastName": "Saran",
+   "company": "Maya Valley Ventures",
+   "title": "Partner",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 5",
+     "time": "11:30 AM - 7:00 PM",
+     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
+     "title": "Silicon Valley Funding Summit 2027"
+    }
+   ],
+   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 43,
+   "firstName": "Avery",
+   "lastName": "Lu",
+   "company": "Aventurine Capital Group",
+   "title": "Partner",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 5",
+     "time": "11:30 AM - 7:00 PM",
+     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
+     "title": "Silicon Valley Funding Summit 2027"
+    }
+   ],
+   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 44,
+   "firstName": "Han",
+   "lastName": "Ko",
+   "company": "USAKO Group",
+   "title": "Managing Director",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 5",
+     "time": "11:30 AM - 7:00 PM",
+     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
+     "title": "Silicon Valley Funding Summit 2027"
+    }
+   ],
+   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 45,
+   "firstName": "Adam",
+   "lastName": "Grill",
+   "company": "Odyssey Group",
+   "title": "CEO and Group President",
+   "type": "Family Office",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": true,
+   "sessions": [
+    {
+     "date": "Jan 5",
+     "time": "11:30 AM - 7:00 PM",
+     "location": "Listings conflict: Tuscany Suites or International Innovation Center",
+     "title": "Silicon Valley Funding Summit 2027"
+    }
+   ],
+   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 46,
+   "firstName": "Jay",
+   "lastName": "Eum",
+   "company": "GFT Ventures",
+   "title": "Founding Managing Partner",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "5:00 PM - 7:00 PM",
+     "location": "Turnberry Towers, Las Vegas",
+     "title": "Silicon Dragon CES 2027"
+    }
+   ],
+   "source": "https://www.eventbrite.com/e/silicon-dragon-ces-2027-tickets-2004082065406",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 47,
+   "firstName": "Wayne",
+   "lastName": "Shiong",
+   "company": "Argo Venture Partners",
+   "title": "Managing Partner",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 6",
+     "time": "5:00 PM - 7:00 PM",
+     "location": "Turnberry Towers, Las Vegas",
+     "title": "Silicon Dragon CES 2027"
+    }
+   ],
+   "source": "https://www.eventbrite.com/e/silicon-dragon-ces-2027-tickets-2004082065406",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 48,
+   "firstName": "Christine",
+   "lastName": "Keung",
+   "company": "J2 Ventures",
+   "title": "General Partner",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "5:00 PM - 8:30 PM",
+     "location": "Planet Hollywood, Celebrity Ballroom 1-3",
+     "title": "Startup World Cup Las Vegas Regional"
+    }
+   ],
+   "source": "https://www.startupworldcup.io/las-vegas-2027",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": 49,
+   "firstName": "Scott",
+   "lastName": "Kelly",
+   "company": "Black Dog Venture Partners",
+   "title": "Host",
+   "type": "Venture Capital",
+   "focus": "",
+   "notes": "Named on the event listing. Seen in search results, page not opened. Confirm before relying on it.",
+   "evidence": "listing",
+   "returning": false,
+   "sessions": [
+    {
+     "date": "Jan 7",
+     "time": "6:00 PM - 9:00 PM",
+     "location": "Address sent after approval",
+     "title": "Investors and Innovators at CES"
+    }
+   ],
+   "source": "https://finance.yahoo.com/small-business/articles/black-dog-venture-partners-host-171500600.html",
+   "checked": "2026-12-23"
+  }
+ ],
+ "events": [
+  {
+   "title": "Brand + Network + Agency + Tech = Next Level Strategic Partnerships",
+   "date": "Jan 5",
+   "time": "10:00 AM - 10:40 AM",
+   "location": "ARIA, Level 1, Joshua 9",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/greg-kahn/",
+   "attendees": [
+    32
+   ]
+  },
+  {
+   "title": "Silicon Valley Funding Summit 2027",
+   "date": "Jan 5",
+   "time": "11:30 AM - 7:00 PM",
+   "location": "Listings conflict: Tuscany Suites or International Innovation Center",
+   "type": "Competition",
+   "source": "https://www.eventbrite.com/e/silicon-valley-funding-summit-2027-for-tech-and-ai-global-startups-tickets-2001510719441",
+   "desc": "Pitch event the day before CES. Confirm the venue and hours with the organizer: listings disagree on both.",
+   "evidence": "listing",
+   "attendees": [
+    41,
+    42,
+    43,
+    44,
+    45
+   ]
+  },
+  {
+   "title": "Monetization Matrix: Dynamics of Immersion",
+   "date": "Jan 5",
+   "time": "1:00 PM - 1:40 PM",
+   "location": "ARIA, Level 1, Joshua 8",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/seth-hallen/",
+   "attendees": [
+    28
+   ]
+  },
+  {
+   "title": "Microdramas & Vertical Networks",
+   "date": "Jan 5",
+   "time": "3:00 PM - 3:40 PM",
+   "location": "ARIA, Level 1, Joshua 9",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/urs-cete/",
+   "attendees": [
+    27
+   ]
+  },
+  {
+   "title": "K-Startup Night @ CES 2027",
+   "date": "Jan 5",
+   "time": "6:00 PM - 8:00 PM",
+   "location": "Harrah's Las Vegas",
+   "type": "Networking",
+   "source": "https://luma.com/prmq3916",
+   "desc": "Korean startups meet VCs, angels and corporate investors. Includes a reverse pitch by investors. Host approval needed. No investor names published.",
+   "evidence": "listing",
+   "attendees": []
+  },
+  {
+   "title": "Permission to Act: Agentic AI and Accountability in the Vehicle",
+   "date": "Jan 6",
+   "time": "9:00 AM - 9:40 AM",
+   "location": "LVCC, West Hall, Level 2, W218",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/clara-de-ros/",
+   "attendees": [
+    11
+   ]
+  },
+  {
+   "title": "Who Does AI Trust? The New Rules of Brand Authority",
+   "date": "Jan 6",
+   "time": "9:00 AM - 9:40 AM",
+   "location": "ARIA, Level 2, Mariposa 5",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/sunayna-tuteja/",
+   "attendees": [
+    35
+   ]
+  },
+  {
+   "title": "Reframing Your Cyber Priorities",
+   "date": "Jan 6",
+   "time": "10:00 AM - 10:40 AM",
+   "location": "LVCC, North Hall, Level 2, N257",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/hank-thomas/",
+   "attendees": [
+    18
+   ]
+  },
+  {
+   "title": "Women's Sports: Growth Through Innovation",
+   "date": "Jan 6",
+   "time": "10:00 AM - 10:40 AM",
+   "location": "ARIA, Level 1, Joshua 9",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/heather-karatz/",
+   "attendees": [
+    36
+   ]
+  },
+  {
+   "title": "Startup Therapy: What Investors Expect at Every Stage",
+   "date": "Jan 6",
+   "time": "11:00 AM - 11:40 AM",
+   "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/larry-li/",
+   "attendees": [
+    2,
+    7,
+    17,
+    21
+   ]
+  },
+  {
+   "title": "What Investors Really Want: Funding Your Next Stage of Growth",
+   "date": "Jan 6",
+   "time": "1:00 PM - 1:40 PM",
+   "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/anthony-pugliese/",
+   "attendees": [
+    39
+   ]
+  },
+  {
+   "title": "Humanoids Enter the Workforce",
+   "date": "Jan 6",
+   "time": "2:00 PM - 2:40 PM",
+   "location": "LVCC, West Hall, Level 2, W219",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/modar-alaoui/",
+   "attendees": [
+    1
+   ]
+  },
+  {
+   "title": "The Acquisition Era of the Creator Economy: Demand Is the Asset",
+   "date": "Jan 6",
+   "time": "2:00 PM - 2:30 PM",
+   "location": "LVCC, Central Hall, Level 1, Creator Stage",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/megan-lightcap/",
+   "attendees": [
+    29
+   ]
+  },
+  {
+   "title": "Autonomous Mobile Robots: Efficiency Gains and Workforce Integration",
+   "date": "Jan 6",
+   "time": "3:00 PM - 3:40 PM",
+   "location": "LVCC, West Hall, Level 2, W219",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/simon-dean/",
+   "attendees": [
+    10
+   ]
+  },
+  {
+   "title": "From Garage to Global: Scaling Mobility Innovation",
+   "date": "Jan 6",
+   "time": "3:00 PM - 3:40 PM",
+   "location": "LVCC, West Hall, Level 2, W218",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/steve-greenfield/",
+   "attendees": [
+    12
+   ]
+  },
+  {
+   "title": "Built, Not Just Funded: The New Playbook for CleanTech",
+   "date": "Jan 6",
+   "time": "3:00 PM - 3:40 PM",
+   "location": "LVCC, North Hall, Level 2, N261",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/lee-larson/",
+   "attendees": [
+    14
+   ]
+  },
+  {
+   "title": "Meet the Robot App Economy",
+   "date": "Jan 6",
+   "time": "4:00 PM - 4:40 PM",
+   "location": "LVCC, West Hall, Level 2, W219",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/sue-xu/",
+   "attendees": [
+    3,
+    15
+   ]
+  },
+  {
+   "title": "Silicon Dragon CES 2027",
+   "date": "Jan 6",
+   "time": "5:00 PM - 7:00 PM",
+   "location": "Turnberry Towers, Las Vegas",
+   "type": "Networking",
+   "source": "https://www.eventbrite.com/e/silicon-dragon-ces-2027-tickets-2004082065406",
+   "desc": "Includes a \"VC in AI Outlook\" session at 6 PM per Eventbrite. The organizer's own page shows a different agenda, so confirm the speakers.",
+   "evidence": "listing",
+   "attendees": [
+    46,
+    47
+   ]
+  },
+  {
+   "title": "Women's Health 2030: Unlocking a $527 Billion Opportunity, presented by Deloitte",
+   "date": "Jan 7",
+   "time": "9:00 AM - 9:40 AM",
+   "location": "Venetian, Level 4, Marcello 4404",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/trish-costello/",
+   "attendees": [
+    22
+   ]
+  },
+  {
+   "title": "Planetary Health: Technology’s Role in a Changing World",
+   "date": "Jan 7",
+   "time": "9:40 AM - 10:00 AM",
+   "location": "LVCC, West Hall, Level 2, W232",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/william-frist-md/",
+   "attendees": [
+    23
+   ]
+  },
+  {
+   "title": "C Space Keynote: Take-Two Interactive",
+   "date": "Jan 7",
+   "time": "10:00 AM - 10:40 AM",
+   "location": "ARIA, Level 2, Mariposa 5",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/strauss-zelnick/",
+   "attendees": [
+    37
+   ]
+  },
+  {
+   "title": "How to Build Hardware Products Faster: A Founder's Inside View",
+   "date": "Jan 7",
+   "time": "10:15 AM - 10:45 AM",
+   "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/peng-sang-cau/",
+   "attendees": [
+    34
+   ]
+  },
+  {
+   "title": "Reimagining the Road: The Evolution of the Connected Car",
+   "date": "Jan 7",
+   "time": "11:00 AM - 11:40 AM",
+   "location": "LVCC, West Hall, Level 2, W218",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/gero-corman/",
+   "attendees": [
+    8
+   ]
+  },
+  {
+   "title": "AI and the Smarter Grid",
+   "date": "Jan 7",
+   "time": "11:00 AM - 11:40 AM",
+   "location": "LVCC, North Hall, Level 2, N261",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/sonita-lontoh/",
+   "attendees": [
+    31
+   ]
+  },
+  {
+   "title": "Beyond VCs: Alternative Paths to Growth",
+   "date": "Jan 7",
+   "time": "11:00 AM - 11:40 AM",
+   "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/mary-mckenna/",
+   "attendees": [
+    33
+   ]
+  },
+  {
+   "title": "Inside TGL: Building the Sports Venue of Tomorrow",
+   "date": "Jan 7",
+   "time": "1:00 PM - 1:40 PM",
+   "location": "ARIA, Level 1, Joshua 8",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/katelin-holloway/",
+   "attendees": [
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "title": "Indie Games FTW: Building the Next Breakout Hit",
+   "date": "Jan 7",
+   "time": "2:00 PM - 2:40 PM",
+   "location": "ARIA, Level 1, Joshua 8",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/jared-yeager/",
+   "attendees": [
+    40
+   ]
+  },
+  {
+   "title": "Restaurant 2040: The Future of Food Service",
+   "date": "Jan 7",
+   "time": "3:00 PM - 3:40 PM",
+   "location": "Venetian, Level 4, Lando 4304",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/sue-xu/",
+   "attendees": [
+    3
+   ]
+  },
+  {
+   "title": "CES 2027 Investor Networking Reception",
+   "date": "Jan 7",
+   "time": "4:00 PM - 5:30 PM",
+   "location": "Sent to invitees",
+   "type": "Networking",
+   "evidence": "program",
+   "source": "https://www.ces.tech/schedule/ces-2027-investor-networking-reception",
+   "desc": "Official CES reception for investors, VCs and industry leaders. Invite only: Investors@cta.tech.",
+   "attendees": []
+  },
+  {
+   "title": "Startup World Cup Las Vegas Regional",
+   "date": "Jan 7",
+   "time": "5:00 PM - 8:30 PM",
+   "location": "Planet Hollywood, Celebrity Ballroom 1-3",
+   "type": "Competition",
+   "source": "https://www.startupworldcup.io/las-vegas-2027",
+   "desc": "Regional pitch final run by Pegasus Tech Ventures, with networking afterwards.",
+   "evidence": "listing",
+   "attendees": [
+    48
+   ]
+  },
+  {
+   "title": "Investors and Innovators at CES",
+   "date": "Jan 7",
+   "time": "6:00 PM - 9:00 PM",
+   "location": "Address sent after approval",
+   "type": "Networking",
+   "source": "https://finance.yahoo.com/small-business/articles/black-dog-venture-partners-host-171500600.html",
+   "desc": "Reception by Black Dog Venture Partners for founders, VCs, angels, family offices and private equity. Host approval needed.",
+   "evidence": "listing",
+   "attendees": [
+    49
+   ]
+  },
+  {
+   "title": "The Brain Health Revolution Has Finally Arrived",
+   "date": "Jan 8",
+   "time": "9:00 AM - 9:40 AM",
+   "location": "Venetian, Level 4, Marcello 4404",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/james-mayer/",
+   "attendees": [
+    5
+   ]
+  },
+  {
+   "title": "Investing in Inclusive Innovation",
+   "date": "Jan 8",
+   "time": "9:20 AM - 10:00 AM",
+   "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/mel-barsky/",
+   "attendees": [
+    6
+   ]
+  },
+  {
+   "title": "The End of One-Size-Fits-All Beauty",
+   "date": "Jan 8",
+   "time": "10:00 AM - 10:40 AM",
+   "location": "Venetian, Level 4, Lando 4304",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/rachel-weiss/",
+   "attendees": [
+    30
+   ]
+  },
+  {
+   "title": "What Gets Funded in 2027?",
+   "date": "Jan 8",
+   "time": "11:00 AM - 11:40 AM",
+   "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/hank-thomas/",
+   "attendees": [
+    18,
+    20,
+    38,
+    39
+   ]
+  },
+  {
+   "title": "How Technology Is Collapsing the Lab-to-Market Timeline",
+   "date": "Jan 8",
+   "time": "1:00 PM - 1:40 PM",
+   "location": "Venetian, Level 4, Marcello 4404",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/ben-schlatka/",
+   "attendees": [
+    16
+   ]
+  },
+  {
+   "title": "Investing in the Next Generation of Dual-Use Technology",
+   "date": "Jan 8",
+   "time": "1:10 PM - 1:40 PM",
+   "location": "Fontainebleau, Level 4, Azure Ballroom, Breakthrough Stage",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/james-parker/",
+   "attendees": [
+    19
+   ]
+  },
+  {
+   "title": "The Next Wave of Industrial Investments Shaping Manufacturing",
+   "date": "Jan 8",
+   "time": "4:00 PM - 4:40 PM",
+   "location": "LVCC, North Hall, Level 2, N257",
+   "type": "Session",
+   "evidence": "program",
+   "source": "https://www.ces.tech/speakers/amit-chaturvedy/",
+   "attendees": [
+    4,
+    9,
+    13
+   ]
+  },
+  {
+   "title": "Curated VC x Founder Mixer",
+   "date": "Jan 8",
+   "time": "7:00 PM - 10:00 PM",
+   "location": "Las Vegas, venue on registration",
+   "type": "Networking",
+   "source": "https://luma.com/prem22sept",
+   "desc": "Listed as 35 startups and 35 investors, screened by the host. Paid. The investor lineup was not published when checked.",
+   "evidence": "listing",
+   "attendees": []
+  }
+ ]
+}
