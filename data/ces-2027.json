@@ -215,6 +215,12 @@
    "returning": false,
    "sessions": [
     {
+     "date": "Jan 6",
+     "time": "1:00 PM - 1:40 PM",
+     "location": "Venetian Expo, Level 1, Hall G, Startup Stage",
+     "title": "What Investors Really Want: Funding Your Next Stage of Growth"
+    },
+    {
      "date": "Jan 8",
      "time": "4:00 PM - 4:40 PM",
      "location": "LVCC, North Hall, Level 2, N257",
@@ -1381,7 +1387,7 @@
    "evidence": "program",
    "source": "https://www.ces.tech/speakers/anthony-pugliese/",
    "attendees": [
-    39
+    9, 39
    ]
   },
   {
@@ -1756,7 +1762,7 @@
    "title": "Curated VC x Founder Mixer",
    "date": "Jan 8",
    "time": "7:00 PM - 10:00 PM",
-   "location": "Las Vegas, venue on registration",
+   "location": "Las Vegas, address sent after approval",
    "type": "Networking",
    "source": "https://luma.com/vcmixer3ces",
    "desc": "35 startups and 35 investors, screened by the host. Investor names are not published.",
