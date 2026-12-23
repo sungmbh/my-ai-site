@@ -150,6 +150,8 @@ textarea{min-height:112px;resize:vertical;line-height:1.5}
 .card .face{border:0;padding:0}
 .list:not(.all) .card:nth-child(n+11){display:none}
 .sess+.sess{margin-top:10px}
+.paid{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:4px;background:#fdf0cf;color:#5c4200;font-size:14px;line-height:1.4;font-weight:600}
+.paid+.stack{display:flex}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--tint);color:var(--green);white-space:nowrap}
 .tag.listing{background:none;border:1px dashed #8a6414;color:#6d4e0c}
 .empty{padding:36px 0;color:var(--muted)}
@@ -330,7 +332,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 
 <section class="white" id="days"><div class="wrap">
   <h2>Who's on, day by day</h2>
-  <p class="lead">Pick a day, then tap a session for the room, the people and the source. Times are Las Vegas time and can change. CES is open Saturday, January 9, but its speaker directory listed no sessions that day when last checked.</p>
+  <p class="lead">Pick a day, then tap a session for the room, the people and the source. Times are Las Vegas time and can change. "Paid track" means CES asks for that conference track or a Premium Pass on top of registration. CES is open Saturday, January 9, but its speaker directory listed no sessions that day when last checked.</p>
   <div class="tabs" id="dayTabs" role="group" aria-label="Choose a day"></div>
   <div class="parts" id="planner"></div>
 </div></section>
@@ -371,6 +373,8 @@ let investors = [], events = [], shown = [], currentId = null, eventDay = '', pl
 const name = i => `${i.firstName} ${i.lastName}`;
 const byId = id => investors.find(i => i.id === Number(id));
 const tag = e => `<span class="tag ${e === 'program' ? '' : 'listing'}">${EVIDENCE[e] || 'Unconfirmed'}</span>`;
+const trackOf = s => events.find(e => e.title === s.title && e.date === s.date)?.track;
+const paidTag = t => t ? `<span class="paid">Paid track: ${esc(t)}</span>` : '';
 const sessionText = i => i.sessions.map(x => `${x.title} (${[x.date, x.time, x.location].filter(Boolean).join(', ')})`).join('; ');
 const hour = t => { const m = /(\d+):(\d+)\s*([AP])M/.exec(t || ''); return m ? m[1] % 12 + (m[3] === 'P' ? 12 : 0) + m[2] / 60 : null; };
 const span = t => { const [a, b] = (t || '').split(' - ').map(hour); return a == null ? null : [a, b ?? a + .67]; };
@@ -415,7 +419,7 @@ function drawProof() {
   const i = byId(55), s = i?.sessions[0];
   if (!s) { $('proof').hidden = true; return; }
   $('proof').innerHTML = `<div class="src"><div class="small">From a CES speaker bio</div><q>he leads next-generation product development and <mark>Dexcom Ventures</mark></q></div><div class="link"></div>
-    <button class="out" data-person="55">${face(i)}<span><b>${esc(name(i))}</b>${esc(i.company)}<br>${esc(i.type)}</span><span class="meet"><i>${esc(DAYS[s.date])}, ${esc(s.date)}, ${esc(s.time)}</i>${esc(s.location)}<br>${esc(s.title)}</span></button>`;
+    <button class="out" data-person="55">${face(i)}<span><b>${esc(name(i))}</b>${esc(i.company)}<br>${esc(i.type)}</span><span class="meet"><i>${esc(DAYS[s.date])}, ${esc(s.date)}, ${esc(s.time)}</i>${esc(s.location)}<br>${esc(s.title)}${trackOf(s) ? '<br>' + paidTag(trackOf(s)) : ''}</span></button>`;
 }
 
 function drawHits() {
@@ -456,7 +460,7 @@ function drawPlanner() {
   $('dayTabs').innerHTML = dayTabs(false, planDay, d => { const n = new Set(on.filter(x => x.e.date === d).flatMap(x => x.e.attendees)).size; const v = on.filter(x => x.e.date === d).length; return n ? n + (n === 1 ? ' person' : ' people') : v && v + (v === 1 ? ' event' : ' events'); });
   $('planner').innerHTML = PARTS.map(([label, a, b]) => {
     const list = on.filter(x => x.e.date === planDay && start(x.e) >= a && start(x.e) < b).sort((x, y) => start(x.e) - start(y.e));
-    return list.length ? `<div><h3>${label}</h3>${list.map(({e, k}) => { const p = listed(e); return `<button class="slot" data-event="${k}"><span class="when">${esc(e.time)}</span><b>${esc(e.title)}</b><span class="small">${esc(e.location)}</span>
+    return list.length ? `<div><h3>${label}</h3>${list.map(({e, k}) => { const p = listed(e); return `<button class="slot" data-event="${k}"><span class="when">${esc(e.time)}</span><b>${esc(e.title)}</b><span class="small">${esc(e.location)}</span>${e.track ? '<br>' + paidTag(e.track) : ''}
       ${p.length ? `<span class="stack">${faces(p)}<span>${esc(p.map(name).join(', '))}</span></span>` : '<span class="stack small">Investor event, no names published</span>'}</button>`; }).join('')}</div>` : '';
   }).join('');
 }
@@ -473,7 +477,7 @@ function filterInvestors() {
     <button class="face" data-person="${Number(i.id)}" tabindex="-1" aria-hidden="true">${pic(i)}</button>
     <div class="who"><h3><button data-person="${Number(i.id)}">${esc(name(i))}</button></h3>${firm(i)}<div class="small">${esc(i.type === 'Ecosystem' ? 'Ecosystem, not an investor' : i.type)}</div></div>
     <div class="foc">${esc(i.focus)}</div>
-    <div class="ses">${i.sessions.map(s => `<div class="sess"><div class="when">${esc([DAYS[s.date]?.slice(0, 3) + ', ' + s.date, s.time].filter(Boolean).join(', '))}</div>${esc(s.title)}<div class="small">${esc(s.location)}</div></div>`).join('')}</div>
+    <div class="ses">${i.sessions.map(s => `<div class="sess"><div class="when">${esc([DAYS[s.date]?.slice(0, 3) + ', ' + s.date, s.time].filter(Boolean).join(', '))}</div>${esc(s.title)}<div class="small">${esc(s.location)}</div>${paidTag(trackOf(s))}</div>`).join('')}</div>
     <div class="ev">${tag(i.evidence)}</div></article>`).join('') || '<p class="empty">No one matches those filters. Clear one and try again.</p>';
 }
 
@@ -491,7 +495,7 @@ function openEvent(k) {
   if (!e) return;
   currentId = null;
   showDialog(e.title, `${DAYS[e.date]}, ${e.date}, ${e.time}`, '', `
-    <div>${e.image ? `<img class="hero-art" src="${esc(e.image)}" alt="" width="320" height="320">` : ''}<h3>Where</h3><p>${esc(e.location)}</p>${e.desc ? `<p>${esc(e.desc)}</p>` : ''}${e.host ? `<p class="small">Host: ${esc(e.host)}. ${esc(e.access)}.</p>` : ''}
+    <div>${e.image ? `<img class="hero-art" src="${esc(e.image)}" alt="" width="320" height="320">` : ''}<h3>Where</h3><p>${esc(e.location)}</p>${e.track ? `<p>${paidTag(e.track)}</p><p class="small">CES asks you to register and buy this conference track or the full Premium Pass.</p>` : ''}${e.desc ? `<p>${esc(e.desc)}</p>` : ''}${e.host ? `<p class="small">Host: ${esc(e.host)}. ${esc(e.access)}.</p>` : ''}
       <div class="bar">${e.signup && !e.soldOut ? signup(e) : ''}<a class="btn" href="${safeUrl(e.source)}" target="_blank" rel="noopener">${e.evidence === 'program' ? 'Check on ces.tech' : 'Event page'}</a></div></div>
     <div><h3>Listed people</h3>${p.length ? `<div class="plist">${p.map(i => `<button data-person="${Number(i.id)}">${face(i)}<span><b>${esc(name(i))}</b>${esc(i.company)}</span></button>`).join('')}</div>` : '<p>The host has not published investor names.</p>'}</div>`);
 }
@@ -503,7 +507,7 @@ function openPerson(id) {
   const li = 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(`${name(i)} ${i.company}`);
   showDialog(name(i), i.title || i.company, pic(i), `
     <div>${firm(i)}</div>
-    <div><h3>Where to find them</h3>${i.sessions.map(s => `<p><span class="when">${esc([DAYS[s.date] + ', ' + s.date, s.time].filter(Boolean).join(', '))}</span><br>${esc(s.title)}<br><span class="small">${esc(s.location)}</span></p>`).join('')}</div>
+    <div><h3>Where to find them</h3>${i.sessions.map(s => `<p><span class="when">${esc([DAYS[s.date] + ', ' + s.date, s.time].filter(Boolean).join(', '))}</span><br>${esc(s.title)}<br><span class="small">${esc(s.location)}</span>${trackOf(s) ? '<br>' + paidTag(trackOf(s)) : ''}</p>`).join('')}</div>
     <div><h3>About</h3><p>${esc(i.type === 'Ecosystem' ? 'Ecosystem, not an investor' : i.type)}${i.focus ? '. Focus: ' + esc(i.focus) : ''}</p><p>${esc(i.notes)}</p><p><a href="${esc(li)}" target="_blank" rel="noopener">Search on LinkedIn</a></p></div>
     <div><h3>Evidence</h3><p>${i.evidence === 'program' ? 'Listed as a speaker in the official CES directory.' : 'Named on the event host\'s page. Lineups change, so check with the host.'} Checked ${esc(i.checked)}. <a href="${safeUrl(i.source)}" target="_blank" rel="noopener">Open source</a></p></div>
     <div><h3>Draft an email</h3><label class="field" for="emailPitch">Your startup in a sentence or two</label><textarea id="emailPitch"></textarea>
@@ -547,10 +551,10 @@ async function writeEmail() {
 }
 
 function exportCSV() {
-  const head = ['First Name', 'Last Name', 'Company', 'Title', 'Type', 'Focus', 'CES 2027 Sessions', 'Evidence', 'Source', 'Checked', 'Notes'];
+  const head = ['First Name', 'Last Name', 'Company', 'Title', 'Type', 'Focus', 'CES 2027 Sessions', 'Paid Track', 'Evidence', 'Source', 'Checked', 'Notes'];
   // A leading = + - @ would run as a formula in Excel
   const cell = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
-  const rows = shown.map(i => [i.firstName, i.lastName, i.company, i.title, i.type, i.focus, sessionText(i), EVIDENCE[i.evidence], i.source, i.checked, i.notes].map(cell).join(','));
+  const rows = shown.map(i => [i.firstName, i.lastName, i.company, i.title, i.type, i.focus, sessionText(i), i.sessions.map(trackOf).filter(Boolean).join('; '), EVIDENCE[i.evidence], i.source, i.checked, i.notes].map(cell).join(','));
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + [head.join(','), ...rows].join('\r\n')], {type: 'text/csv;charset=utf-8'}));
   a.download = 'ces_2027_investors.csv'; a.click();
