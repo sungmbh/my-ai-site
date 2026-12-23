@@ -322,7 +322,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 </div></div></section>
 
 <section id="events"><div class="wrap">
-  <h2>Investor events you can sign up for</h2>
+  <h2>Events you can sign up for</h2>
   <p class="lead">Each button opens the host's own sign-up page, or an email to CES for its invite-only events. Hosts choose who gets in, so apply early.</p>
   <div class="deadline" id="deadline" hidden><p><b>CES Investor Program: applications close December 23.</b> For investors who want funding details on CES exhibitors before the show.</p><a class="btn solid" href="https://www.ces.tech/attendee-guides/investor-program/#InvestorApplication" target="_blank" rel="noopener">Apply on ces.tech</a></div>
   <div class="tabs" id="eventTabs" role="group" aria-label="Filter events by day"></div>
@@ -439,8 +439,8 @@ const isMail = e => /^mailto:/.test(e.signup);
 const signup = e => e.soldOut ? `<a class="btn" href="${safeUrl(e.source)}" target="_blank" rel="noopener" aria-label="Sold out, see event page: ${esc(e.title)}">Sold out</a>` : `<a class="btn solid" href="${/^mailto:Investors@cta\.tech/.test(e.signup) ? esc(e.signup) : safeUrl(e.signup)}" ${isMail(e) ? '' : 'target="_blank" rel="noopener"'} aria-label="${isMail(e) ? 'Ask CES for an invite' : 'Sign up'}: ${esc(e.title)}">${isMail(e) ? 'Ask CES for an invite' : 'Sign up'}</a>`;
 
 function drawEvents() {
-  const inv = events.map((e, k) => ({e, k})).filter(x => x.e.investorEvent);
-  $('eventCount').textContent = inv.length;
+  const inv = events.map((e, k) => ({e, k})).filter(x => x.e.investorEvent || x.e.community);
+  $('eventCount').textContent = inv.filter(x => x.e.investorEvent).length;
   $('eventTabs').innerHTML = dayTabs(true, eventDay, d => inv.filter(x => !d || x.e.date === d).length);
   const list = inv.filter(x => !eventDay || x.e.date === eventDay).sort((a, b) => a.e.date.localeCompare(b.e.date) || start(a.e) - start(b.e));
   $('eventsGrid').innerHTML = list.map(({e, k}) => { const p = listed(e); return `<article class="ev-card">
@@ -449,7 +449,7 @@ function drawEvents() {
       <h3><button data-event="${k}" style="all:unset;cursor:pointer">${esc(e.title)}</button></h3>
       <div class="small">${esc(e.location)}</div><p class="small desc">${esc(e.desc)}</p>
       ${p.length ? `<div class="stack">${faces(p)}<span>${p.length} listed</span></div>` : ''}
-      <div class="small"><b>${esc(e.access)}</b></div></div>
+      <div class="small"><b>${esc(e.access)}</b>${e.community ? '. Pavilion opening, not an investor event.' : ''}</div></div>
     ${signup(e)}</article>`; }).join('');
   $('moreEvents').hidden = list.length <= 6 || $('eventsGrid').classList.contains('all');
   $('moreEvents').textContent = `Show all ${list.length} events`;
@@ -461,7 +461,7 @@ function drawPlanner() {
   $('planner').innerHTML = PARTS.map(([label, a, b]) => {
     const list = on.filter(x => x.e.date === planDay && start(x.e) >= a && start(x.e) < b).sort((x, y) => start(x.e) - start(y.e));
     return list.length ? `<div><h3>${label}</h3>${list.map(({e, k}) => { const p = listed(e); return `<button class="slot" data-event="${k}"><span class="when">${esc(e.time)}</span><b>${esc(e.title)}</b><span class="small">${esc(e.location)}</span>${e.track ? '<br>' + paidTag(e.track) : ''}
-      ${p.length ? `<span class="stack">${faces(p)}<span>${esc(p.map(name).join(', '))}</span></span>` : '<span class="stack small">Investor event, no names published</span>'}</button>`; }).join('')}</div>` : '';
+      ${p.length ? `<span class="stack">${faces(p)}<span>${esc(p.map(name).join(', '))}</span></span>` : `<span class="stack small">${e.community ? 'Pavilion opening, not an investor event' : 'Investor event, no names published'}</span>`}</button>`; }).join('')}</div>` : '';
   }).join('');
 }
 
@@ -497,7 +497,7 @@ function openEvent(k) {
   showDialog(e.title, `${DAYS[e.date]}, ${e.date}, ${e.time}`, '', `
     <div>${e.image ? `<img class="hero-art" src="${esc(e.image)}" alt="" width="320" height="320">` : ''}<h3>Where</h3><p>${esc(e.location)}</p>${e.track ? `<p>${paidTag(e.track)}</p><p class="small">CES asks you to register and buy this conference track or the full Premium Pass.</p>` : ''}${e.desc ? `<p>${esc(e.desc)}</p>` : ''}${e.host ? `<p class="small">Host: ${esc(e.host)}. ${esc(e.access)}.</p>` : ''}
       <div class="bar">${e.signup && !e.soldOut ? signup(e) : ''}<a class="btn" href="${safeUrl(e.source)}" target="_blank" rel="noopener">${e.evidence === 'program' ? 'Check on ces.tech' : 'Event page'}</a></div></div>
-    <div><h3>Listed people</h3>${p.length ? `<div class="plist">${p.map(i => `<button data-person="${Number(i.id)}">${face(i)}<span><b>${esc(name(i))}</b>${esc(i.company)}</span></button>`).join('')}</div>` : '<p>The host has not published investor names.</p>'}</div>`);
+    <div><h3>Listed people</h3>${p.length ? `<div class="plist">${p.map(i => `<button data-person="${Number(i.id)}">${face(i)}<span><b>${esc(name(i))}</b>${esc(i.company)}</span></button>`).join('')}</div>` : `<p>${e.community ? 'This is a pavilion opening, not an investor event.' : 'The host has not published investor names.'}</p>`}</div>`);
 }
 
 function openPerson(id) {
