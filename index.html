@@ -588,6 +588,15 @@ $('csv').onclick = exportCSV;
 $('matchBtn').onclick = runMatchmaker;
 for (const id of ['search', 'day', 'type', 'evidence']) $(id).addEventListener('input', filterInvestors);
 
+// The list loads after the browser has jumped to a #link and pushes that section down, so jump again until the visitor moves.
+let moved = false;
+for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(ev, () => { moved = true; }, {once: true, passive: true});
+function landOnHash() {
+  const go = () => { const el = !moved && location.hash.length > 1 && $(location.hash.slice(1)); if (el) el.scrollIntoView({behavior: 'instant'}); };
+  go(); document.fonts.ready.then(go);
+  if (document.readyState !== 'complete') addEventListener('load', go, {once: true});
+}
+
 (async () => {
   try {
     const res = await fetch(API + '/data/ces-2027.json', {cache: 'no-cache'});
@@ -602,6 +611,7 @@ for (const id of ['search', 'day', 'type', 'evidence']) $(id).addEventListener('
     if (DAYS[today] && events.some(e => e.date === today)) planDay = today;
     $('deadline').hidden = new Date() >= new Date('2026-12-24T00:00:00-08:00');
     drawHero(); drawChips(); drawProof(); drawParade(); setInterval(drawHero, 60000); drawEvents(); drawPlanner(); resetFilters();
+    landOnHash();
   } catch (e) { $('investorGrid').innerHTML = '<p class="empty">Could not load the investor list. Reload the page to try again.</p>'; }
 })();
 }
