@@ -1,704 +1,376 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CES 2027 Investor Database (Beta)</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        /* CSS STYLES */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --primary: #2182A5; --primary-dark: #1a6685; --light: #F5F5F5; --dark: #1A1A2E; --gray: #6C757D; --accent: #FF6B6B; --app-color: #2D3436; --linkedin: #0077b5; --ai-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); --verified: #27ae60; --corrected: #f39c12; --error: #e74c3c; --unverified: #95a5a6; }
-        
-        /* FIX: overflow-x: hidden prevents the horizontal scrollbar caused by the ticker */
-        html, body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
-            background: linear-gradient(135deg, #0F0F1E 0%, #1A1A2E 100%); 
-            color: #ffffff; 
-            line-height: 1.6; 
-            padding-bottom: 60px;
-            overflow-x: hidden; 
-            width: 100%;
-        }
-        
-        header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); padding: 20px 0; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15); position: sticky; top: 0; z-index: 100; }
-        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-        .logo-section { display: flex; align-items: center; gap: 15px; padding-right: 20px; border-right: 2px solid rgba(255, 255, 255, 0.2); }
-        .mosaic-logo { height: 40px; width: auto; }
-        .logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: white; }
-        .header-badges { display: flex; gap: 10px; flex-wrap: wrap; }
-        .badge { background: rgba(255, 255, 255, 0.2); color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-        .badge.verified-badge { background: rgba(39, 174, 96, 0.3); }
-        
-        /* TICKER STYLES */
-        .ticker-wrap {
-            width: 100%;
-            overflow: hidden;
-            background: rgba(15, 15, 30, 0.9);
-            border-bottom: 1px solid rgba(33, 130, 165, 0.3);
-            white-space: nowrap;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CES 2027 investors: who's there, when and where | Yushan Ventures</title>
+<meta name="description" content="Investors named on the CES 2027 program or a side-event listing, with day, time, room and source link. Las Vegas, January 6-9, 2027.">
+<link rel="canonical" href="https://yushanventures.com/ces-2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yushan Ventures">
+<meta property="og:title" content="CES 2027 investors: who's there, when and where">
+<meta property="og:description" content="Investors named on the CES 2027 program or a side-event listing, with day, time, room and source link.">
+<meta property="og:url" content="https://yushanventures.com/ces-2027/">
+<meta property="og:image" content="https://yushanventures.com/assets/og-image.png">
+<link rel="icon" href="assets/yushan-logo.png">
+<style>
+@font-face{font-family:'Public Sans';font-weight:400;font-display:swap;src:url(assets/font-public-sans_400_latin.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-weight:600 700;font-display:swap;src:url(assets/font-public-sans_600_latin.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:400 700;font-display:swap;src:url(assets/font-source-serif-4_normal_latin.woff2) format('woff2')}
+:root{color-scheme:light;--deep:#0b3318;--green:#1a5528;--mid:#2e7031;--jade:#7fb069;--lime:#c9f2a8;--tint:#eef4ea;--paper:#f7f8f4;--ink:#141f17;--muted:#4b5b4f;--rule:#dbe4d6;--serif:'Source Serif 4',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:16px/1.55 var(--sans);background:var(--paper);color:var(--ink);overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,3vw,36px)}
+a{color:var(--green)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+[hidden]{display:none!important}
 
-        .ticker {
-            display: inline-block;
-            height: 35px;
-            line-height: 35px;
-            padding-right: 100%;
-            box-sizing: content-box;
-            animation: ticker 40s linear infinite;
-        }
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:9px}
+.nav img{height:46px;width:auto;display:block}
+.nav nav{display:flex;gap:4px;overflow-x:auto}
+.nav nav a{flex:none;padding:10px 12px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:4px}
+.nav nav a:hover{background:var(--tint)}
 
-        .ticker-item {
-            display: inline-block;
-            padding: 0 2rem;
-            font-size: 13px;
-            color: #00f2ff; /* Neon Cyan */
-            font-family: 'Courier New', Courier, monospace;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+.hero{background:radial-gradient(120% 90% at 80% 10%,#1a5528 0%,#0f3f1d 45%,#071f0e 100%);color:#fff;padding-block:clamp(36px,5vw,64px) clamp(28px,4vw,48px)}
+.intro{display:grid;grid-template-columns:1.25fr .75fr;gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.04}
+.hero p{color:rgba(255,255,255,.82);font-size:17px;max-width:46ch}
+.board{margin-top:36px;overflow-x:auto}
+.board-in{min-width:680px}
+.hours,.day{display:grid;grid-template-columns:104px 1fr}
+.hours div{position:relative;height:22px;font-size:13px;color:rgba(255,255,255,.7)}
+.hours span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hours span:first-child{transform:none}
+.day{border-top:1px solid rgba(255,255,255,.18)}
+.day>button{background:none;border:0;color:#fff;text-align:left;padding:10px 8px 10px 0;line-height:1.3}
+.day>button b{display:block;font-family:var(--serif);font-size:19px;font-weight:600}
+.day>button span{font-size:13px;color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.lanes{position:relative;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 1px,transparent 1px calc(100%/12))}
+.slot{position:absolute;height:26px;border-radius:4px;border:1.5px solid var(--lime);background:var(--lime);color:var(--deep);font-size:13px;font-weight:600;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.slot.listing{background:rgba(7,31,14,.7);color:var(--lime);border-style:dashed}
+.slot:hover,.slot:focus-visible{background:#fff;color:var(--deep);border-color:#fff}
+.key{margin-top:14px!important;font-size:14px!important;max-width:none!important}
 
-        .ticker-item i { margin-right: 8px; color: #ff00ff; /* Neon Pink icons */ }
+section{padding-block:clamp(36px,5vw,64px)}
+.lead{color:var(--muted);max-width:66ch;margin-top:10px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:2px solid var(--green)}
+.rooms button{background:none;border:0;text-align:left;padding:18px 24px 18px 0;display:flex;flex-direction:column;gap:6px}
+.rooms button+button{border-left:1px solid var(--rule);padding-left:24px}
+.rooms button:hover h3{text-decoration:underline;text-underline-offset:3px}
+.when{font-weight:600;color:var(--mid);font-size:15px}
+.small{font-size:14px;color:var(--muted)}
 
-        @keyframes ticker {
-            0% { transform: translate3d(100%, 0, 0); }
-            100% { transform: translate3d(-100%, 0, 0); }
-        }
+.white{background:#fff;border-block:1px solid var(--rule)}
+.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px;margin-top:24px}
+.filters label,.field{display:block;font-size:14px;font-weight:600}
+input,select,textarea{width:100%;min-height:46px;margin-top:5px;padding:10px 12px;font-size:16px;font-weight:400;background:#fff;border:1px solid #9fb09f;border-radius:4px}
+textarea{min-height:112px;resize:vertical;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}
+.bar p{margin-right:auto;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--green);background:none;color:var(--green);font-size:15px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--tint)}
+.btn.solid{background:var(--green);color:#fff}
+.btn.solid:hover{background:var(--mid)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.list{margin-top:16px;border-top:2px solid var(--green)}
+.card{display:grid;grid-template-columns:1.1fr 1fr 1.5fr auto;gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:hover{text-decoration:underline;text-underline-offset:3px}
+.card h3 button:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.sess+.sess{margin-top:10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--tint);color:var(--green);white-space:nowrap}
+.tag.listing{background:none;border:1px dashed #8a6414;color:#6d4e0c}
+.empty{padding:36px 0;color:var(--muted)}
 
-        .ticker-wrap:hover .ticker { animation-play-state: paused; }
-        
-        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
-        
-        /* Hero & Tabs */
-        .hero { text-align: center; margin-bottom: 30px; }
-        .hero h1 { font-size: 42px; font-weight: 800; color: white; margin-bottom: 10px; }
-        .hero p { font-size: 18px; color: rgba(255, 255, 255, 0.8); max-width: 600px; margin: 0 auto; }
-        
-        .nav-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; background: rgba(255,255,255,0.1); padding: 5px; border-radius: 50px; width: fit-content; margin-left: auto; margin-right: auto; backdrop-filter: blur(10px); }
-        .tab-btn { padding: 12px 30px; border: none; border-radius: 40px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.3s; background: transparent; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 8px; }
-        .tab-btn.active { background: white; color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-        .tab-btn:hover:not(.active) { color: white; background: rgba(255,255,255,0.1); }
-        .tab-btn.ai-tab.active { background: var(--ai-gradient); color: white; }
-        .ai-sparkle { color: #FFD700; }
+.match{background:var(--deep);color:#fff}
+.match .cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px 56px}
+.match .lead{color:rgba(255,255,255,.82)}
+.match textarea{color:var(--ink)}
+.match .btn{background:var(--lime);color:var(--deep);border-color:var(--lime);margin-top:12px}
+.match .btn:hover{background:#fff}
+.results{margin-top:8px}
+.results article{border-top:1px solid rgba(255,255,255,.22);padding:16px 0}
+.results button{all:unset;cursor:pointer;font-family:var(--serif);font-size:20px;font-weight:600;text-decoration:underline;text-decoration-color:var(--jade);text-underline-offset:4px}
+.results button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.results .when{color:var(--lime)}
 
-        /* Filters Box */
-        .filters-box { background: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); color: var(--dark); }
-        .filters-box h2 { font-size: 18px; margin-bottom: 20px; color: var(--dark); display: flex; align-items: center; gap: 10px; }
-        .filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        .filter-group { display: flex; flex-direction: column; }
-        .filter-group label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); margin-bottom: 8px; font-weight: 600; }
-        .filter-group input, .filter-group select { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; font-family: inherit; transition: border-color 0.3s; background: white; color: #333; }
-        .filter-group input:focus, .filter-group select:focus { border-color: var(--primary); outline: none; }
-        
-        .button-row { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn { padding: 12px 24px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; transition: transform 0.2s; }
-        .btn:active { transform: scale(0.98); }
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-secondary { background: #f0f0f0; color: var(--dark); }
-        .btn-ai { background: var(--ai-gradient); color: white; border: none; }
-        .btn-ai:hover { box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4); }
+.sched h3.d{margin-top:34px;padding-bottom:8px;border-bottom:2px solid var(--green);font-size:24px}
+.event{display:grid;grid-template-columns:150px 1.3fr 1fr;gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--rule);scroll-margin-top:90px}
+.event h4{font-size:17px;line-height:1.35}
+.event.hit{background:var(--tint);box-shadow:0 0 0 12px var(--tint)}
+.names{display:flex;flex-wrap:wrap;gap:4px 14px;align-content:start}
+.names button{background:none;border:0;padding:4px 0;min-height:32px;color:var(--green);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px}
 
-        /* Grids */
-        .results-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .results-count { font-size: 16px; color: white; font-weight: 600; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        
-        /* Investor Card */
-        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; transition: transform 0.3s, box-shadow 0.3s; color: var(--dark); }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-        .card-header { background: linear-gradient(135deg, var(--primary) 0%, #50a7d1 100%); padding: 20px; color: white; position: relative; }
-        .priority-badge { position: absolute; top: 15px; right: 15px; background: var(--accent); color: white; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; }
-        
-        .card-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
-        .card-company { font-size: 14px; opacity: 0.95; font-weight: 500; margin-bottom: 2px; }
-        .card-title { font-size: 12px; opacity: 0.8; }
-        .card-body { padding: 20px; flex: 1; }
-        .info-block { margin-bottom: 12px; }
-        .info-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); font-weight: 700; margin-bottom: 4px; }
-        .info-value { font-size: 13px; color: var(--dark); font-weight: 500; }
-        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-        .tag { background: #f4f6f8; color: var(--dark); padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; border: 1px solid #e1e4e8; }
-        .highlight { background: rgba(255, 107, 107, 0.08); border-left: 3px solid var(--accent); padding: 10px; border-radius: 0 6px 6px 0; margin-top: 15px; }
-        .highlight-label { font-size: 10px; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-bottom: 2px; }
-        .highlight-text { font-size: 12px; font-weight: 600; color: #d63031; }
-        
-        .card-footer { padding: 15px 20px; border-top: 1px solid #f0f0f0; display: flex; gap: 10px; background: #fafafa; }
-        .btn-small { flex: 1; padding: 10px 8px; font-size: 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.2s; text-decoration: none; text-align: center; display: inline-flex; justify-content: center; align-items: center; gap: 6px; color: #333; }
-        .btn-details { background: white; color: var(--dark); border: 1px solid #ddd; }
-        .btn-details:hover { background: #f0f0f0; }
-        .btn-linkedin { background: var(--linkedin); color: white; border: 1px solid var(--linkedin); }
-        .btn-linkedin:hover { background: #006097; }
-        .btn-linkedin.disabled { background: #e0e0e0; color: #999; border-color: #e0e0e0; cursor: not-allowed; pointer-events: none; }
+dialog{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:6px;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(7,31,14,.65)}
+.dh{position:sticky;top:0;background:var(--deep);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;gap:16px}
+.dh h2{font-size:26px}
+.dh button{flex:none;width:44px;height:44px;background:none;border:1px solid rgba(255,255,255,.4);border-radius:4px;color:#fff;font-size:22px;line-height:1}
+.db{padding:8px 24px 24px}
+.db>div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.db>div:last-child{border:0}
+.db h3{margin-bottom:6px}
+.db p+p{margin-top:8px}
+.draft{margin-top:14px;padding:16px;background:var(--tint);border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.err{color:#9b1c1c;font-weight:600}
+.match .err{color:#ffc9c0}
 
-        /* Event Card Styles */
-        .event-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; height: 100%; border-left: 6px solid var(--primary); color: var(--dark); }
-        .event-header { padding: 15px 20px; background: #f8f9fa; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: start; }
-        .event-date-badge { text-align: center; background: white; padding: 5px 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #eee; min-width: 60px; }
-        .event-month { font-size: 10px; font-weight: 800; color: var(--gray); text-transform: uppercase; }
-        .event-day { font-size: 18px; font-weight: 800; color: var(--primary); line-height: 1.2; }
-        .event-details-header { flex: 1; margin-left: 15px; }
-        .event-type { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
-        .type-keynote { background: #e3f2fd; color: #1565c0; }
-        .type-party { background: #f3e5f5; color: #7b1fa2; }
-        .type-competition { background: #e8f5e9; color: #2e7d32; }
-        .type-panel { background: #fff3e0; color: #ef6c00; }
-        .event-title { font-size: 16px; font-weight: 700; color: var(--dark); line-height: 1.3; }
-        .event-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-        .event-meta { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; font-size: 13px; color: var(--gray); }
-        .meta-item { display: flex; align-items: center; gap: 6px; }
-        .event-desc { font-size: 13px; color: #444; margin-bottom: 20px; line-height: 1.5; flex: 1; }
-        .attendees-section { background: #fafafa; padding: 15px; border-radius: 8px; margin-top: auto; }
-        .attendees-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
-        .attendee-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        .attendee-chip { display: inline-flex; align-items: center; gap: 6px; background: white; border: 1px solid #eee; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; color: var(--dark); cursor: pointer; transition: all 0.2s; }
-        .attendee-chip:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .attendee-icon { font-size: 10px; color: var(--primary); }
+footer{background:#071f0e;color:rgba(255,255,255,.82);padding-block:40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end}
+footer a{color:var(--lime)}
+footer p{max-width:60ch}
 
-        /* Modal */
-        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); overflow-y: auto; }
-        .modal-content { background: white; margin: 5% auto; width: 90%; max-width: 700px; border-radius: 12px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3); color: var(--dark); }
-        .modal-header { background: linear-gradient(135deg, var(--primary) 0%, #50a7d1 100%); padding: 25px; color: white; display: flex; justify-content: space-between; border-radius: 12px 12px 0 0; }
-        .modal-close { background: none; border: none; color: white; font-size: 28px; cursor: pointer; line-height: 1; }
-        .modal-body { padding: 25px; max-height: 70vh; overflow-y: auto; }
-        .modal-section { margin-bottom: 25px; }
-        .modal-section h3 { font-size: 14px; border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 12px; color: var(--primary-dark); }
-        
-        /* AI Styles */
-        .ai-match-container { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); margin-bottom: 30px; border: 2px solid transparent; background-clip: padding-box; position: relative; color: var(--dark); }
-        .ai-match-container::before { content: ""; position: absolute; top: -2px; bottom: -2px; left: -2px; right: -2px; background: var(--ai-gradient); z-index: -1; border-radius: 14px; }
-        .ai-input-group { margin-bottom: 20px; }
-        .ai-input-group label { display: block; font-weight: 700; margin-bottom: 10px; color: var(--dark); font-size: 16px; }
-        .ai-textarea { width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 15px; min-height: 100px; resize: vertical; transition: border-color 0.3s; color: var(--dark); }
-        .ai-textarea:focus { border-color: #667eea; outline: none; }
-        .ai-loading { display: none; text-align: center; padding: 20px; color: #fff; }
-        .ai-loading i { animation: spin 1s linear infinite; margin-right: 10px; }
-        .ai-email-box { background: #f8f9fa; border: 1px solid #e1e4e8; border-radius: 8px; padding: 15px; margin-top: 15px; display: none; position: relative; color: var(--dark); }
-        .ai-email-content { white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; font-size: 13px; color: #333; line-height: 1.6; }
-        .copy-btn { position: absolute; top: 10px; right: 10px; background: white; border: 1px solid #ddd; padding: 4px 8px; border-radius: 4px; font-size: 11px; cursor: pointer; color: var(--dark); }
-        
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        
-        @media (max-width: 768px) {
-            .header-content { flex-direction: column; text-align: center; }
-            .grid { grid-template-columns: 1fr; }
-            .nav-tabs { width: 100%; justify-content: space-between; flex-wrap: wrap; }
-            .tab-btn { padding: 10px 10px; font-size: 13px; flex: 1; white-space: nowrap; }
-        }
-    
-        .ev-program { background: #1e8449; }
-        .ev-listing { background: #b9540a; }
-        .card-header { padding-top: 44px; }
-        .session-room { font-size: 12px; color: #555; margin-top: 3px; }
-        .highlight + .highlight { margin-top: 8px; }
-        .event-desc a, .modal-body a { color: var(--primary-dark); }
-    </style>
+@media(max-width:860px){
+ .intro,.match .cols{grid-template-columns:1fr}
+ .filters{grid-template-columns:1fr 1fr}
+ .card{grid-template-columns:1fr auto}
+ .card>.who{grid-column:1}.card>.ev{grid-column:2;grid-row:1}.card>.foc,.card>.ses{grid-column:1/-1}
+ .rooms{grid-template-columns:1fr}
+ .rooms button,.rooms button+button{padding:16px 0;border-left:0;border-bottom:1px solid var(--rule)}
+ .event{grid-template-columns:1fr}
+}
+@media(max-width:560px){.bar p[role]{width:100%}.nav img{height:38px}.nav nav a{padding:10px 8px;font-size:14px}.db,.dh{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <div class="logo-section">
-                <a href="https://www.mvl.biz/" target="_blank" style="text-decoration: none; display: flex; align-items: center;">
-                    <img src="Mosaic Venture Lab_U.png" alt="Mosaic Venture Lab" class="mosaic-logo">
-                </a>
-                <div class="logo" style="margin-left: 15px;"><i class="fas fa-rocket"></i> CES 2027 Investors</div>
-            </div>
-            <div class="header-badges">
-                <div class="badge">Jan 6-9, 2027</div>
-                <div class="badge verified-badge"><i class="fas fa-check-circle"></i> <span id="badgeCount">Loading...</span> Sourced Names</div>
-                <div class="badge">Last Updated: Dec 23, 2026</div>
-            </div>
-        </div>
-    </header>
+<header class="nav"><div class="wrap">
+  <a href="https://yushanventures.com/"><img src="assets/yushan-logo.png" alt="Yushan Ventures" width="68" height="46"></a>
+  <nav aria-label="Page"><a href="#investors">Investors</a><a href="#match">Matchmaker</a><a href="#events">Schedule</a></nav>
+</div></header>
 
-    <div class="ticker-wrap">
-        <div class="ticker">
-            <div class="ticker-item"><i class="fas fa-bolt"></i> Startup Therapy: What Investors Expect (Jan 6 @ 11 AM, Startup Stage)</div>
-            <div class="ticker-item"><i class="fas fa-calendar-check"></i> What Gets Funded in 2027? (Jan 8 @ 11 AM, Startup Stage)</div>
-            <div class="ticker-item"><i class="fas fa-envelope-open-text"></i> CES Investor Reception is invite only (Jan 7 @ 4 PM)</div>
-            <div class="ticker-item"><i class="fas fa-exclamation-triangle"></i> Schedules change. Check the source link before you go.</div>
-        </div>
-    </div>
+<main>
+<div class="hero"><div class="wrap">
+  <div class="intro">
+    <h1>Which investors are at CES 2027, and what room they're in</h1>
+    <p><span id="badgeCount">All</span> people named on the CES program or a side-event listing, each with a source. Las Vegas, January 6-9, with some events on the 5th. Many more investors attend without speaking.</p>
+  </div>
+  <div class="board" tabindex="0" role="region" aria-label="Sessions by day and hour"><div class="board-in" id="board"></div></div>
+  <p class="key">Each block is a session or event; the number is how many listed people are in it. Solid: on the CES program. Dashed: event listing, confirm first. Times are Las Vegas time.</p>
+</div></div>
 
-    <div class="container">
-        <div class="hero">
-            <h1>CES 2027 Investor Database (Beta)</h1>
-            <p>Investors named on the CES 2027 program or on a side-event listing, with day, room and source. Many more attend without speaking.</p>
-        </div>
+<section><div class="wrap">
+  <h2>Where the most listed investors share a stage</h2>
+  <div class="rooms" id="rooms"></div>
+</div></section>
 
-        <div class="nav-tabs">
-            <button class="tab-btn active" onclick="switchTab('investors')"><i class="fas fa-users"></i> Find Investors</button>
-            <button class="tab-btn ai-tab" onclick="switchTab('ai')"><i class="fas fa-magic ai-sparkle"></i> AI Matchmaker</button>
-            <button class="tab-btn" onclick="switchTab('events')"><i class="fas fa-calendar-alt"></i> Events & Parties</button>
-        </div>
+<section class="white" id="investors"><div class="wrap">
+  <h2>Find investors</h2>
+  <div class="filters">
+    <label>Name, firm or focus<input type="search" id="search" placeholder="Robotics, climate, Amino..."></label>
+    <label>Day<select id="day"><option value="">All days</option><option value="Jan 5">Tue, Jan 5</option><option value="Jan 6">Wed, Jan 6</option><option value="Jan 7">Thu, Jan 7</option><option value="Jan 8">Fri, Jan 8</option></select></label>
+    <label>Type<select id="type"><option value="">All types</option></select></label>
+    <label>Evidence<select id="evidence"><option value="">All</option><option value="program">On CES program</option><option value="listing">Event listing, confirm first</option></select></label>
+  </div>
+  <div class="bar"><p role="status"><span id="resultCount">0</span> of <span id="totalCount">0</span> people</p>
+    <button class="btn" id="reset">Clear filters</button><button class="btn" id="csv">Export CSV</button></div>
+  <div class="list" id="investorGrid"></div>
+</div></section>
 
-        <div id="investorsView">
-            <div class="filters-box">
-                <h2><i class="fas fa-filter"></i> Filter Investors</h2>
-                <div class="filter-row">
-                    <div class="filter-group">
-                        <label>Search</label>
-                        <input type="text" id="search" placeholder="Name, company..." oninput="filterInvestors()">
-                    </div>
-                    <div class="filter-group">
-                        <label>Investor Type</label>
-                        <select id="type" onchange="filterInvestors()">
-                            <option value="">All Types</option>
-                            <option value="Venture Capital">Venture Capital</option>
-                            <option value="Corporate VC">Corporate VC</option>
-                            <option value="Angel Investor">Angel Investor</option>
-                            <option value="Family Office">Family Office</option>
-                            <option value="Institutional Investor">Institutional Investor</option>
-                            <option value="Private Equity">Private Equity</option>
-                            <option value="Ecosystem">Ecosystem (not investors)</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label>Day</label>
-                        <select id="day" onchange="filterInvestors()">
-                            <option value="">All Days</option>
-                            <option value="Jan 5">Tue, Jan 5</option>
-                            <option value="Jan 6">Wed, Jan 6</option>
-                            <option value="Jan 7">Thu, Jan 7</option>
-                            <option value="Jan 8">Fri, Jan 8</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label>Evidence</label>
-                        <select id="evidence" onchange="filterInvestors()">
-                            <option value="">All</option>
-                            <option value="program">On CES program</option>
-                            <option value="listing">Event listing (confirm first)</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label>Focus Area</label>
-                        <input type="text" id="focus" placeholder="AI, Climate, Robotics..." oninput="filterInvestors()">
-                    </div>
-                </div>
-                <div class="button-row">
-                    <button class="btn btn-primary" onclick="filterInvestors()"><i class="fas fa-search"></i> Search</button>
-                    <button class="btn btn-secondary" onclick="resetFilters()"><i class="fas fa-redo"></i> Reset</button>
-                    <button class="btn btn-secondary" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button>
-                </div>
-            </div>
-            
-            <div class="results-info">
-                <div class="results-count">Showing <span id="resultCount">0</span> of <span id="totalCount">0</span> names</div>
-            </div>
-            
-            <div class="grid" id="investorGrid"></div>
-        </div>
+<section class="match" id="match"><div class="wrap cols">
+  <div><h2>Match your startup to five investors</h2>
+    <p class="lead">Describe what you're building and your stage. Gemini compares it with this list and picks up to five people. Your text is sent to Google's Gemini API, so leave out anything confidential.</p></div>
+  <div><label class="field" for="startupDescription">What are you building?</label>
+    <textarea id="startupDescription" placeholder="Tactile sensors for humanoid robot hands. Seed stage, first pilots running."></textarea>
+    <button class="btn" id="matchBtn">Find matches</button>
+    <div class="results" id="aiResults" aria-live="polite"></div></div>
+</div></section>
 
-        <div id="aiView" style="display: none;">
-            <div class="ai-match-container">
-                <h2 style="margin-bottom: 5px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-robot" style="color: #667eea;"></i> AI Investor Matchmaker</h2>
-                <p style="color: var(--gray); margin-bottom: 20px; font-size: 14px;">Powered by Gemini AI. Describe your startup below, and the AI will compare it with the investors below to find your best matches.</p>
-                
-                <div class="ai-input-group">
-                    <label>What are you building?</label>
-                    <textarea class="ai-textarea" id="startupDescription" placeholder="e.g. I'm building an AI-powered drone for sustainable agriculture in the Seed stage. We use computer vision to detect crop health..."></textarea>
-                </div>
-                <button class="btn btn-ai" onclick="runMatchmaker()"><i class="fas fa-search"></i> Analyze & Find Matches</button>
-                
-                <div id="aiLoading" class="ai-loading">
-                    <i class="fas fa-spinner"></i> Matching with Gemini AI...
-                </div>
-            </div>
-            
-            <div id="aiResults" class="grid"></div>
-        </div>
+<section class="sched" id="events"><div class="wrap">
+  <h2>Full schedule</h2>
+  <p class="lead">Rooms and times change. Open the source link before you walk over.</p>
+  <div id="eventsGrid"></div>
+</div></section>
+</main>
 
-        <div id="eventsView" style="display: none;">
-            <div class="grid" id="eventsGrid"></div>
-        </div>
+<footer><div class="wrap">
+  <p>Published by <a href="https://yushanventures.com/">Yushan Ventures</a>. Independent list, not affiliated with CES or CTA. Last checked <span id="updated">December 2026</span>.</p>
+  <p>Someone missing? <a href="mailto:vh@yushanventures.com?subject=CES%202027%20investor&amp;body=Name%3A%0AFirm%3A%0ASource%20link%3A">Send us a name</a></p>
+</div></footer>
 
-        <div style="text-align: center; margin-top: 40px; margin-bottom: 20px; font-size: 14px; opacity: 0.8;">
-            <p style="margin-bottom: 8px;">Know an investor attending CES who is missing?</p>
-            <a href="mailto:contact@mosaicventurelab.com?subject=New CES Investor&body=Name: %0ACompany: %0ALinkedIn:" 
-               style="color: var(--primary); font-weight: bold; text-decoration: none; border-bottom: 1px dashed var(--primary); padding-bottom: 2px;">
-               <i class="fas fa-plus-circle"></i> Submit an Investor
-            </a>
-        </div>
+<dialog id="detailModal" aria-labelledby="modalName">
+  <div class="dh"><div><h2 id="modalName"></h2><div id="modalCompany"></div></div><button id="closeBtn" aria-label="Close">&times;</button></div>
+  <div class="db" id="modalBody"></div>
+</dialog>
 
-    </div>
+<script>
+{
+// The data file and AI function live on Netlify; elsewhere (yushanventures.com) call them there.
+const API = /(^|\.)yushanventures\.com$/.test(location.hostname) ? 'https://ces-2027-radar.netlify.app' : '';
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
+const EVIDENCE = {program: 'On CES program', listing: 'Event listing'};
+const DAYS = {'Jan 5': 'Tuesday', 'Jan 6': 'Wednesday', 'Jan 7': 'Thursday', 'Jan 8': 'Friday', 'Jan 9': 'Saturday'};
+const START = 9, HOURS = 12;
+let investors = [], events = [], shown = [], currentId = null;
 
-    <div id="detailModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div>
-                    <div id="modalName" style="font-size: 20px; font-weight: 700;"></div>
-                    <div id="modalCompany" style="font-size: 13px; opacity: 0.9;"></div>
-                </div>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
-            </div>
-            <div class="modal-body" id="modalBody"></div>
-        </div>
-    </div>
+const name = i => `${i.firstName} ${i.lastName}`;
+const byId = id => investors.find(i => i.id === Number(id));
+const tag = e => `<span class="tag ${e === 'program' ? '' : 'listing'}">${EVIDENCE[e] || 'Unconfirmed'}</span>`;
+const sessionText = i => i.sessions.map(x => `${x.title} (${[x.date, x.time, x.location].filter(Boolean).join(', ')})`).join('; ');
+const hour = t => { const m = /(\d+):(\d+)\s*([AP])M/.exec(t || ''); return m ? m[1] % 12 + (m[3] === 'P' ? 12 : 0) + m[2] / 60 : null; };
+const span = t => { const [a, b] = (t || '').split(' - ').map(hour); return a == null ? null : [a, b ?? a + .67]; };
+const people = n => n === 1 ? '1 person' : `${n} people`;
 
-    <script>
-    // --- 1. DATA: lives in data/ces-2027.json (see research/ces-2027-deep-search-prompt.md) ---
-    let investors = [];
-    let events = [];
+function drawBoard() {
+  const labels = Array.from({length: 6}, (_, k) => START + k * 2);
+  let html = `<div class="hours"><i></i><div>${labels.map(h => `<span style="left:${(h - START) / HOURS * 100}%">${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}</span>`).join('')}</div></div>`;
+  for (const d of Object.keys(DAYS)) {
+    const list = events.map((e, k) => ({e, k, t: span(e.time)})).filter(x => x.e.date === d && x.t).sort((a, b) => a.t[0] - b.t[0]);
+    if (!list.length) continue;
+    const ends = [];
+    const slots = list.map(({e, k, t: [a, b]}) => {
+      let lane = ends.findIndex(x => x <= a + .001);
+      if (lane < 0) lane = ends.length;
+      ends[lane] = Math.max(b, a + .5);
+      const n = e.attendees.length, wide = b - a > 1.4;
+      const label = wide ? e.title + (n ? ` (${n})` : '') : n || '';
+      return `<button class="slot ${e.evidence === 'program' ? '' : 'listing'}" data-event="${k}" style="left:${(a - START) / HOURS * 100}%;width:calc(${(Math.min(b, START + HOURS) - a) / HOURS * 100}% - 3px);top:${8 + lane * 31}px" title="${esc(`${e.time}: ${e.title}`)}" aria-label="${esc(`${e.title}, ${d}, ${e.time}, ${people(n)} listed`)}">${esc(label)}</button>`;
+    }).join('');
+    const count = investors.filter(i => i.sessions.some(s => s.date === d)).length;
+    html += `<div class="day"><button data-day="${d}"><b>${DAYS[d].slice(0, 3)} ${d.slice(4)}</b><span>${people(count)}</span></button><div class="lanes" style="height:${ends.length * 31 + 12}px">${slots}</div></div>`;
+  }
+  $('board').innerHTML = html;
+}
 
-    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
-    const EVIDENCE = { program: 'ON CES PROGRAM', listing: 'EVENT LISTING' };
-    const evidenceBadge = e => `<div class="priority-badge ev-${e === 'program' ? 'program' : 'listing'}">${EVIDENCE[e] || 'UNCONFIRMED'}</div>`;
-    const sessionText = inv => inv.sessions.map(x => `${x.title} (${x.date}, ${x.time}, ${x.location})`).join('; ');
-    const linkedinSearch = inv => 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(`${inv.firstName} ${inv.lastName} ${inv.company}`);
+function drawRooms() {
+  const inv = e => e.attendees.map(byId).filter(i => i && i.type !== 'Ecosystem');
+  $('rooms').innerHTML = events.map((e, k) => ({e, k, p: inv(e)})).filter(x => x.e.evidence === 'program').sort((a, b) => b.p.length - a.p.length).slice(0, 3)
+    .map(({e, k, p}) => `<button data-event="${k}"><span class="when">${DAYS[e.date]}, ${esc(e.date)}, ${esc(e.time)}</span><h3>${esc(e.title)}</h3><span>${esc(p.map(i => `${name(i)} (${i.company})`).join(', '))}</span><span class="small">${esc(e.location)}</span></button>`).join('');
+}
 
-    // --- 3. APP LOGIC (GLOBAL) ---
-    var displayedInvestors = [];
+function filterInvestors() {
+  const q = $('search').value.trim().toLowerCase(), day = $('day').value, type = $('type').value, ev = $('evidence').value;
+  shown = investors.filter(i => (!q || [name(i), i.company, i.title, i.focus].join(' ').toLowerCase().includes(q))
+    && (!type || i.type === type) && (!ev || i.evidence === ev) && (!day || i.sessions.some(s => s.date === day)));
+  $('resultCount').textContent = shown.length;
+  $('investorGrid').innerHTML = shown.map(i => `<article class="card">
+    <div class="who"><h3><button data-person="${Number(i.id)}">${esc(name(i))}</button></h3><div>${esc(i.company)}</div><div class="small">${esc(i.type === 'Ecosystem' ? 'Ecosystem, not an investor' : i.type)}</div></div>
+    <div class="foc">${esc(i.focus)}</div>
+    <div class="ses">${i.sessions.map(s => `<div class="sess"><div class="when">${esc([DAYS[s.date]?.slice(0, 3) + ' ' + s.date, s.time].filter(Boolean).join(', '))}</div>${esc(s.title)}<div class="small">${esc(s.location)}</div></div>`).join('')}</div>
+    <div class="ev">${tag(i.evidence)}</div></article>`).join('') || '<p class="empty">No one matches those filters. Clear one and try again.</p>';
+}
 
-    function switchTab(tabId) {
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        const tabs = document.querySelectorAll('.tab-btn');
-        if(tabId === 'investors') tabs[0].classList.add('active');
-        if(tabId === 'ai') tabs[1].classList.add('active');
-        if(tabId === 'events') tabs[2].classList.add('active');
+function resetFilters() { for (const id of ['search', 'day', 'type', 'evidence']) $(id).value = ''; filterInvestors(); }
 
-        document.getElementById('investorsView').style.display = 'none';
-        document.getElementById('eventsView').style.display = 'none';
-        document.getElementById('aiView').style.display = 'none';
+function drawEvents() {
+  $('eventsGrid').innerHTML = Object.keys(DAYS).map(d => {
+    const list = events.map((e, k) => ({e, k})).filter(x => x.e.date === d).sort((a, b) => (span(a.e.time)?.[0] ?? 99) - (span(b.e.time)?.[0] ?? 99));
+    return list.length ? `<h3 class="d">${DAYS[d]}, ${d}</h3>` + list.map(({e, k}) => `<article class="event" id="event-${k}" tabindex="-1">
+      <div class="when">${esc(e.time)}</div>
+      <div><h4>${esc(e.title)}</h4><div class="small">${esc(e.location)}</div>${e.desc ? `<p class="small">${esc(e.desc)}</p>` : ''}
+        <div class="small"><a href="${safeUrl(e.source)}" target="_blank" rel="noopener">${e.evidence === 'program' ? 'CES page' : 'Event listing, confirm first'}</a></div></div>
+      <div class="names">${e.attendees.map(byId).filter(Boolean).map(i => `<button data-person="${Number(i.id)}">${esc(name(i))}</button>`).join('') || '<span class="small">No names published</span>'}</div>
+    </article>`).join('') : '';
+  }).join('');
+}
 
-        if (tabId === 'investors') {
-            document.getElementById('investorsView').style.display = 'block';
-            displayCards();
-        } else if (tabId === 'ai') {
-            document.getElementById('aiView').style.display = 'block';
-        } else {
-            document.getElementById('eventsView').style.display = 'block';
-            renderEvents();
-        }
-    }
+function goToEvent(k) {
+  document.querySelector('.event.hit')?.classList.remove('hit');
+  const el = $('event-' + k);
+  el.classList.add('hit'); el.scrollIntoView({block: 'center'}); el.focus({preventScroll: true});
+}
 
-    function filterInvestors() {
-        const search = document.getElementById('search').value.toLowerCase();
-        const type = document.getElementById('type').value;
-        const focus = document.getElementById('focus').value.toLowerCase();
-        const day = document.getElementById('day').value;
-        const evidence = document.getElementById('evidence').value;
+function openPerson(id) {
+  const i = byId(id);
+  if (!i) return;
+  currentId = i.id;
+  $('modalName').textContent = name(i);
+  $('modalCompany').textContent = i.title || i.company;
+  const li = 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(`${name(i)} ${i.company}`);
+  $('modalBody').innerHTML = `
+    <div><h3>Where to find them</h3>${i.sessions.map(s => `<p><span class="when">${esc([DAYS[s.date] + ', ' + s.date, s.time].filter(Boolean).join(', '))}</span><br>${esc(s.title)}<br><span class="small">${esc(s.location)}</span></p>`).join('')}</div>
+    <div><h3>About</h3><p>${esc(i.type === 'Ecosystem' ? 'Ecosystem, not an investor' : i.type)}${i.focus ? '. Focus: ' + esc(i.focus) : ''}</p><p>${esc(i.notes)}</p><p><a href="${esc(li)}" target="_blank" rel="noopener">Search on LinkedIn</a></p></div>
+    <div><h3>Evidence</h3><p>${i.evidence === 'program' ? 'Listed as a speaker in the official CES directory.' : 'Named on a side-event listing. Confirm with the organizer.'} Checked ${esc(i.checked)}. <a href="${safeUrl(i.source)}" target="_blank" rel="noopener">Open source</a></p></div>
+    <div><h3>Draft an email</h3><label class="field" for="emailPitch">Your startup in a sentence or two</label><textarea id="emailPitch"></textarea>
+      <div class="bar"><button class="btn solid" id="emailBtn">Write draft</button><button class="btn" id="copyBtn" hidden>Copy</button></div>
+      <p class="small">Written by Gemini from this profile. Your text goes to Google's API. Read it before you send it.</p>
+      <div id="emailContent" class="draft" aria-live="polite" hidden></div></div>`;
+  if (!$('detailModal').open) $('detailModal').showModal();
+  $('detailModal').scrollTop = 0;
+}
 
-        displayedInvestors = investors.filter(inv => {
-            const matchesSearch = !search ||
-                inv.firstName.toLowerCase().includes(search) ||
-                inv.lastName.toLowerCase().includes(search) ||
-                inv.company.toLowerCase().includes(search);
-            const matchesType = !type || inv.type === type;
-            const matchesFocus = !focus || inv.focus.toLowerCase().includes(focus);
-            return matchesSearch && matchesType && matchesFocus
-                && (!day || inv.sessions.some(x => x.date === day))
-                && (!evidence || inv.evidence === evidence);
-        });
+async function callGemini(text) {
+  const res = await fetch(API + '/.netlify/functions/proxy', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({contents: [{parts: [{text}]}]})});
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const out = (await res.json()).candidates?.[0]?.content?.parts?.map(p => p.text || '').join('');
+  if (!out) throw new Error('empty reply');
+  return out;
+}
 
-        document.getElementById('resultCount').textContent = displayedInvestors.length;
-        displayCards();
-    }
+async function runMatchmaker() {
+  const desc = $('startupDescription').value.trim(), box = $('aiResults'), btn = $('matchBtn');
+  if (!desc) { box.innerHTML = '<p class="err">Describe your startup first.</p>'; $('startupDescription').focus(); return; }
+  btn.disabled = true; box.innerHTML = '<p>Comparing with the list...</p>';
+  try {
+    const list = investors.filter(i => i.type !== 'Ecosystem').map(i => ({id: i.id, name: name(i), firm: i.company, focus: i.focus, ces: sessionText(i)}));
+    const out = await callGemini(`Match this startup description: "${desc}" with the top 5 investors from this list: ${JSON.stringify(list)}. Use only facts in the list. Return ONLY a JSON array with [{id, reason}].`);
+    const hits = JSON.parse(out.slice(out.indexOf('['), out.lastIndexOf(']') + 1)).map(m => ({i: byId(m.id), reason: m.reason})).filter(m => m.i);
+    box.innerHTML = hits.map(({i, reason}) => `<article><button data-person="${Number(i.id)}">${esc(name(i))}</button> <span>${esc(i.company)}</span><p>${esc(reason)}</p><p class="when">${esc(i.sessions.map(s => [s.date, s.time, s.location].filter(Boolean).join(', ')).join('; '))}</p></article>`).join('') || '<p>No clear match. Try adding your sector and stage.</p>';
+  } catch (e) { box.innerHTML = `<p class="err">The matchmaker didn't answer (${esc(e.message)}). Try again in a minute.</p>`; }
+  btn.disabled = false;
+}
 
-    function resetFilters() {
-        document.getElementById('search').value = '';
-        document.getElementById('type').value = '';
-        document.getElementById('focus').value = '';
-        document.getElementById('day').value = '';
-        document.getElementById('evidence').value = '';
-        displayedInvestors = [...investors];
-        document.getElementById('resultCount').textContent = investors.length;
-        displayCards();
-    }
+async function writeEmail() {
+  const i = byId(currentId), pitch = $('emailPitch').value.trim(), box = $('emailContent'), btn = $('emailBtn');
+  box.hidden = false;
+  if (!pitch) { box.textContent = 'Add a sentence about your startup first.'; return; }
+  btn.disabled = true; $('copyBtn').hidden = true; box.textContent = 'Writing...';
+  const role = i.evidence === 'program' ? 'They are a listed speaker at this CES 2027 session, so do not ask whether they are attending' : 'A side-event listing names them for this CES 2027 event, which is unconfirmed, so ask whether they will be there';
+  let text;
+  try { text = await callGemini(`Write a cold email to ${name(i)} (${i.company}). They focus on: ${i.focus}. ${role}: ${sessionText(i)}. Do not claim any other facts about them. My pitch: ${pitch}. Keep it under 100 words. Mention CES immediately.`); }
+  catch (e) { text = `The email writer didn't answer (${e.message}). Try again in a minute.`; }
+  if (currentId !== i.id || !box.isConnected) return;
+  box.textContent = text; btn.disabled = false; $('copyBtn').hidden = false;
+}
 
-    function displayCards() {
-        const grid = document.getElementById('investorGrid');
-        if (!grid) return;
+function exportCSV() {
+  const head = ['First Name', 'Last Name', 'Company', 'Title', 'Type', 'Focus', 'CES 2027 Sessions', 'Evidence', 'Source', 'Checked', 'Notes'];
+  // A leading = + - @ would run as a formula in Excel
+  const cell = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+  const rows = shown.map(i => [i.firstName, i.lastName, i.company, i.title, i.type, i.focus, sessionText(i), EVIDENCE[i.evidence], i.source, i.checked, i.notes].map(cell).join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + [head.join(','), ...rows].join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+  a.download = 'ces_2027_investors.csv'; a.click();
+}
 
-        if (displayedInvestors.length === 0) {
-            grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #666;">
-                <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px;"></i>
-                <h3>No investors found</h3>
-                <p>Try adjusting your search filters</p>
-            </div>`;
-            return;
-        }
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (e.target === $('detailModal')) $('detailModal').close();
+  if (!t) return;
+  if (t.dataset.person) openPerson(t.dataset.person);
+  else if (t.dataset.event) goToEvent(t.dataset.event);
+  else if (t.dataset.day) { resetFilters(); $('day').value = t.dataset.day; filterInvestors(); $('investors').scrollIntoView(); }
+  else if (t.id === 'emailBtn') writeEmail();
+  else if (t.id === 'copyBtn') navigator.clipboard.writeText($('emailContent').textContent).then(() => t.textContent = 'Copied', () => t.textContent = 'Select and copy the text');
+});
+$('closeBtn').onclick = () => $('detailModal').close();
+$('reset').onclick = resetFilters;
+$('csv').onclick = exportCSV;
+$('matchBtn').onclick = runMatchmaker;
+for (const id of ['search', 'day', 'type', 'evidence']) $(id).addEventListener('input', filterInvestors);
 
-        grid.innerHTML = displayedInvestors.map(inv => `
-            <div class="card">
-                <div class="card-header">
-                    ${evidenceBadge(inv.evidence)}
-                    <div class="card-name">${esc(inv.firstName)} ${esc(inv.lastName)}</div>
-                    <div class="card-company">${esc(inv.company)}</div>
-                    <div class="card-title">${esc(inv.title)}</div>
-                </div>
-                <div class="card-body">
-                    <div class="info-block">
-                        <div class="info-label">Type</div>
-                        <div class="info-value">${esc(inv.type)}</div>
-                    </div>
-                    ${inv.focus ? `<div class="info-block">
-                        <div class="info-label">Focus Areas</div>
-                        <div class="tags">
-                            ${inv.focus.split(',').slice(0, 4).map(tag => `<span class="tag">${esc(tag.trim())}</span>`).join('')}
-                        </div>
-                    </div>` : ''}
-                    ${inv.sessions.map(x => `<div class="highlight">
-                        <div class="highlight-label">${esc(x.date)} | ${esc(x.time)}</div>
-                        <div class="highlight-text">${esc(x.title)}</div>
-                        <div class="session-room"><i class="fas fa-map-marker-alt"></i> ${esc(x.location)}</div>
-                    </div>`).join('')}
-                </div>
-                <div class="card-footer">
-                    <button class="btn-small btn-details" onclick="openModal(${Number(inv.id)})">Details</button>
-                    <a href="${safeUrl(inv.source)}" target="_blank" rel="noopener" class="btn-small btn-linkedin">
-                        <i class="fas fa-link"></i> Source
-                    </a>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    function renderEvents() {
-        const grid = document.getElementById('eventsGrid');
-        if (!grid) return;
-        
-        grid.innerHTML = events.map(evt => {
-            const attendeeHTML = (evt.attendees || []).map(id => {
-                const inv = investors.find(i => i.id === id);
-                if (!inv) return '';
-                return `<span class="attendee-chip" onclick="openModal(${inv.id})">
-                    <span class="attendee-icon"><i class="fas fa-user"></i></span>
-                    ${esc(inv.firstName)} ${esc(inv.lastName)}
-                </span>`;
-            }).join('');
-
-            const typeClass = evt.type === 'Keynote' ? 'type-keynote' :
-                              evt.type === 'Networking' ? 'type-party' :
-                              evt.type === 'Competition' ? 'type-competition' : 'type-panel';
-
-            return `
-            <div class="event-card">
-                <div class="event-header">
-                    <div class="event-date-badge">
-                        <div class="event-month">JAN</div>
-                        <div class="event-day">${esc(evt.date.split(' ')[1])}</div>
-                    </div>
-                    <div class="event-details-header">
-                        <span class="event-type ${typeClass}">${esc(evt.type)}</span>
-                        <div class="event-title">${esc(evt.title)}</div>
-                    </div>
-                </div>
-                <div class="event-body">
-                    <div class="event-meta">
-                        <div class="meta-item"><i class="far fa-clock"></i> ${esc(evt.time)}</div>
-                        <div class="meta-item"><i class="fas fa-map-marker-alt"></i> ${esc(evt.location)}</div>
-                    </div>
-                    <p class="event-desc">${esc(evt.desc)} <a href="${safeUrl(evt.source)}" target="_blank" rel="noopener">${evt.evidence === 'program' ? 'CES page' : 'Event listing (confirm first)'}</a></p>
-                    <div class="attendees-section">
-                        <div class="attendees-label">${attendeeHTML ? 'Named people' : 'No names published'}</div>
-                        <div class="attendee-chips">
-                            ${attendeeHTML}
-                        </div>
-                    </div>
-                </div>
-            </div>`;
-        }).join('');
-    }
-
-    // --- EXPORT & MODAL FUNCTIONS ---
-    
-    window.exportCSV = function() {
-        const headers = ["First Name", "Last Name", "Company", "Title", "Type", "Focus", "CES 2027 Sessions", "Evidence", "Source", "Checked", "Notes"];
-        // Leading = + - @ would run as a formula in Excel
-        const cell = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
-        const rows = displayedInvestors.map(e => [e.firstName, e.lastName, e.company, e.title, e.type, e.focus, sessionText(e), EVIDENCE[e.evidence], e.source, e.checked, e.notes].map(cell).join(","));
-        const blob = new Blob(["\ufeff" + [headers.join(","), ...rows].join("\r\n")], { type: 'text/csv;charset=utf-8' });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.setAttribute("download", "ces_2027_investors.csv");
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
-
-    window.openModal = function(id) {
-        const inv = investors.find(i => i.id === id);
-        if (!inv) return;
-
-        document.getElementById('modalName').textContent = `${inv.firstName} ${inv.lastName}`;
-        document.getElementById('modalCompany').textContent = inv.company;
-        
-        const modalBody = document.getElementById('modalBody');
-        
-        modalBody.innerHTML = `
-            <div class="modal-section">
-                <h3>Investor Details</h3>
-                <p><strong>Title:</strong> ${esc(inv.title)}</p>
-                <p><strong>Type:</strong> ${esc(inv.type)}</p>
-                ${inv.focus ? `<p><strong>Focus:</strong> ${esc(inv.focus)}</p>` : ''}
-                <p style="margin-top: 8px;">${esc(inv.notes)}</p>
-                <p style="margin-top: 8px;"><a href="${esc(linkedinSearch(inv))}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> Search on LinkedIn</a></p>
-            </div>
-            <div class="modal-section">
-                <h3>Where to find them</h3>
-                ${inv.sessions.map(x => `<p style="margin-bottom: 10px;"><strong>${esc(x.title)}</strong><br>${esc(x.date)}, ${esc(x.time)}<br>${esc(x.location)}</p>`).join('')}
-            </div>
-            <div class="modal-section">
-                <h3>Evidence</h3>
-                <p>${inv.evidence === 'program' ? 'Listed as a speaker in the official CES directory.' : 'Named on a side-event listing. Confirm with the organizer.'} Checked ${esc(inv.checked)}. <a href="${safeUrl(inv.source)}" target="_blank" rel="noopener">Open source</a></p>
-            </div>
-
-            <div class="modal-section" style="margin-top: 30px; border-top: 1px dashed #ddd; padding-top: 20px;">
-                <h3><i class="fas fa-magic ai-sparkle"></i> AI Cold Email Generator</h3>
-                <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Drafts an email from this profile and session. Check it before sending.</p>
-                <textarea id="emailPitch" class="ai-textarea" placeholder="e.g. My startup, DroneX, uses AI for precision agriculture..."></textarea>
-                <button onclick="generateEnhancedEmail(${Number(inv.id)})" class="btn btn-ai" style="margin-top: 10px; width: 100%;">Generate Personalized Email</button>
-                <div id="emailResult" class="ai-email-box">
-                    <button class="copy-btn" onclick="copyEmail()"><i class="far fa-copy"></i> Copy</button>
-                    <div id="emailContent" class="ai-email-content"></div>
-                </div>
-            </div>
-        `;
-
-        document.getElementById('detailModal').style.display = 'block';
-    }
-
-    window.closeModal = function() {
-        document.getElementById('detailModal').style.display = 'none';
-    }
-
-    window.onclick = function(event) {
-        const modal = document.getElementById('detailModal');
-        if (event.target == modal) {
-            closeModal();
-        }
-    }
-
-    // --- 4. AI BACKEND CONNECTION ---
-
-    async function callGemini(promptText) {
-        const url = "/.netlify/functions/proxy"; 
-        
-        try {
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: promptText }] }]
-                })
-            });
-
-            if (!response.ok) {
-                const errorText = await response.text();
-                return { error: `Server Error ${response.status}: ${errorText}` };
-            }
-
-            const data = await response.json();
-            
-            if (data.error) {
-                return { error: `API Error: ${data.error}` };
-            }
-
-            if (data.candidates && data.candidates.length > 0 && data.candidates[0].content) {
-                 return { text: data.candidates[0].content.parts[0].text };
-            } else {
-                return { error: "Empty response from AI." };
-            }
-
-        } catch (error) {
-            return { error: `Connection Error: ${error.message}` };
-        }
-    }
-
-    async function runMatchmaker() {
-        const userDesc = document.getElementById('startupDescription').value;
-        if (!userDesc) return alert("Please describe your startup first.");
-
-        const loader = document.getElementById('aiLoading');
-        const resultsDiv = document.getElementById('aiResults');
-        
-        loader.style.display = 'block';
-        resultsDiv.innerHTML = '';
-
-        const simplifiedList = investors.filter(inv => inv.type !== 'Ecosystem').map(inv => ({
-            id: inv.id, name: `${inv.firstName} ${inv.lastName}`, firm: inv.company, focus: inv.focus, ces: sessionText(inv)
-        }));
-
-        const prompt = `Match this startup description: "${userDesc}" with the top 5 investors from this list: ${JSON.stringify(simplifiedList)}. Return ONLY a JSON array with [{id, reason}].`;
-
-        const result = await callGemini(prompt);
-        loader.style.display = 'none';
-
-        if (result.error) {
-            resultsDiv.innerHTML = `<div style="color:#d63031; padding:20px; background:#ffecec; border-radius:8px; text-align:center;">
-                <i class="fas fa-exclamation-triangle"></i><br>
-                <strong>${result.error}</strong>
-            </div>`;
-            return;
-        }
-
-        try {
-            const text = result.text;
-            const jsonStart = text.indexOf('[');
-            const jsonEnd = text.lastIndexOf(']') + 1;
-            const matches = JSON.parse(text.substring(jsonStart, jsonEnd));
-            
-            resultsDiv.innerHTML = matches.map(m => {
-                const inv = investors.find(i => i.id === m.id);
-                if(!inv) return '';
-                return `<div class="card" style="border: 2px solid #667eea;">
-                    <div class="card-header"><div class="card-name">${inv.firstName} ${inv.lastName}</div><div class="priority-badge" style="background:#667eea;">MATCH</div></div>
-                    <div class="card-body"><p style="font-size:13px; background:#f0f2ff; padding:10px; border-radius:6px; color:#333;">${esc(m.reason)}</p></div>
-                    <div class="card-footer"><button class="btn-small btn-details" onclick="openModal(${inv.id})">Details</button></div>
-                </div>`;
-            }).join('');
-        } catch(e) {
-            resultsDiv.innerHTML = '<p style="color:white;">Error parsing AI response.</p>';
-        }
-    }
-
-    async function generateEnhancedEmail(id) {
-        const inv = investors.find(i => i.id === id);
-        const pitch = document.getElementById('emailPitch').value;
-        const contentBox = document.getElementById('emailContent');
-        const resultBox = document.getElementById('emailResult');
-        
-        if (!pitch) return alert("Please enter your pitch.");
-        
-        resultBox.style.display = 'block';
-        contentBox.innerHTML = "Generating...";
-        
-        const prompt = `Write a cold email to ${inv.firstName} ${inv.lastName} (${inv.company}). 
-        They focus on: ${inv.focus}. Their CES 2027 session: ${sessionText(inv)}. Do not claim any other facts about them.
-        My pitch: ${pitch}. 
-        Keep it under 100 words. Mention CES immediately.`;
-
-        const result = await callGemini(prompt);
-        
-        if (result.error) {
-            contentBox.innerHTML = `<span style="color:red; font-weight:bold;">${result.error}</span>`;
-        } else {
-            contentBox.textContent = result.text;
-        }
-    }
-
-    // --- 5. INITIALIZATION ---
-    async function init() {
-        try {
-            const res = await fetch('data/ces-2027.json', { cache: 'no-cache' });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
-            investors = data.investors;
-            events = data.events;
-        } catch (e) {
-            document.getElementById('badgeCount').textContent = '0';
-            document.getElementById('investorGrid').textContent = 'Could not load the investor data. Reload the page to try again.';
-            return;
-        }
-        document.getElementById('totalCount').textContent = investors.length;
-        document.getElementById('badgeCount').textContent = investors.length;
-        resetFilters();
-    }
-
-    init();
-
-    </script>
+(async () => {
+  try {
+    const res = await fetch(API + '/data/ces-2027.json', {cache: 'no-cache'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    investors = data.investors; events = data.events;
+    $('badgeCount').textContent = $('totalCount').textContent = investors.length;
+    $('updated').textContent = new Date(data.updated + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+    $('type').insertAdjacentHTML('beforeend', [...new Set(investors.map(i => i.type))].sort().map(t => `<option value="${esc(t)}">${esc(t === 'Ecosystem' ? 'Ecosystem (not investors)' : t)}</option>`).join(''));
+    drawBoard(); drawRooms(); drawEvents(); resetFilters();
+  } catch (e) { $('investorGrid').innerHTML = '<p class="empty">Could not load the investor list. Reload the page to try again.</p>'; }
+})();
+}
+</script>
 </body>
 </html>
