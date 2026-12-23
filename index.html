@@ -42,16 +42,39 @@ img{display:block;max-width:100%}
 .nav nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:4px}
 .nav nav a:hover{background:var(--tint)}
 
-.hero{background:radial-gradient(120% 90% at 80% 10%,#1a5528 0%,#0f3f1d 45%,#071f0e 100%);color:#fff;padding-block:clamp(32px,5vw,68px)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px 64px;align-items:center}
-.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.05}
-.hero p{color:rgba(255,255,255,.85);font-size:17px;max-width:48ch;margin-top:18px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero .btn{border-color:rgba(255,255,255,.6);color:#fff;min-height:48px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#06190c 0%,#0b3318 62%,#1a5528 100%);color:#fff;padding-block:clamp(26px,4vw,48px) 0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .65fr;gap:28px 56px;align-items:end}
+.lockup{display:flex;align-items:center;gap:18px;font-weight:600;font-size:16px;line-height:1.35}
+.lockup svg{height:clamp(38px,5vw,60px);width:auto;flex:none}
+.lockup span{white-space:nowrap;border-left:1px solid rgba(255,255,255,.4);padding-left:18px}
+.hero h1{font-size:clamp(42px,7vw,92px);line-height:.98;letter-spacing:-.025em;margin-top:clamp(20px,3vw,34px)}
+.hero p{color:rgba(255,255,255,.88);font-size:17px;max-width:50ch;margin-top:18px}
+.hero .indie{font-size:14px;margin-top:14px;color:rgba(255,255,255,.75)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .btn{border-color:rgba(255,255,255,.6);color:#fff;min-height:48px;background:rgba(6,25,12,.5)}
 .hero .btn.solid{background:var(--lime);border-color:var(--lime);color:var(--deep)}
-.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.wall button{position:relative;padding:0;border:0;background:var(--green);border-radius:6px;overflow:hidden;aspect-ratio:1}
-.wall img{width:100%;height:100%;object-fit:cover}
+.count{font-size:17px;line-height:1.3}
+.count>b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(88px,12vw,168px);line-height:.82;letter-spacing:-.04em;color:var(--lime);font-variant-numeric:lining-nums}
+.next{display:block;width:100%;margin-top:22px;padding:14px 16px;text-align:left;background:rgba(6,25,12,.72);border:1px solid rgba(201,242,168,.45);border-radius:6px;color:#fff}
+.next .when{display:block;color:var(--lime)}
+.next b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.2;margin:4px 0}
+.sky{display:block;position:relative;width:100%;height:clamp(110px,17vw,230px);margin-top:clamp(6px,1.5vw,20px);color:rgba(201,242,168,.6)}
+.sky .thin{stroke-width:.8}
+.sky .lit{fill:#ffe39a;animation:glow 5s ease-in-out infinite alternate}
+.sky .l1{animation-delay:-2s;animation-duration:7s}.sky .l2{animation-delay:-4s;animation-duration:9s}
+@keyframes glow{from{opacity:.25}to{opacity:1}}
+.parade{position:relative;background:#06190c;padding-block:14px;border-top:2px solid var(--lime)}
+.lane{display:flex;width:max-content;animation:drift 110s linear infinite}
+.lane+.lane{margin-top:12px;animation-direction:reverse;animation-duration:125s}
+.lane>button{position:relative;flex:none;width:clamp(112px,12vw,156px);margin-right:12px;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--deep);color:#fff;text-align:left}
+.lane .ph{width:100%;aspect-ratio:1;object-fit:cover}
+.lane .cap{display:block;padding:7px 9px 9px;font-size:13px;line-height:1.3}
+.lane .cap b,.lane .cap i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .cap i{color:rgba(255,255,255,.75)}
+@keyframes drift{to{transform:translateX(-50%)}}
+.parade.still .lane,.still-all .lit{animation-play-state:paused}
+.parade:focus-within .lane{animation-play-state:paused}
+#pause{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:-58px;min-height:44px;padding:0 14px;font-size:14px;background:#06190c;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:4px}
 
 .face{flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--green);color:#fff;font-weight:600;width:64px;height:64px;font-size:20px}
 .face img{width:100%;height:100%;object-fit:cover}
@@ -158,13 +181,17 @@ footer p{max-width:60ch}
 
 @media(hover:hover){
  .slot:hover b,.card h3 button:hover,.ev-card h3 button:hover{text-decoration:underline;text-underline-offset:3px}
- .wall button:hover img{transform:scale(1.05)}
+ .lane:hover{animation-play-state:paused}
+ .lane>button:hover{outline:3px solid var(--lime)}
+ .next:hover{background:#06190c}
  .tabs button:not([aria-pressed=true]):hover{background:var(--tint)}
 }
 @media(max-width:1000px){.evs{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:860px){
  .hero .wrap,.match .cols{grid-template-columns:1fr}
- .wall{grid-template-columns:repeat(6,1fr);gap:8px}
+ .hero .wrap{gap:22px}
+ .count{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:end}
+ .next{grid-column:1/-1;margin-top:16px}
  .filters{grid-template-columns:1fr 1fr}
  .parts{grid-template-columns:1fr;gap:26px}
  .card{grid-template-columns:64px 1fr;gap:10px 16px}
@@ -195,9 +222,11 @@ footer p{max-width:60ch}
  .db{padding-bottom:max(24px,env(safe-area-inset-bottom))}
 }
 @media(max-width:359px){.nav nav a{padding-inline:5px;font-size:13px}}
-@media(max-width:340px){.filters{grid-template-columns:1fr}.ev-card{grid-template-columns:84px 1fr}.nav img{height:28px}.nav nav a{padding-inline:3px;font-size:12.5px}.nav .wrap{gap:4px;padding-inline:12px}}
+@media(max-width:400px){.lockup{gap:12px;font-size:14px}.lockup span{padding-left:12px}.lockup svg{height:32px}}
+@media(max-width:560px){.count>b{font-size:76px}.next{padding:12px 14px}.hero p{font-size:16px}.sky{height:92px}#pause{top:-52px}}
+@media(max-width:340px){.lockup svg{height:28px}.filters{grid-template-columns:1fr}.ev-card{grid-template-columns:84px 1fr}.nav img{height:28px}.nav nav a{padding-inline:3px;font-size:12.5px}.nav .wrap{gap:4px;padding-inline:12px}}
 footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lane,.sky .lit{animation:none}.parade{overflow-x:auto}#pause{display:none}}
 </style>
 </head>
 <body>
@@ -207,14 +236,20 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 </div></header>
 
 <main>
-<div class="hero"><div class="wrap">
-  <div>
-    <h1>Which investors are at CES 2027, and what room they're in</h1>
-    <p><span id="badgeCount">All</span> people named on the CES program or by an event host, plus <span id="eventCount">the</span> investor events you can sign up for. CES runs Wednesday, January&nbsp;6 to Saturday, January&nbsp;9, 2027, with some events on Tuesday the 5th.</p>
-    <div class="cta"><a class="btn solid" href="#events">See investor events</a><a class="btn" href="#investors">Find an investor</a></div>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="lockup"><svg viewBox="0 0 133 32" fill="none" role="img" aria-label="CES"><path fill="currentColor" fill-rule="evenodd" d="M22.70,31.93C19.60,31.78 16.62,30.75 14.12,28.95C13.89,28.78 13.69,28.65 13.68,28.65C13.66,28.65 10.87,29.31 7.47,30.13C0.68,31.76 0.98,31.70 0.63,31.54C0.41,31.45 0.16,31.18 0.08,30.97C0.02,30.81 0.02,30.61 0.02,21.24L0.02,11.68L0.09,11.53C0.19,11.31 0.37,11.12 0.56,11.03C0.67,10.97 2.13,10.61 4.88,9.95C7.17,9.41 9.05,8.95 9.07,8.95C9.08,8.94 9.18,8.76 9.29,8.55C10.05,7.05 11.28,5.45 12.57,4.26C13.68,3.23 14.83,2.43 16.16,1.75C19.05,0.27 22.24,-0.28 25.53,0.13C30.05,0.70 34.24,3.33 36.78,7.20C38.19,9.34 39.01,11.66 39.32,14.34C39.40,15.03 39.40,16.89 39.32,17.60C38.94,20.95 37.68,23.87 35.54,26.37C32.37,30.09 27.60,32.15 22.70,31.93ZM60.20,31.89C56.46,31.70 53.45,30.67 51.04,28.75C50.61,28.41 49.68,27.49 49.32,27.04C47.33,24.60 46.25,21.49 46.02,17.49C45.97,16.67 46.00,14.89 46.07,14.16C46.40,10.81 47.40,8.05 49.10,5.80C49.65,5.08 50.53,4.16 51.22,3.60C53.55,1.70 56.46,0.63 59.99,0.39C60.60,0.35 62.02,0.35 62.60,0.39C66.47,0.67 69.59,2.00 71.88,4.34C73.24,5.75 74.22,7.39 74.89,9.40C75.06,9.91 75.24,10.58 75.22,10.60C75.20,10.61 68.59,11.86 68.54,11.86C68.53,11.86 68.48,11.72 68.45,11.55C68.26,10.57 67.87,9.54 67.40,8.74C66.35,6.98 64.78,5.96 62.60,5.63C61.84,5.52 60.31,5.54 59.30,5.68C57.42,5.95 56.00,6.65 55.06,7.77C54.05,8.98 53.37,10.73 53.06,12.93C52.89,14.08 52.86,14.57 52.86,16.29C52.86,18.18 52.91,19.02 53.11,20.19C53.59,23.08 55.04,25.11 57.30,26.04C58.26,26.44 59.27,26.63 60.66,26.70C62.86,26.80 64.51,26.36 65.91,25.31C67.10,24.41 68.04,22.96 68.52,21.28C68.59,21.04 68.66,20.85 68.68,20.85C68.71,20.85 75.42,22.61 75.44,22.62C75.48,22.65 74.91,23.90 74.59,24.50C72.98,27.45 70.58,29.60 67.56,30.80C66.14,31.36 64.66,31.70 62.98,31.85C62.29,31.91 60.91,31.93 60.20,31.89ZM115.14,31.90C111.22,31.74 108.10,30.63 105.91,28.64C104.26,27.13 103.24,25.13 102.88,22.70C102.82,22.28 102.74,21.31 102.77,21.29C102.78,21.28 104.23,21.11 105.98,20.91C107.74,20.72 109.24,20.55 109.33,20.54L109.48,20.53L109.50,20.98C109.60,23.19 110.47,24.85 112.07,25.84C113.26,26.59 114.84,26.92 116.74,26.83C118.77,26.73 120.19,26.24 121.08,25.34C121.51,24.91 121.78,24.45 121.94,23.89C122.06,23.46 122.10,23.15 122.08,22.55C122.07,22.10 122.05,21.96 121.99,21.78C121.69,20.82 120.99,20.23 119.64,19.77C118.90,19.52 118.22,19.36 116.05,18.92C113.26,18.36 112.02,18.04 110.52,17.53C109.63,17.22 109.13,17.01 108.38,16.64C106.66,15.79 105.43,14.73 104.65,13.43C103.46,11.46 103.24,8.57 104.13,6.29C104.52,5.28 105.11,4.40 105.95,3.59C106.89,2.68 107.96,2.00 109.36,1.45C111.23,0.71 113.22,0.36 115.53,0.36C118.34,0.36 120.60,0.81 122.53,1.75C124.34,2.65 125.68,3.94 126.61,5.68C127.12,6.65 127.53,7.89 127.74,9.17C127.86,9.94 127.88,10.13 127.83,10.13C127.81,10.13 126.31,10.37 124.51,10.65C122.70,10.93 121.22,11.16 121.20,11.15C121.19,11.14 121.18,11.07 121.18,10.98C121.18,10.90 121.16,10.63 121.13,10.39C120.84,7.93 119.77,6.40 117.86,5.73C117.10,5.47 116.36,5.38 115.18,5.40C113.60,5.43 112.57,5.70 111.67,6.30C110.98,6.76 110.52,7.43 110.34,8.23C110.26,8.57 110.26,9.37 110.34,9.65C110.64,10.72 111.53,11.43 113.37,12.03C114.34,12.36 115.27,12.57 117.28,12.94C119.54,13.36 121.11,13.75 122.49,14.24C126.30,15.59 128.25,17.71 128.73,20.98C128.85,21.86 128.86,23.08 128.73,23.97C128.42,26.16 127.46,27.90 125.84,29.21C124.09,30.62 121.49,31.52 118.32,31.81C117.34,31.90 115.98,31.94 115.14,31.90ZM78.76,16.14L78.76,0.88L89.48,0.88L100.20,0.88L100.20,3.52L100.20,6.17L92.78,6.17L85.35,6.17L85.35,9.76L85.35,13.35L91.98,13.35L98.61,13.35L98.61,15.98L98.61,18.61L91.98,18.61L85.35,18.61L85.35,22.36L85.35,26.11L92.78,26.11L100.20,26.11L100.20,28.76L100.20,31.41L89.48,31.41L78.76,31.41L78.76,16.14ZM20.13,27.09C24.87,25.95 26.55,25.54 26.65,25.48C26.84,25.37 27.04,25.13 27.11,24.93C27.17,24.77 27.17,24.34 27.17,15.26C27.17,6.16 27.17,5.76 27.11,5.60C27.03,5.37 26.81,5.13 26.58,5.01C26.23,4.84 26.79,4.72 17.64,6.91C13.07,8.01 9.28,8.92 9.21,8.93C9.09,8.97 9.08,8.99 8.93,9.31C7.57,12.19 7.13,15.74 7.75,18.95C8.46,22.64 10.47,26.01 13.36,28.35C13.54,28.50 13.70,28.61 13.71,28.61C13.72,28.61 16.61,27.93 20.13,27.09ZM130.66,4.55C129.83,4.45 129.14,3.84 128.92,3.00C128.80,2.54 128.88,1.85 129.11,1.42C129.25,1.15 129.67,0.73 129.94,0.59C130.54,0.27 131.31,0.28 131.94,0.61C132.92,1.12 133.29,2.44 132.75,3.48C132.60,3.78 132.22,4.16 131.94,4.31C131.58,4.50 131.08,4.59 130.66,4.55ZM131.52,4.06C131.93,3.90 132.30,3.52 132.45,3.07C132.49,2.96 132.52,2.75 132.54,2.58C132.60,1.54 131.91,0.74 130.94,0.75C130.49,0.75 130.17,0.86 129.87,1.14C129.50,1.47 129.32,1.91 129.32,2.45C129.32,2.96 129.45,3.32 129.77,3.66C129.95,3.86 130.28,4.06 130.52,4.12C130.74,4.18 131.30,4.14 131.52,4.06ZM130.04,2.47L130.04,1.30L130.70,1.31C131.32,1.31 131.37,1.32 131.52,1.39C131.73,1.50 131.84,1.67 131.86,1.92C131.87,2.16 131.80,2.37 131.67,2.48L131.57,2.56L131.67,2.66C131.78,2.77 131.83,2.94 131.83,3.18C131.83,3.30 131.85,3.40 131.90,3.47C131.93,3.53 131.96,3.59 131.96,3.61C131.96,3.62 131.84,3.64 131.67,3.64C131.38,3.64 131.37,3.64 131.34,3.55C131.32,3.50 131.29,3.35 131.28,3.22C131.26,3.08 131.24,2.95 131.23,2.92C131.20,2.83 131.06,2.79 130.82,2.79L130.60,2.79L130.60,3.22L130.60,3.64L130.32,3.64L130.04,3.64L130.04,2.47ZM131.23,2.23C131.33,2.13 131.34,1.96 131.25,1.85C131.19,1.78 131.16,1.77 130.89,1.76L130.60,1.75L130.60,2.03L130.60,2.31L130.87,2.31C131.13,2.31 131.16,2.30 131.23,2.23Z" /></svg><span>January 6 to 9, 2027<br>Las Vegas</span></div>
+      <h1>Meet the investors at CES</h1>
+      <p><span id="badgeCount">All</span> people with the room and time to find them, plus <span id="eventCount">the</span> investor events you can sign up for. CES runs Wednesday to Saturday, with some events on Tuesday the 5th.</p>
+      <div class="cta"><a class="btn solid" href="#events">See investor events</a><a class="btn" href="#investors">Find an investor</a></div>
+      <p class="indie">An independent guide by Yushan Ventures, not run by CES.</p>
+    </div>
+    <div class="count" id="count"></div>
   </div>
-  <div class="wall" id="wall"></div>
-</div></div>
+  <svg class="sky" viewBox="0 0 1460 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 300V204h54V300"/><path d="M84 300V160h40V300"/><path d="M250 300V150h70V300"/><path d="M326 300V190h46V300"/><path d="M470 300V110h60V300"/><path d="M536 300V150h44V300"/><path d="M590 300V180h52V300"/><path d="M850 300V130h58V300"/><path d="M916 300V95h70V300"/><path d="M992 300V160h44V300"/><path d="M1180 300V140h64V300"/><path d="M1250 300V180h50V300"/><path d="M1310 300V115h72V300"/><path d="M1390 300V170h50V300"/><path d="M132 300l58-118 58 118z M190 182V300"/><path d="M412 300l10-190h12l10 190 M402 110h52l-8-22h-36z M428 88v-62"/><path d="M660 300a88 88 0 1 1 150 0z"/><path class="thin" d="M649 274H821"/><path class="thin" d="M647 248H823"/><path class="thin" d="M653 222H817"/><path class="thin" d="M667 196H803"/><path class="thin" d="M695 170H775"/><circle cx="1108" cy="208" r="74"/><path class="thin" d="M1108 208L1182 208M1108 208L1176 236M1108 208L1160 260M1108 208L1136 276M1108 208L1108 282M1108 208L1080 276M1108 208L1056 260M1108 208L1040 236M1108 208L1034 208M1108 208L1040 180M1108 208L1056 156M1108 208L1080 140M1108 208L1108 134M1108 208L1136 140M1108 208L1160 156M1108 208L1176 180"/><path d="M1108 208l-34 92M1108 208l34 92"/></g><path class="lit l0" d="M29 218h3v4h-3zM55 234h3v4h-3zM42 266h3v4h-3zM93 174h3v4h-3zM93 238h3v4h-3zM106 254h3v4h-3zM285 164h3v4h-3zM285 180h3v4h-3zM298 212h3v4h-3zM298 228h3v4h-3zM311 276h3v4h-3zM348 236h3v4h-3zM361 252h3v4h-3zM335 284h3v4h-3zM505 140h3v4h-3zM518 156h3v4h-3zM479 188h3v4h-3zM518 188h3v4h-3zM479 252h3v4h-3zM479 268h3v4h-3zM518 268h3v4h-3zM505 284h3v4h-3zM558 164h3v4h-3zM545 196h3v4h-3zM558 228h3v4h-3zM558 244h3v4h-3zM558 276h3v4h-3zM599 226h3v4h-3zM599 258h3v4h-3zM859 160h3v4h-3zM898 160h3v4h-3zM859 208h3v4h-3zM872 240h3v4h-3zM859 288h3v4h-3zM938 109h3v4h-3zM977 125h3v4h-3zM925 173h3v4h-3zM964 173h3v4h-3zM951 189h3v4h-3zM925 237h3v4h-3zM951 253h3v4h-3zM977 269h3v4h-3zM1027 254h3v4h-3zM1001 286h3v4h-3zM1228 170h3v4h-3zM1189 218h3v4h-3zM1189 234h3v4h-3zM1228 250h3v4h-3zM1202 282h3v4h-3zM1272 210h3v4h-3zM1272 242h3v4h-3zM1332 129h3v4h-3zM1358 145h3v4h-3zM1345 161h3v4h-3zM1319 177h3v4h-3zM1319 193h3v4h-3zM1358 193h3v4h-3zM1319 225h3v4h-3zM1358 257h3v4h-3zM1332 273h3v4h-3zM1319 289h3v4h-3zM1412 184h3v4h-3zM1399 216h3v4h-3zM1412 248h3v4h-3zM1399 280h3v4h-3zM1176 236h3v4h-3zM1108 282h3v4h-3zM1040 236h3v4h-3zM1056 156h3v4h-3zM1136 140h3v4h-3z"/><path class="lit l1" d="M42 218h3v4h-3zM29 250h3v4h-3zM55 266h3v4h-3zM93 206h3v4h-3zM106 238h3v4h-3zM106 270h3v4h-3zM298 164h3v4h-3zM259 196h3v4h-3zM259 228h3v4h-3zM259 244h3v4h-3zM348 220h3v4h-3zM335 252h3v4h-3zM348 268h3v4h-3zM361 284h3v4h-3zM518 140h3v4h-3zM479 172h3v4h-3zM492 188h3v4h-3zM505 220h3v4h-3zM492 252h3v4h-3zM492 268h3v4h-3zM479 284h3v4h-3zM518 284h3v4h-3zM558 180h3v4h-3zM558 196h3v4h-3zM571 228h3v4h-3zM545 260h3v4h-3zM599 194h3v4h-3zM612 226h3v4h-3zM872 144h3v4h-3zM872 160h3v4h-3zM885 192h3v4h-3zM872 208h3v4h-3zM898 256h3v4h-3zM872 288h3v4h-3zM951 109h3v4h-3zM938 141h3v4h-3zM938 173h3v4h-3zM925 189h3v4h-3zM977 189h3v4h-3zM938 237h3v4h-3zM938 269h3v4h-3zM1001 238h3v4h-3zM1014 270h3v4h-3zM1202 154h3v4h-3zM1202 186h3v4h-3zM1202 218h3v4h-3zM1228 234h3v4h-3zM1228 266h3v4h-3zM1228 282h3v4h-3zM1285 210h3v4h-3zM1272 258h3v4h-3zM1371 129h3v4h-3zM1319 161h3v4h-3zM1358 161h3v4h-3zM1332 177h3v4h-3zM1332 193h3v4h-3zM1371 193h3v4h-3zM1319 241h3v4h-3zM1371 257h3v4h-3zM1345 273h3v4h-3zM1332 289h3v4h-3zM1425 184h3v4h-3zM1412 232h3v4h-3zM1425 248h3v4h-3zM1425 280h3v4h-3zM1160 260h3v4h-3zM1080 276h3v4h-3zM1034 208h3v4h-3zM1080 140h3v4h-3zM1160 156h3v4h-3z"/><path class="lit l2" d="M29 234h3v4h-3zM55 250h3v4h-3zM55 282h3v4h-3zM93 222h3v4h-3zM93 254h3v4h-3zM259 164h3v4h-3zM311 164h3v4h-3zM298 196h3v4h-3zM272 228h3v4h-3zM259 260h3v4h-3zM361 220h3v4h-3zM348 252h3v4h-3zM361 268h3v4h-3zM492 140h3v4h-3zM505 156h3v4h-3zM492 172h3v4h-3zM505 188h3v4h-3zM518 236h3v4h-3zM518 252h3v4h-3zM505 268h3v4h-3zM492 284h3v4h-3zM545 164h3v4h-3zM571 180h3v4h-3zM571 196h3v4h-3zM545 244h3v4h-3zM558 260h3v4h-3zM625 210h3v4h-3zM625 242h3v4h-3zM898 144h3v4h-3zM885 160h3v4h-3zM898 192h3v4h-3zM885 208h3v4h-3zM872 272h3v4h-3zM925 109h3v4h-3zM925 125h3v4h-3zM951 141h3v4h-3zM951 173h3v4h-3zM938 189h3v4h-3zM964 221h3v4h-3zM964 237h3v4h-3zM964 269h3v4h-3zM1014 254h3v4h-3zM1027 270h3v4h-3zM1189 170h3v4h-3zM1202 202h3v4h-3zM1215 218h3v4h-3zM1189 250h3v4h-3zM1189 282h3v4h-3zM1259 194h3v4h-3zM1259 242h3v4h-3zM1285 274h3v4h-3zM1345 145h3v4h-3zM1332 161h3v4h-3zM1371 161h3v4h-3zM1358 177h3v4h-3zM1345 193h3v4h-3zM1345 209h3v4h-3zM1371 241h3v4h-3zM1319 273h3v4h-3zM1371 273h3v4h-3zM1399 184h3v4h-3zM1412 200h3v4h-3zM1399 248h3v4h-3zM1399 264h3v4h-3zM1182 208h3v4h-3zM1136 276h3v4h-3zM1056 260h3v4h-3zM1040 180h3v4h-3zM1108 134h3v4h-3zM1176 180h3v4h-3z"/></svg>
+  <div class="parade" id="parade"><button id="pause" aria-pressed="false">Pause</button><div id="lanes"></div></div>
+</div>
 
 <section class="white" id="events"><div class="wrap">
   <h2>Investor events you can sign up for</h2>
@@ -295,10 +330,22 @@ const listed = e => e.attendees.map(byId).filter(Boolean);
 const faces = p => `<span class="faces">${p.slice(0, 4).map(face).join('')}</span>`;
 const dayTabs = (all, on, n) => (all ? [''] : []).concat(Object.keys(DAYS).filter(d => n(d))).map(d => `<button data-pick="${d}" aria-pressed="${d === on}">${d ? DAYS[d].slice(0, 3) + ' ' + d.slice(4) : 'All'}<small>${n(d)}</small></button>`).join('');
 
-function drawWall() {
-  const best = events.filter(e => e.evidence === 'program').sort((a, b) => b.attendees.length - a.attendees.length).flatMap(listed);
-  $('wall').innerHTML = [...new Set(best)].filter(i => i.photo && i.type !== 'Ecosystem').slice(0, 12)
-    .map(i => `<button data-person="${Number(i.id)}" aria-label="${esc(`${name(i)}, ${i.company}`)}" title="${esc(`${name(i)}, ${i.company}`)}"><img src="${esc(i.photo)}" alt="" width="160" height="160" decoding="async"></button>`).join('');
+const vegas = (o, t = new Date()) => new Intl.DateTimeFormat('en-US', {timeZone: 'America/Los_Angeles', ...o}).format(t);
+
+function drawHero() {
+  const now = new Date(), day = Number(vegas({day: 'numeric'}, now)), [m, y] = [vegas({month: 'numeric'}, now), vegas({year: 'numeric'}, now)].map(Number);
+  const left = Math.round((Date.UTC(2027, 0, 6) - Date.UTC(y, m - 1, day)) / 864e5);
+  const head = left > 0 ? `<b>${left}</b><span>${left === 1 ? 'day' : 'days'} until CES opens</span>` : left > -4 ? `<b>${1 - left}</b><span>Day ${1 - left} of 4, CES is on</span>` : '<span>CES 2027 has ended.</span>';
+  // Las Vegas is UTC-8 in January
+  const next = events.map((e, k) => ({e, k, t: span(e.time)})).filter(x => x.t && x.e.attendees.length)
+    .map(x => ({...x, at: Date.UTC(2027, 0, Number(x.e.date.slice(4)), 8) + x.t[0] * 36e5})).filter(x => x.at > now).sort((a, b) => a.at - b.at)[0];
+  $('count').innerHTML = head + (next ? `<button class="next" data-event="${next.k}"><span class="when">${left > 1 ? 'First up' : 'Next up'}: ${DAYS[next.e.date].slice(0, 3)}, ${esc(next.e.date)}, ${esc(next.e.time.split(' - ')[0])}</span><b>${esc(listed(next.e).map(name).join(', '))}</b><span class="small" style="color:inherit">${esc(next.e.title)}</span></button>` : '');
+}
+
+function drawParade() {
+  const p = investors.filter(i => i.photo && i.type !== 'Ecosystem'), half = Math.ceil(p.length / 2);
+  const tile = (i, copy) => `<button data-person="${Number(i.id)}" ${copy ? 'tabindex="-1" aria-hidden="true"' : ''}><img class="ph" src="${esc(i.photo)}" alt="" width="156" height="156" decoding="async"><span class="cap"><b>${esc(name(i))}</b><i>${esc(i.company)}</i></span></button>`;
+  $('lanes').innerHTML = [p.slice(0, half), p.slice(half)].map(r => `<div class="lane">${r.map(i => tile(i)).join('')}${r.map(i => tile(i, true)).join('')}</div>`).join('');
 }
 
 const isMail = e => /^mailto:/.test(e.signup);
@@ -437,6 +484,7 @@ document.addEventListener('click', e => {
     if (box === 'eventTabs') { eventDay = d; $('eventsGrid').classList.toggle('all', !!d); drawEvents(); } else { planDay = d; drawPlanner(); }
     $(box).querySelector(`[data-pick="${d}"]`).focus({preventScroll: true});
   }
+  else if (t.id === 'pause') { const s = $('parade').classList.toggle('still'); document.body.classList.toggle('still-all', s); t.textContent = s ? 'Play' : 'Pause'; t.setAttribute('aria-pressed', s); }
   else if (t.id === 'morePeople') { $('investorGrid').classList.add('all'); t.hidden = true; }
   else if (t.id === 'moreEvents') { $('eventsGrid').classList.add('all'); t.hidden = true; }
   else if (t.id === 'emailBtn') writeEmail();
@@ -464,7 +512,7 @@ for (const id of ['search', 'day', 'type', 'evidence']) $(id).addEventListener('
     const today = new Date().toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'});
     if (DAYS[today] && events.some(e => e.date === today)) planDay = today;
     $('deadline').hidden = new Date() >= new Date('2026-12-24T00:00:00-08:00');
-    drawWall(); drawEvents(); drawPlanner(); resetFilters();
+    drawHero(); drawParade(); setInterval(drawHero, 60000); drawEvents(); drawPlanner(); resetFilters();
   } catch (e) { $('investorGrid').innerHTML = '<p class="empty">Could not load the investor list. Reload the page to try again.</p>'; }
 })();
 }
