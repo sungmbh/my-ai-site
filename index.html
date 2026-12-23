@@ -154,6 +154,26 @@ textarea{min-height:112px;resize:vertical;line-height:1.5}
 .tag.listing{background:none;border:1px dashed #8a6414;color:#6d4e0c}
 .empty{padding:36px 0;color:var(--muted)}
 
+#about{padding-top:0}
+.tile{display:grid;grid-template-columns:1.1fr .9fr;gap:36px 60px;align-items:center;padding:clamp(24px,4.5vw,60px);background:var(--lime);color:var(--deep);border-radius:12px}
+.tile .say{font-size:17px;max-width:54ch;margin-top:14px}
+.tile ol{list-style:none;padding:0;margin-top:26px;display:grid;gap:18px}
+.tile li{display:grid;grid-template-columns:44px 1fr;gap:0 16px}
+.tile li>span{font-family:var(--serif);font-size:44px;line-height:.9;font-variant-numeric:lining-nums}
+.tile li h3{margin-bottom:2px}
+.proof{display:grid;justify-items:stretch}
+.proof .src{background:#fff;border-radius:8px;padding:20px 22px}
+.proof q{display:block;font-family:var(--serif);font-size:21px;line-height:1.4;margin-top:6px;quotes:'\201C' '\201D'}
+.proof mark{white-space:nowrap;background:var(--lime);color:inherit;padding:1px 4px;border-radius:3px}
+.proof .link{justify-self:center;width:3px;height:34px;background:var(--deep)}
+.proof .out{display:grid;grid-template-columns:76px 1fr;gap:4px 16px;align-items:center;width:100%;padding:20px 22px;border:0;border-radius:8px;background:var(--deep);color:#fff;text-align:left}
+.proof .out .face{width:76px;height:76px}
+.proof .out b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2}
+.proof .out .meet{grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);line-height:1.45}
+.proof .out .meet i{display:block;font-style:normal;font-weight:600;color:var(--lime)}
+.proof .out:hover b{text-decoration:underline;text-underline-offset:3px}
+.tile .fine{grid-column:1/-1;border-top:1px solid rgba(11,51,24,.35);padding-top:18px;font-size:15px}
+
 .match{background:var(--deep);color:#fff}
 .match .cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px 56px}
 .match .lead{color:rgba(255,255,255,.82)}
@@ -204,7 +224,7 @@ footer p{max-width:60ch}
 }
 @media(max-width:1000px){.evs{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:860px){
- .hero .wrap,.match .cols{grid-template-columns:1fr}
+ .hero .wrap,.match .cols,.tile{grid-template-columns:1fr}
  .hero .wrap{gap:22px}
  .count{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:end}
  .next{grid-column:1/-1;margin-top:16px}
@@ -262,7 +282,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
       </form>
       <div class="chips" id="chips" role="group" aria-label="Browse investors by type"></div>
       <p><span id="badgeCount">All</span> investors with the room and time to find them, plus <a href="#events"><span id="eventCount">the</span> investor events</a> you can sign up for. CES runs Wednesday to Saturday, with side events from Monday the 4th.</p>
-      <p class="indie">An independent guide by Yushan Ventures, not run by CES.</p>
+      <p class="indie">An independent guide by Yushan Ventures, not run by CES. <a href="#about">See how it works</a></p>
     </div>
     <div class="count" id="count"></div>
   </div>
@@ -283,6 +303,20 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
   <div class="list" id="investorGrid"></div>
   <button class="btn more" id="morePeople">Show all</button>
 </div></section>
+
+<section class="white" id="about" style="border-top:0"><div class="wrap"><div class="tile">
+  <div>
+    <h2>Every name here has a source</h2>
+    <p class="say">We couldn't find a public list of the investors going to CES. So we built one, to help founders find the right person and walk into the right room.</p>
+    <ol>
+      <li><span>1</span><div><h3>We search</h3><p>We go through the speaker profiles CES publishes, <b id="dirSize">over 1,000</b> so far, and the pages of investor events around the show. AI tools help us look.</p></div></li>
+      <li><span>2</span><div><h3>We check</h3><p>A name goes in only when a CES or event page confirms it for 2027. Every profile links to that page.</p></div></li>
+      <li><span>3</span><div><h3>You meet</h3><p>Search by name, firm or focus. Or describe your startup, get up to five matches and draft your first email.</p></div></li>
+    </ol>
+  </div>
+  <div class="proof" id="proof"></div>
+  <p class="fine">Investors who haven't said publicly that they're going won't be here, and schedules can change. Made by <a href="https://yushanventures.com/">Yushan Ventures</a>, which helps hardware and physical AI teams build their supply chain in Taiwan.</p>
+</div></div></section>
 
 <section id="events"><div class="wrap">
   <h2>Investor events you can sign up for</h2>
@@ -373,6 +407,14 @@ const matches = q => investors.filter(i => [name(i), i.company, i.title, i.focus
 function drawChips() {
   const n = t => investors.filter(i => t ? i.type === t : i.type !== 'Ecosystem').length;
   $('chips').innerHTML = CHIPS.filter(([t]) => n(t)).map(([t, l]) => `<button data-type="${esc(t)}">${l}<b>${n(t)}</b></button>`).join('');
+}
+
+// One real entry, from the words in the CES bio to the room
+function drawProof() {
+  const i = byId(55), s = i?.sessions[0];
+  if (!s) { $('proof').hidden = true; return; }
+  $('proof').innerHTML = `<div class="src"><div class="small">From a CES speaker bio</div><q>he leads next-generation product development and <mark>Dexcom Ventures</mark></q></div><div class="link"></div>
+    <button class="out" data-person="55">${face(i)}<span><b>${esc(name(i))}</b>${esc(i.company)}<br>${esc(i.type)}</span><span class="meet"><i>${esc(DAYS[s.date])}, ${esc(s.date)}, ${esc(s.time)}</i>${esc(s.location)}<br>${esc(s.title)}</span></button>`;
 }
 
 function drawHits() {
@@ -553,12 +595,13 @@ for (const id of ['search', 'day', 'type', 'evidence']) $(id).addEventListener('
     const data = await res.json();
     investors = data.investors; events = data.events;
     $('badgeCount').textContent = investors.filter(i => i.type !== 'Ecosystem').length; $('totalCount').textContent = investors.length;
+    if (data.directorySize) $('dirSize').textContent = data.directorySize.toLocaleString('en-US');
     $('updated').textContent = new Date(data.updated + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
     $('type').insertAdjacentHTML('beforeend', [...new Set(investors.map(i => i.type))].sort().map(t => `<option value="${esc(t)}">${esc(t === 'Ecosystem' ? 'Ecosystem (not investors)' : t)}</option>`).join(''));
     const today = new Date().toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'});
     if (DAYS[today] && events.some(e => e.date === today)) planDay = today;
     $('deadline').hidden = new Date() >= new Date('2026-12-24T00:00:00-08:00');
-    drawHero(); drawChips(); drawParade(); setInterval(drawHero, 60000); drawEvents(); drawPlanner(); resetFilters();
+    drawHero(); drawChips(); drawProof(); drawParade(); setInterval(drawHero, 60000); drawEvents(); drawPlanner(); resetFilters();
   } catch (e) { $('investorGrid').innerHTML = '<p class="empty">Could not load the investor list. Reload the page to try again.</p>'; }
 })();
 }
