@@ -156,6 +156,47 @@ textarea{min-height:112px;resize:vertical;line-height:1.5}
 .tag.listing{background:none;border:1px dashed #8a6414;color:#6d4e0c}
 .empty{padding:36px 0;color:var(--muted)}
 
+.cal{display:grid;grid-template-columns:64px 1fr 1fr 1.4fr 1.4fr 1.2fr;margin-top:26px;border-top:2px solid var(--green)}
+.cal>*{border-bottom:1px solid var(--rule);padding:8px}
+.cal .d{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.15;padding-block:12px}
+.cal .d small{display:block;font:400 14px/1.4 var(--sans);color:var(--muted)}
+.cal .t{font-size:14px;font-weight:600;color:var(--muted);padding:20px 4px 8px 0}
+.cal .c{border-left:1px solid var(--rule)}
+.cell{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;min-height:48px;padding:0;border:0;background:none;text-align:left;border-radius:6px}
+.cell .face{width:48px;height:48px;font-size:15px}
+.sq{flex:none;width:48px;height:48px;border-radius:8px;object-fit:cover;outline:1px solid var(--rule);outline-offset:-1px}
+.cell .nm{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.3;font-weight:600}
+.cell .plus{display:none}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:14px;color:var(--muted)}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:20px;height:20px;background:var(--mid);border-radius:50%}.key i.s{border-radius:5px}
+
+.town{background:linear-gradient(#06190c,#0b3318);color:#fff}
+.town .lead{color:rgba(255,255,255,.82)}
+.strip{display:grid;grid-template-columns:1fr 1.05fr 1.25fr 1.8fr 1.8fr .85fr .9fr 1.1fr 1.45fr;margin-top:30px}
+.ven{display:grid;grid-template-rows:150px auto 1fr;padding:0 7px;border:0;background:none;color:#fff;text-align:left;border-radius:6px}
+.ven svg{align-self:end;justify-self:center;width:100%;max-width:190px;height:auto;max-height:150px;color:var(--lime);display:block}
+.ven .nt{border-top:3px solid var(--lime);margin:0 -7px;padding:12px 7px 10px}
+.ven b{display:block;font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.2}
+.ven .ct{display:block;font-size:14px;color:rgba(255,255,255,.8);margin-top:3px}
+.ven .who2{display:flex;flex-wrap:wrap;gap:5px;align-content:start}
+.ven .face{width:44px;height:44px;font-size:14px}
+.ven .sq{width:44px;height:44px;outline:0}
+.ends{margin-top:18px;font-size:14px;color:rgba(255,255,255,.8)}
+.town .ends+p{margin-top:12px;font-size:14px;color:rgba(255,255,255,.8);max-width:70ch}
+
+.fields{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:24px}
+.fields button{display:flex;flex-direction:column;padding:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff;text-align:left}
+.fields .mos{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;background:#fff}
+.fields .mos img{width:100%;aspect-ratio:1;object-fit:cover}
+.fields .cp{display:block;padding:12px 12px 4px;flex:1}
+.fields b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.2}
+.fields .cp span{font-size:14px;color:var(--muted)}
+.fields .lg{display:flex;gap:6px;padding:6px 12px 12px}
+.fields .logo{width:34px;height:34px}
+.fields button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.fields button[aria-pressed=true] .cp span{color:rgba(255,255,255,.85)}
+
 #about{padding-top:0}
 .tile{display:grid;grid-template-columns:1.1fr .9fr;gap:36px 60px;align-items:center;padding:clamp(24px,4.5vw,60px);background:var(--lime);color:var(--deep);border-radius:12px}
 .tile .say{font-size:17px;max-width:54ch;margin-top:14px}
@@ -218,13 +259,20 @@ footer a{color:var(--lime)}
 footer p{max-width:60ch}
 
 @media(hover:hover){
+ .cell:hover{background:var(--tint)}.ven:hover b{text-decoration:underline;text-underline-offset:3px}.fields button:hover{border-color:var(--green)}
  .slot:hover b,.card h3 button:hover,.ev-card h3 button:hover{text-decoration:underline;text-underline-offset:3px}
  .lane:hover{animation-play-state:paused}
  .lane>button:hover{outline:3px solid var(--lime)}
  .next:hover,.chips button:hover{background:#06190c}
  .tabs button:not([aria-pressed=true]):hover{background:var(--tint)}
 }
-@media(max-width:1000px){.evs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1120px){
+ .strip{grid-template-columns:1fr;position:relative;margin-top:22px}
+ .ven{grid-template-columns:92px 1fr;grid-template-rows:auto auto;gap:0 18px;padding:16px 0;border-top:1px solid rgba(201,242,168,.28);border-radius:0;width:100%}
+ .ven svg{grid-row:1/3;align-self:start;max-height:92px}
+ .ven .nt{border:0;margin:0;padding:0 0 10px}.ven b{font-size:20px}
+ .ven .who2{gap:5px 0;padding-right:10px}.ven .who2>*{margin-right:-9px;box-shadow:0 0 0 2px #0a2c15}}
+@media(max-width:1000px){.evs{grid-template-columns:repeat(3,1fr)}.fields{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:860px){
  .hero .wrap,.match .cols,.tile{grid-template-columns:1fr}
  .hero .wrap{gap:22px}
@@ -238,6 +286,14 @@ footer p{max-width:60ch}
  .foc:empty{display:none}
 }
 @media(max-width:720px){
+ .cal{grid-template-columns:44px repeat(5,1fr);margin-inline:-6px}
+ .cal>*{padding:4px 2px}.cal .d{font-size:16px;text-align:center;padding-block:8px}.cal .d small{font-size:12px}
+ .cal .t{font-size:12px;line-height:1.25;padding:16px 0 4px}
+ .cell{justify-content:center;flex-wrap:nowrap;gap:0;position:relative}
+ .cell .face,.cell .sq{width:44px;height:44px}
+ .cell .nm,.cell>:nth-child(n+2):not(.plus){display:none}
+ .cell .plus{display:grid;place-items:center;position:absolute;right:max(-2px,calc(50% - 32px));bottom:-2px;min-width:24px;height:24px;padding:0 4px;border-radius:12px;background:var(--deep);border:2px solid var(--paper);color:#fff;font-size:12px;font-weight:700}
+ .fields{grid-template-columns:1fr 1fr;gap:10px}.fields .mos{grid-template-columns:repeat(3,1fr)}.fields .mos img:nth-child(4){display:none}
  .evs{grid-template-columns:1fr;gap:0;margin-top:14px}
  .ev-card{display:grid;grid-template-columns:104px 1fr;gap:0 14px;padding:16px 0;border-bottom:1px solid var(--rule)}
  .ev-card .art{align-self:start}
@@ -260,7 +316,7 @@ footer p{max-width:60ch}
 @media(max-width:359px){.nav nav a{padding-inline:5px;font-size:13px}}
 @media(max-width:400px){.lockup{gap:12px;font-size:14px}.lockup span{padding-left:12px}.lockup svg{height:32px}}
 @media(max-width:560px){.count>b{font-size:76px}.next{padding:12px 14px}.next{display:none}.hero p{font-size:16px}.finder{margin-top:18px}.chips button{padding:0 11px;font-size:14px}.sky{height:92px}#pause{top:-52px}}
-@media(max-width:340px){.lockup svg{height:28px}.filters{grid-template-columns:1fr}.ev-card{grid-template-columns:84px 1fr}.nav img{height:28px}.nav nav a{padding-inline:3px;font-size:12.5px}.nav .wrap{gap:4px;padding-inline:12px}}
+@media(max-width:340px){.cal{grid-template-columns:36px repeat(5,1fr)}.cal>*{padding-inline:0}.cal .t{font-size:11px}.ven{grid-template-columns:64px 1fr}.fields .lg{display:none}.lockup svg{height:28px}.filters{grid-template-columns:1fr}.ev-card{grid-template-columns:84px 1fr}.nav img{height:28px}.nav nav a{padding-inline:3px;font-size:12.5px}.nav .wrap{gap:4px;padding-inline:12px}}
 footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:no-preference){html.glide{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){.lane,.sky .lit{animation:none}.parade{overflow-x:auto}#pause{display:none}}
@@ -269,7 +325,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 <body>
 <header class="nav"><div class="wrap">
   <a href="https://yushanventures.com/"><img src="assets/yushan-logo.png" alt="Yushan Ventures" width="68" height="46"></a>
-  <nav aria-label="Page"><a href="#investors">Investors</a><a href="#events">Events</a><a href="#days">By day</a><a href="#match">Match</a></nav>
+  <nav aria-label="Page"><a href="#investors">Investors</a><a href="#events">Events</a><a href="#week">Week</a><a href="#match">Match</a></nav>
 </div></header>
 
 <main>
@@ -293,9 +349,26 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
   <div class="parade" id="parade"><button id="pause" aria-pressed="false">Pause</button><div id="lanes"></div></div>
 </div>
 
+<section id="week"><div class="wrap">
+  <h2>Your week, face by face</h2>
+  <p class="lead">Each row is a start time in Las Vegas. Tap a box to see who's on, the topic and the room.</p>
+  <div class="cal" id="cal"></div>
+  <div class="key"><span><i></i>Investor on stage or named by the host</span><span><i class="s"></i>Event, tap for details</span></div>
+</div></section>
+
+<section class="town" id="map"><div class="wrap">
+  <h2>Where they'll be in Las Vegas</h2>
+  <p class="lead">Tap a building to see everyone there, with times and rooms.</p>
+  <div class="strip" id="strip"></div>
+  <p class="ends">From Downtown in the north to the south of the Strip. Not to scale.</p>
+  <p id="noAddress"></p>
+</div></section>
+
 <section class="white" id="investors"><div class="wrap">
   <h2>Find investors</h2>
-  <div class="filters">
+  <p class="lead">Start with your field, or search below. Some investors are in more than one.</p>
+  <div class="fields" id="fields" role="group" aria-label="Filter investors by field"></div>
+  <div class="filters" id="finds" style="scroll-margin-top:16px">
     <label>Name, firm or focus<input type="search" id="search" autocomplete="off" enterkeyhint="search" placeholder="Robotics, climate, Amino..."></label>
     <label>Day<select id="day"><option value="">All days</option><option value="Jan 5">Tue, Jan 5</option><option value="Jan 6">Wed, Jan 6</option><option value="Jan 7">Thu, Jan 7</option><option value="Jan 8">Fri, Jan 8</option></select></label>
     <label>Type<select id="type"><option value="">All types</option></select></label>
@@ -368,7 +441,7 @@ const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
 const EVIDENCE = {program: 'On CES program', listing: 'Named by event host'};
 const DAYS = {'Jan 4': 'Monday', 'Jan 5': 'Tuesday', 'Jan 6': 'Wednesday', 'Jan 7': 'Thursday', 'Jan 8': 'Friday', 'Jan 9': 'Saturday'};
 const PARTS = [['Morning', 0, 12], ['Afternoon', 12, 17], ['Evening', 17, 25]];
-let investors = [], events = [], shown = [], currentId = null, eventDay = '', planDay = 'Jan 6';
+let investors = [], events = [], shown = [], currentId = null, eventDay = '', planDay = 'Jan 6', field = '';
 
 const name = i => `${i.firstName} ${i.lastName}`;
 const byId = id => investors.find(i => i.id === Number(id));
@@ -430,9 +503,10 @@ function drawHits() {
 }
 
 function showList(q, type) {
+  field = ''; drawFields();
   for (const id of ['day', 'evidence']) $(id).value = '';
   $('search').value = q; $('type').value = type; $('hits').hidden = true;
-  filterInvestors(); $('investors').scrollIntoView();
+  filterInvestors(); $('finds').scrollIntoView();
 }
 
 const isMail = e => /^mailto:/.test(e.signup);
@@ -460,15 +534,73 @@ function drawPlanner() {
   $('dayTabs').innerHTML = dayTabs(false, planDay, d => { const n = new Set(on.filter(x => x.e.date === d).flatMap(x => x.e.attendees)).size; const v = on.filter(x => x.e.date === d).length; return n ? n + (n === 1 ? ' person' : ' people') : v && v + (v === 1 ? ' event' : ' events'); });
   $('planner').innerHTML = PARTS.map(([label, a, b]) => {
     const list = on.filter(x => x.e.date === planDay && start(x.e) >= a && start(x.e) < b).sort((x, y) => start(x.e) - start(y.e));
-    return list.length ? `<div><h3>${label}</h3>${list.map(({e, k}) => { const p = listed(e); return `<button class="slot" data-event="${k}"><span class="when">${esc(e.time)}</span><b>${esc(e.title)}</b><span class="small">${esc(e.location)}</span>${e.track ? '<br>' + paidTag(e.track) : ''}
-      ${p.length ? `<span class="stack">${faces(p)}<span>${esc(p.map(name).join(', '))}</span></span>` : `<span class="stack small">${e.community ? 'Pavilion opening, not an investor event' : 'Investor event, no names published'}</span>`}</button>`; }).join('')}</div>` : '';
+    return list.length ? `<div><h3>${label}</h3>${list.map(x => slot(x)).join('')}</div>` : '';
   }).join('');
 }
+
+const slot = ({e, k}, day) => {
+  const p = listed(e); return `<button class="slot" data-event="${k}"><span class="when">${day ? DAYS[e.date].slice(0, 3) + ', ' + esc(e.date) + ', ' : ''}${esc(e.time)}</span><b>${esc(e.title)}</b><span class="small">${esc(e.location)}</span>${e.track ? '<br>' + paidTag(e.track) : ''}
+      ${p.length ? `<span class="stack">${faces(p)}<span>${esc(p.map(name).join(', '))}</span></span>` : `<span class="stack small">${e.community ? 'Pavilion opening, not an investor event' : 'Investor event, no names published'}</span>`}</button>`; };
+
+// Pictures of the week: only investors get a face, so Ecosystem people are left out
+const inv = e => listed(e).filter(i => i.type !== 'Ecosystem');
+const flyer = e => `<img class="sq" src="${esc(e.image)}" alt="" width="48" height="48" loading="lazy" decoding="async">`;
+const indexed = f => events.map((e, k) => ({e, k})).filter(x => f(x.e)).sort((a, b) => a.e.date.localeCompare(b.e.date) || start(a.e) - start(b.e));
+const uniq = l => [...new Set(l)];
+const count = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
+const tally = l => { const p = uniq(l.flatMap(x => inv(x.e))).length, s = l.filter(x => x.e.image).length; return [p && count(p, 'investor'), s && count(s, 'event')].filter(Boolean).join(', '); };
+const HOURS = [['Before 10', 0, 10], ['10 AM', 10, 11], ['11 AM', 11, 12], ['Noon', 12, 13], ['1 PM', 13, 14], ['2 PM', 14, 15], ['3 PM', 15, 16], ['4 PM', 16, 17], ['From 5 PM', 17, 25]];
+const VENUES = [
+  ["Innovation Center", /^International Innovation/, 120, '<path d="M20 110V58h80v52M20 58l40-22 40 22M34 72h14v12H34zM72 72h14v12H72zM53 110V88h14v22"/>'],
+  ["Turnberry Towers", /^Turnberry/, 120, '<path d="M26 110V14h26v96M68 110V26h26v84"/><path class="w" d="M33 24h12M33 36h12M33 48h12M33 60h12M33 72h12M33 84h12M75 38h12M75 50h12M75 62h12M75 74h12M75 86h12"/>'],
+  ["Fontainebleau", /^Fontainebleau/, 120, '<path d="M34 110V8h44l10 14v88"/><path class="w" d="M42 20h34M42 32h38M42 44h38M42 56h38M42 68h38M42 80h38M42 92h38"/><path d="M14 110V92h20M88 92h18v18"/>'],
+  ["Las Vegas Convention Center", /^LVCC/, 180, '<path d="M4 110V70q26-34 62-30t70-8q30 0 40 20v58"/><path d="M4 70q40-18 74-12t98-6"/><path class="w" d="M18 76v26M34 74v28M50 72v30M66 72v30M82 72v30M98 70v32M114 68v34M130 66v36M146 64v38M162 62v40"/>'],
+  ["Venetian and Venetian Expo", /^Venetian/, 180, '<path d="M22 110V36h18v74M20 36l11-26 11 26zM56 110V50h112v60"/><path d="M56 50l56-16 56 16"/><path class="w" d="M31 46v10M66 62h92M66 74h92M66 86h92"/><path d="M76 110v-8a8 8 0 0 1 16 0v8M104 110v-8a8 8 0 0 1 16 0v8M132 110v-8a8 8 0 0 1 16 0v8"/>'],
+  ["Harrah's", /^Harrah/, 120, '<path d="M22 110V30h50v80M72 54h28v56"/><path d="M34 30V16h26v14"/><path class="w" d="M31 42h32M31 54h32M31 66h32M31 78h32M31 90h32M80 66h12M80 78h12M80 90h12"/>'],
+  ["Caesars Palace", /^Caesars/, 120, '<path d="M12 50l48-28 48 28zM16 58h88M10 110h100M16 102h88"/><path d="M24 58v44M42 58v44M60 58v44M78 58v44M96 58v44"/>'],
+  ["Planet Hollywood", /^Planet Hollywood/, 120, '<path d="M42 110V34h50v76"/><circle cx="38" cy="82" r="24" fill="#0a2c15"/><path d="M8 90q30 12 62-16"/><path class="w" d="M52 44h30M52 56h30M66 68h16M70 80h12M70 92h12"/>'],
+  ["ARIA", /^ARIA/, 152, '<path d="M14 110V30q34-18 58-4v84M80 110V16q34-8 60 14v80"/><path class="w" d="M22 42q24-12 42-4M22 56q24-12 42-4M22 70q24-12 42-4M22 84q24-12 42-4M88 30q24-6 44 8M88 44q24-6 44 8M88 58q24-6 44 8M88 72q24-6 44 8M88 86q24-6 44 8"/>']
+];
+const FIELDS = [['Robotics and physical AI', /robot|physical ai/i], ['Health', /health|medical|biotech|glucose/i], ['Mobility', /mobility|automotive/i], ['Energy and climate', /energy|batter|sustainab/i], ['Chips and deep tech', /semiconductor|material|deep tech|hardtech|quantum|frontier tech/i], ['Media, games and sports', /media|gaming|sport|entertain|creator/i]];
+const inField = i => !field || FIELDS.find(f => f[0] === field)[1].test(i.focus);
+const inCell = (d, h) => indexed(e => e.date === d && start(e) >= HOURS[h][1] && start(e) < HOURS[h][2] && (e.image || inv(e).length));
+
+function drawWeek() {
+  const days = ['Jan 4', 'Jan 5', 'Jan 6', 'Jan 7', 'Jan 8'];
+  $('cal').innerHTML = '<div class="d"></div>' + days.map(d => `<div class="d">${DAYS[d].slice(0, 3)}<small>${d}</small></div>`).join('') + HOURS.map(([label], h) => `<div class="t">${label}</div>` + days.map(d => {
+    const l = inCell(d, h), p = uniq(l.flatMap(x => inv(x.e))), s = l.filter(x => x.e.image), n = p.length + s.length;
+    return `<div class="c">${n ? `<button class="cell" data-cell="${d}|${h}" aria-label="${DAYS[d]}, ${label}: ${esc([...p.map(name), ...s.map(x => x.e.title)].join(', '))}">${p.map(face).join('')}${s.map(x => flyer(x.e)).join('')}${n === 1 ? `<span class="nm">${esc(p[0] ? name(p[0]) : s[0].e.title)}</span>` : `<span class="plus">+${n - 1}</span>`}</button>` : ''}</div>`;
+  }).join('')).join('');
+}
+
+function drawStrip() {
+  $('strip').innerHTML = VENUES.map(([label, at, w, art], v) => {
+    const l = indexed(e => at.test(e.location)); if (!l.length) return '';
+    return `<button class="ven" data-venue="${v}"><svg viewBox="0 0 ${w} 112" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art.replace(/class="w"/g, 'stroke="#ffe39a" stroke-opacity=".75"')}</svg>
+      <span class="nt"><b>${esc(label)}</b><span class="ct">${tally(l)}</span></span><span class="who2">${uniq(l.flatMap(x => inv(x.e))).map(face).join('')}${l.filter(x => x.e.image).map(x => flyer(x.e)).join('')}</span></button>`;
+  }).join('');
+  const off = indexed(e => e.image && !VENUES.some(v => v[1].test(e.location))).length;
+  $('noAddress').innerHTML = off ? `${count(off, 'more event')} ${off === 1 ? "isn't" : "aren't"} on the map, because the host shares the address later. <a href="#events" style="color:var(--lime)">See all events</a>` : '';
+}
+
+function drawFields() {
+  const seen = new Set();
+  $('fields').innerHTML = FIELDS.map(([label, re]) => {
+    const p = investors.filter(i => i.type !== 'Ecosystem' && re.test(i.focus));
+    // Show faces another tile hasn't used yet, so the tiles look different
+    const pics = p.filter(i => i.photo).sort((a, b) => seen.has(a.id) - seen.has(b.id)).slice(0, 4);
+    pics.forEach(i => seen.add(i.id));
+    const logos = [...new Map([...pics, ...p].filter(i => i.logo).map(i => [i.company, i])).values()].slice(0, 3);
+    return `<button data-field="${esc(label)}" aria-pressed="${label === field}"><span class="mos">${pics.map(i => `<img src="${esc(i.photo)}" alt="" width="100" height="100" loading="lazy" decoding="async">`).join('')}</span><span class="cp"><b>${esc(label)}</b><span>${count(p.length, 'investor')}</span></span><span class="lg">${logos.map(logo).join('')}</span></button>`;
+  }).join('');
+}
+
+const openSlots = (title, sub, l, day) => { currentId = null; showDialog(title, sub, '', `<div>${l.map(x => slot(x, day)).join('')}</div>`); };
 
 function filterInvestors() {
   const q = $('search').value.trim().toLowerCase(), day = $('day').value, type = $('type').value, ev = $('evidence').value;
   shown = investors.filter(i => (!q || [name(i), i.company, i.title, i.focus].join(' ').toLowerCase().includes(q))
-    && (!type || i.type === type) && (!ev || i.evidence === ev) && (!day || i.sessions.some(s => s.date === day)));
+    && (!field || i.type !== 'Ecosystem' && inField(i)) && (!type || i.type === type) && (!ev || i.evidence === ev) && (!day || i.sessions.some(s => s.date === day)));
   $('resultCount').textContent = shown.length;
   $('investorGrid').classList.remove('all');
   $('morePeople').hidden = shown.length <= 10;
@@ -481,7 +613,7 @@ function filterInvestors() {
     <div class="ev">${tag(i.evidence)}</div></article>`).join('') || '<p class="empty">No one matches those filters. Clear one and try again.</p>';
 }
 
-function resetFilters() { for (const id of ['search', 'day', 'type', 'evidence']) $(id).value = ''; filterInvestors(); }
+function resetFilters() { field = ''; drawFields(); for (const id of ['search', 'day', 'type', 'evidence']) $(id).value = ''; filterInvestors(); }
 
 function showDialog(title, sub, facesHtml, body) {
   $('modalName').textContent = title; $('modalCompany').textContent = sub; $('modalFace').innerHTML = facesHtml; $('modalBody').innerHTML = body;
@@ -567,6 +699,15 @@ document.addEventListener('click', e => {
   if (!t) return;
   if ('type' in t.dataset) showList('', t.dataset.type);
   else if (t.dataset.person) openPerson(t.dataset.person);
+  else if (t.dataset.cell) { const [d, h] = t.dataset.cell.split('|'), l = inCell(d, h); openSlots(`${DAYS[d]}, ${HOURS[h][0].replace(/^[A-Z][a-z]+ \d/, m => m.toLowerCase())}`, `${d}, ${tally(l)}`, l); }
+  else if (t.dataset.venue) { const v = VENUES[t.dataset.venue], l = indexed(e => v[1].test(e.location)); openSlots(v[0], tally(l), l, true); }
+  else if (t.dataset.field) {
+    const f = t.dataset.field; field = field === f ? '' : f;
+    for (const id of ['search', 'day', 'type', 'evidence']) $(id).value = '';
+    drawFields(); filterInvestors();
+    $('fields').querySelector(`[data-field="${f}"]`).focus({preventScroll: true});
+    if (field) $('finds').scrollIntoView();
+  }
   else if (t.dataset.event) openEvent(t.dataset.event);
   else if ('pick' in t.dataset) {
     const d = t.dataset.pick, box = t.parentElement.id;
@@ -617,7 +758,7 @@ function landOnHash() {
     const today = new Date().toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'});
     if (DAYS[today] && events.some(e => e.date === today)) planDay = today;
     $('deadline').hidden = new Date() >= new Date('2026-12-24T00:00:00-08:00');
-    drawHero(); drawChips(); drawProof(); drawParade(); setInterval(drawHero, 60000); drawEvents(); drawPlanner(); resetFilters();
+    drawHero(); drawChips(); drawProof(); drawParade(); setInterval(drawHero, 60000); drawWeek(); drawStrip(); drawEvents(); drawPlanner(); resetFilters();
     landOnHash();
   } catch (e) { $('investorGrid').innerHTML = '<p class="empty">Could not load the investor list. Reload the page to try again.</p>'; }
 })();
